@@ -115,6 +115,11 @@ None on any tape. Two places needed care to get there, and both stay tied to ver
   a newer Unicode, or a Python that has one, can move this again.
 - Whitespace is Python's set, not Rust's: Python also strips U+001C to U+001F.
 
+One difference outside the tapes, found in the release review: Python's
+`len(SpecifierSet(">=1.0,>=1.0"))` is 2 until `str()` is called on the set and 1 after,
+because `str()` drops the duplicate from the set itself. The port keeps no state and always
+returns 2, Python's answer before `str()`.
+
 ### Tapes
 
 All four tapes were recorded from packaging 26.4 on Python 3.14.7. Replayed with
