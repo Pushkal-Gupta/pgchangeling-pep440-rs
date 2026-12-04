@@ -1,0 +1,417 @@
+# pgchangeling-pep440-rs
+
+[![Licence: Apache-2.0 OR BSD-2-Clause](https://img.shields.io/badge/licence-Apache--2.0%20OR%20BSD--2--Clause-blue.svg)](LICENSE)
+
+A Rust port of the version and specifier rules of the Python package
+[packaging](https://pypi.org/project/packaging/) 26.4 (tag `26.4`, commit `19a13d0`):
+`packaging.version` and `packaging.specifiers`. It is proved by replaying 104,273 calls
+recorded from the Python original, and every one matches. The crate has no dependencies.
+
+It is a worked example of [PGchangeling](https://changeling.pgremlin.com), the replay check
+in PGoblin ([pgremlin.com](https://pgremlin.com)): record what the old code really did,
+replay it on the new code, fix the biggest group of differences, repeat. The replay tool is
+public as [pgchangeling](https://github.com/Pushkal-Gupta/pgchangeling). The sibling
+examples are [pgchangeling-inflection](https://github.com/Pushkal-Gupta/pgchangeling-inflection)
+(Python to Rust), [pgchangeling-semver-ts](https://github.com/Pushkal-Gupta/pgchangeling-semver-ts)
+(Python to TypeScript), and [pgchangeling-humanize-go](https://github.com/Pushkal-Gupta/pgchangeling-humanize-go)
+and [pgchangeling-timeparse-go](https://github.com/Pushkal-Gupta/pgchangeling-timeparse-go)
+(Python to Go). The port's page on the PGchangeling site is
+<https://changeling.pgremlin.com/ports/pep440-rs>.
+
+## Use it
+
+The port was built and tested with Rust 1.99.0. It declares Rust 1.80 as the oldest
+release it needs (the first with `std::sync::LazyLock`), but has not been tested there.
+
+```sh
+cargo add pgchangeling-pep440
+```
+
+```rust
+use pgchangeling_pep440::{parse, Specifier, SpecifierSet, Version};
+
+// Version("1.0-RC.1"): str(), is_prerelease and PEP 440 equality.
+let v = parse("1.0-RC.1").unwrap();
+assert_eq!(v.to_string(), "1.0rc1");
+assert!(v.is_prerelease());
+assert!(parse("1.0").unwrap() == parse("1.0.0").unwrap());
+
+// sorted() of versions.
+let mut vs: Vec<Version> = ["1.0", "1.0a1", "1.0.post1", "1.0.dev0"]
+    .iter().map(|s| parse(s).unwrap()).collect();
+vs.sort();
+let sorted: Vec<String> = vs.iter().map(|v| v.to_string()).collect();
+assert_eq!(sorted, ["1.0.dev0", "1.0a1", "1.0", "1.0.post1"]);
+
+// SpecifierSet(">=1.0, !=1.3.*"): contains(), str() and filter().
+let spec = SpecifierSet::new(">=1.0, !=1.3.*", None).unwrap();
+assert!(spec.contains("1.2", None, None).unwrap());
+assert!(!spec.contains("1.3.4", None, None).unwrap());
+assert_eq!(spec.to_string_checked().unwrap(), "!=1.3.*,>=1.0");
+let picked = spec.filter(&["0.9", "1.1", "1.3.1", "2.0a1"], None).unwrap();
+assert_eq!(picked, [&"1.1"]);
+
+// Specifier("~=2.2") and the rule that >V leaves out V's post-releases.
+assert!(Specifier::new("~=2.2", None).unwrap().contains("2.3", None).unwrap());
+assert!(!Specifier::new(">1.0", None).unwrap().contains("1.0.post1", None).unwrap());
+```
+
+`cargo test` checks these lines: the README is compiled as a doctest. Each one gives the
+answer packaging 26.4 gives for the same call, and the errors are the exceptions Python
+raises (`Error::InvalidVersion`, `Error::InvalidSpecifier`, and `Error::ValueError` for a
+number of more than 4,300 digits, which Python refuses to convert to an `int`).
+
+| Python | Rust |
+|---|---|
+| `Version(s)`, `parse(s)` | `Version::parse(s)`, `parse(s)`, `s.parse::<Version>()` |
+| `str(v)`, `v.public`, `v.base_version` | `v.to_string()`, `v.public()`, `v.base_version()` |
+| `v.epoch`, `v.release`, `v.pre`, `v.post`, `v.dev`, `v.local` | the methods of the same names |
+| `v.is_prerelease`, `v.is_postrelease`, `v.is_devrelease` | the methods of the same names |
+| `v.major`, `v.minor`, `v.micro` | the methods of the same names |
+| `v1 < v2`, `v1 == v2`, `sorted(...)` | `Ord` and `Eq` on `Version` |
+| `Specifier(s, prereleases)` | `Specifier::new(s, prereleases)` |
+| `spec.operator`, `spec.version`, `spec.prereleases`, `str(spec)` | `operator()`, `version()`, `prereleases()`, `to_string()` |
+| `spec.contains(item, prereleases)` | `contains(item, prereleases)` |
+| `list(spec.filter(items, prereleases))` | `filter(&items, prereleases)` |
+| `SpecifierSet(s, prereleases)`, `SpecifierSet([...])` | `SpecifierSet::new(s, prereleases)`, `SpecifierSet::from_specifiers(&[...], prereleases)` |
+| `len(ss)`, `str(ss)`, `ss.prereleases` | `len()`, `to_string_checked()`, `prereleases()` |
+| `ss.contains(item, prereleases, installed)` | `contains(item, prereleases, installed)` |
+| `list(ss.filter(items, prereleases))` | `filter(&items, prereleases)` |
+
+An item for `contains` and `filter` is a `&str`, a `String`, a `Version`, or an `Item`;
+`Item::Other` stands for any other Python value by its `str()`, which only `===` can match.
+Numbers of any size are kept exactly (`Num`), as Python's `int` keeps them.
+
+## Proof
+
+A tape is a file of calls recorded from the original Python library while it ran: each
+line holds one call with its arguments and either its result or the name of the exception
+it raised. packaging works with objects, so the calls go through `fuzz/pep440.py`, nine
+small functions that build the objects from JSON, call packaging and return its answers
+as JSON (for example `specifier_set_contains(specs, item, prereleases, installed,
+set_prereleases)`). Replaying a tape sends every call to the port and compares the
+answers: the same result, or the same exception type. The tapes are the specification;
+when the port and the original disagree, the original's recorded answer is the right one.
+Everything below is recorded in [`shadow/verification.json`](shadow/verification.json),
+and one command checks it:
+
+```sh
+./verify.sh
+```
+
+It runs `cargo test`, which runs the unit tests and the README's examples and replays every
+tape in process, and checks each tape's SHA-256 and call count against
+`shadow/verification.json`. `./verify.sh --full` also records all four tapes again from
+packaging 26.4 in a fresh environment, requires each to be identical byte for byte to the
+one in `shadow/`, prints the coverage below and runs the fault check.
+
+### Known divergences
+
+None on any tape. Two places needed care to get there, and both stay tied to versions:
+
+- `===` compares `str.lower()` of both sides. Rust 1.99's `to_lowercase` follows Unicode
+  17.0 and Python 3.14's `lower()` Unicode 16.0; 28 capital letters added in 17.0 lower
+  differently, so the port leaves those 28 alone, as Python 3.14 does. A Rust release with
+  a newer Unicode, or a Python that has one, can move this again.
+- Whitespace is Python's set, not Rust's: Python also strips U+001C to U+001F.
+
+### Tapes
+
+All four tapes were recorded from packaging 26.4 on Python 3.14.7. Replayed with
+`cargo test`, and again with `pgchangeling replay`:
+
+| Tape | Calls | Where the calls came from | Match |
+|---|---|---|---|
+| `shadow/suite.jsonl` | 42,506 | packaging's own `tests/test_version.py` and `tests/test_specifiers.py` and the doctests of both modules, run under pytest; every call a test made directly to `Version`, `Specifier` or `SpecifierSet`, once each (`fuzz/capture_suite.py`) | 42,506 of 42,506 |
+| `shadow/random.jsonl` | 10,000 | `fuzz/gen_random.py`, seed 20261203: versions with epochs, leading zeros, every pre, post and dev spelling in mixed case with every separator, local labels and Unicode whitespace, a quarter of them damaged; specifiers with every operator, wildcards and `===`; items near each specifier's own version | 10,000 of 10,000 |
+| `shadow/edge.jsonl` | 31,767 | `fuzz/edge_cases.py`: every Python whitespace character and look-alikes, numbers of 4,300 and 4,301 digits in each part, non-string arguments, all 3,600 ordered pairs of 60 versions, 121 specifiers by 37 candidates with each `prereleases` value, sets whose `str()` drops duplicates, `===` against letters whose lowercase depends on the Unicode version; then 1,056 calls added after the mutation run below | 31,767 of 31,767 |
+| `shadow/holdout.jsonl` | 20,000 | the random generator, seed 7, recorded after the port matched the others and never used to change anything | 20,000 of 20,000 |
+
+The first 30,711 calls of the edge tape are the earlier edge tape, byte for byte. The
+original raised an exception on 87 suite calls, 2,054 random calls, 3,394 edge calls and
+4,297 holdout calls; those count only when the port raises the same exception type.
+
+### Comparison rules
+
+- `cargo test` compares results exactly as JSON values: strings and booleans by value,
+  integers by their digits, lists in order, objects as maps. No result holds a float.
+- `pgchangeling replay` compares two integers exactly too (since pgchangeling commit `95919aa`;
+  before it, integers past about 1.8e308 stopped the replay with `OverflowError`), so it
+  matches every call of every tape as well.
+- Exceptions match by type name (`InvalidVersion`, `InvalidSpecifier`, `ValueError`,
+  `TypeError`), not by message.
+- A `Version` given to or returned by `contains` and `filter` is written
+  `{"Version": str(v)}`; other items are returned as given.
+
+### Coverage of the original
+
+Each tape was recorded again with the recorder's branch coverage (coverage.py 7.18.0, over
+packaging's `version.py`, `specifiers.py` and `_ranges.py`, inside recorded calls and
+while `fuzz/pep440.py` imports packaging), and each came back byte for byte the same:
+
+| Tape | Lines | Branches |
+|---|---|---|
+| suite | 931 of 1,294 | 344 of 552 |
+| random | 925 of 1,294 | 336 of 552 |
+| edge | 937 of 1,294 | 346 of 552 |
+| holdout | 926 of 1,294 | 337 of 552 |
+| all four | 938 of 1,294 | 347 of 552 |
+
+What no tape ran is mostly code this port leaves out (pickling, `__replace__`,
+`Version.from_parts`, hashing, `SpecifierSet.__and__`, `is_unsatisfiable`, `to_range` and
+the subset and disjoint checks), plus the branches that reuse ranges cached on an object
+from an earlier call: each recorded call builds new objects. The reports are
+`shadow/*.coverage.json`.
+
+### Mutation testing
+
+`pgchangeling mutate` changed every file in `src/` one place at a time (488 mutants),
+rebuilt the adapter and replayed all four tapes. A mutant is killed when a call that
+matched now differs.
+
+| | Killed | Survived | Unviable | Timed out | Score |
+|---|---|---|---|---|---|
+| Before (edge tape of 30,711 calls) | 365 | 88 | 26 | 9 | 80.6% |
+| After (edge tape of 31,767 calls) | 368 | 85 | 26 | 9 | 81.2% |
+
+The runs took 26 min 35 s and 35 min 48 s with `-j 6` on an Apple M5 Max that other jobs
+were also using. Every survivor of the first run was looked at and classified:
+
+- **Missed, now killed (3).** Calls with a missing argument, which the adapter's
+  argument binding got wrong under those mutants. 1,056 calls aimed at the survivors were
+  recorded from the original and added at the end of the edge tape.
+- **Missed, not killed (12).** The calls added did not reach them: the emptiness checks on
+  intersected intervals, the ranks that order a version against the point just past it,
+  the flag on a parsed wildcard, the trailing-zero trim behind `str()` of a set, and an
+  object item other than `{"Version": text}`. All but the last need an item that reaches
+  the interval path (a local label, `~=`, `===` or a wildcard) in one particular
+  arrangement.
+- **Not in the program the replay runs (22).** 20 are in `#[cfg(test)]` modules inside
+  the source files and 2 in a `debug_assert!`; `cargo test` runs the first.
+- **Not reachable by a replay (14).** `Value`'s and `Version`'s `==` and
+  `Specifier::equals`, which only Rust callers and `tests/tapes.rs` use, and the adapter's
+  `unsupported` answer.
+- **Equivalent (37).** Order-preserving changes to sort-key constants, a missing argument
+  that becomes None and raises the same `TypeError`, a carried digit that lands one place
+  late but sorts the same, packaging's fast path for digits and dots turned off, and the
+  JSON reader skipping the space PGchangeling always writes after a comma or colon.
+
+The 85 left are listed in `shadow/verification.json`, each with its reason. The timeouts
+are mutants that never answer; they count neither as killed nor as survivors.
+
+### Faults put in on purpose
+
+Three one-line faults were put into the port, one at a time, and every tape replayed
+(`python3 fuzz/faults.py`). Calls that differ:
+
+| Fault | Suite (42,506) | Random (10,000) | Edge (31,767) | Holdout (20,000) |
+|---|---|---|---|---|
+| `>V` (V a final or pre-release) no longer leaves out V's post-releases | 104 | 5 | 60 | 8 |
+| in a local label, numbers sort before text instead of after it | 136 | 6 | 48 | 12 |
+| U+001C to U+001F stop counting as whitespace (Rust's `char::is_whitespace`) | 0 | 225 | 16 | 442 |
+
+Every fault is caught, but not by every tape: packaging's own tests never put those four
+control characters around a version, so the suite tape alone would have missed the third.
+
+### Release testing
+
+`qa/spec.toml` describes the nine functions of `fuzz/pep440.py` for the pgchangeling qa
+engine, which generates cases for each of 24 testing techniques, records them on packaging
+26.4 (Python 3.14.7) and replays them on the port; `qa/REPORT.md` has every result and
+`pgchangeling qa check` gates on it (`qa/run.sh` runs it all). It found two problems,
+both fixed (LOG.md has the detail):
+
+- The adapter refused values packaging takes although its annotations do not name them: a
+  `prereleases` or `installed` flag that is not `True`, `False` or `None`, and a list,
+  dict or float item. packaging tests such a flag with `is None`, `is False` and its truth
+  value, so a falsy value that is not `False` acts like neither; the library now carries
+  that as `Pre`, and `===` compares other items by Python's `repr()`.
+- The packaged crate would have shipped the `qa/` folder; `Cargo.toml` now excludes it.
+
+The white-box measures are taken on packaging's own code, the 86 functions of
+`version.py`, `specifiers.py` and `_ranges.py` that the recorded API reaches
+(`qa/white_original.py`); every line, branch, condition, path, loop class and def-use pair
+left unreached has its reason in `qa/white_reasons.toml`. On the port, LLVM's coverage
+while every tape replays through the adapter and `cargo test` runs is in
+`qa/white/statement.json`. `cargo clippy --all-targets -- -D warnings -W clippy::pedantic`
+reports nothing; the one lint allowed crate-wide carries its reason in `src/lib.rs`. The
+packaged crate, unpacked and built on its own, answers every tape and passes its doctest.
+
+| Technique | Cases | Result | Measure |
+|---|---:|---|---|
+| Equivalence partitioning (`ep`) | 269 | pass | cases matching the original: 269 of 269 |
+| Boundary values (`bva`) | 46 | pass | cases matching the original: 46 of 46 |
+| Decision table (`decision`) | 41 | pass | cases matching the original: 41 of 41 |
+| State transitions (`state`) |  | not applicable | The ported API keeps no state |
+| Use cases (`usecase`) | 19 | pass | cases matching the original: 19 of 19 |
+| Error guessing (`errorguess`) | 131 | pass | cases matching the original: 131 of 131 |
+| Pairwise (`pairwise`) | 208 | pass | value pairs covered by the rows: 409 of 409 |
+| Fuzzing (`fuzz`) | 1,800 | pass | cases matching the original: 1,800 of 1,800 |
+| Statement coverage (`statement`) | 107,154 | pass | lines of the ported functions run on the original: 637 of 675 |
+| Branch coverage (`branch`) | 107,154 | pass | branches of the ported functions taken on the original: 347 of 382 |
+| Basis paths (`path`) | 107,154 | pass | basis paths taken (V = cyclomatic complexity per function): 247 of 284 |
+| Condition coverage (`condition`) | 107,154 | pass | condition outcomes seen (each atomic condition true and false): 581 of 672 |
+| Multiple condition (`mcc`) | 107,154 | pass | condition combinations seen (short-circuit vectors, decisions with at most 4 conditions): 498 of 583 |
+| MC/DC (`mcdc`) | 107,154 | pass | conditions shown to independently affect their decision: 238 of 336 |
+| Loop testing (`loop`) | 107,154 | pass | loop iteration classes reached (0, 1, 2, many): 31 of 36 |
+| Data flow (all-uses) (`dataflow`) | 107,154 | pass | def-use pairs exercised (all-uses: c-uses, and p-uses per branch): 1,060 of 1,170 |
+| Mutation (`mutation`) | 490 | pass | mutants killed: 369 of 455 |
+| Static analysis (`static`) | 1 | pass | open findings (of all findings): 0 of 0 |
+| Risk matrix (`matrix`) | 9 | pass | functions at the depth their risk requires: 9 of 9 |
+| Targeted regression (`regression`) | 107,154 | pass | calls matching on every tape: 107,154 of 107,154 |
+| Defect patterns (`pattern`) | 290 | pass | cases matching the original: 290 of 290 |
+| Orthogonal arrays (`oat`) | 72 | pass | cases matching the original: 72 of 72 |
+| Installed artifact (`artifact`) | 107,155 | pass | tape calls and examples passing on the installed artifact: 107,155 of 107,155 |
+| Security (`security`) | 60 | pass | security checks passed: 3 of 3 |
+
+Verdict: pass (2026-12-04).
+
+### Limitations
+
+- `filter` takes no `key` function, and the parts of the API listed above as not ported
+  are not there.
+- packaging caches a specifier's ranges on the object and, after enough lookups, searches
+  an index of all range ends instead of the starts. The port builds the ranges once per
+  object and always scans them. On sorted, disjoint ranges every one of those searches
+  gives the same answer, and every recorded call builds new objects, so the tapes do not
+  exercise a long-lived object.
+- The adapter answers `unsupported` for a float, list or dict where packaging expects an
+  item. No recorded call needs it.
+- 12 mutants survive that a call could kill, as listed above, and the replay cannot
+  reach 36 more.
+- The tapes were recorded and replayed on one arm64 machine under macOS, with Python
+  3.14.7 and Rust 1.99.0.
+
+### Compared with pep440_rs
+
+The tapes were also run through [pep440_rs](https://crates.io/crates/pep440_rs) 0.7.3, for
+the calls both crates can answer, before the edge tape grew. Of 10,544 version strings,
+pep440_rs rejects 1,117 that packaging accepts: 678 have a number of 2^64 or more, 484
+have whitespace other than space, tab, newline or carriage return at an end (45 have
+both). Where both accept a version, the normal forms agree on every one. Of 1,917
+`SpecifierSet.contains` calls with `prereleases=True`, 17 differ, all on the suite tape:
+packaging says `1.0.dev0` is in `>=1.0.dev0,<1.0.post1` and `1.0.dev1` is in `<1.0rc1`,
+and pep440_rs says no. This port matches packaging on all of them. pep440_rs has much
+this port lacks (version operations, PEP 508 markers, a different API); the comparison
+says only where the answers differ.
+
+### Replaying with PGchangeling
+
+`cargo test` is the reference replay. The same tapes replay through the adapter program
+with PGchangeling (`pip install pgchangeling`), which also groups the calls that differ:
+
+```sh
+cargo build --release
+pgchangeling replay shadow/suite.jsonl -- target/release/pgchangeling-adapter
+```
+
+The adapter reads one JSON request per line, `{"fn", "args", "kwargs"}`, and answers one
+line: `{"result": ...}`, `{"error": "<Python exception type>"}`, or
+`{"unsupported": true}`. To measure everything again and rewrite the manifest (fields a
+person wrote are kept):
+
+```sh
+pgchangeling mutate --src 'src/*.rs' --src src/bin/pgchangeling-adapter.rs \
+    --build "cargo build --release --bin pgchangeling-adapter" -j 6 --timeout 60 \
+    --out mutation.json -- target/release/pgchangeling-adapter
+pgchangeling manifest write --port pep440-rs --coverage --mutation mutation.json \
+    -- target/release/pgchangeling-adapter
+```
+
+### Recording the tapes again
+
+`./verify.sh --full` makes a fresh environment with Python 3.14.7, packaging 26.4,
+pytest 9.2.0 and the PGchangeling recorder, clones packaging at tag 26.4, records all four
+tapes again with `--coverage` and requires each to be identical, byte for byte, to the one
+in `shadow/`. It then prints the coverage above and runs the fault check. The recorder
+comes from `pgchangeling` (`fuzz/record.py` falls back to `pgoblin.changeling`, the same
+recorder as PGoblin ships it).
+
+## Speed
+
+100,000 items each, best of five runs, three runs of each side taken in turn on one Apple
+M5 Max under macOS 26.5.1 while other jobs ran (load average about 30):
+
+| Operation | Python 3.14.7, packaging 26.4 | Rust 1.99.0, this port |
+|---|---|---|
+| parse and `str()` 100,000 versions | 272.1 to 282.3 ms | 85.0 to 94.2 ms |
+| sort 1,000 parsed versions, 100 times | 97.3 to 106.8 ms | 57.0 to 62.1 ms |
+| `SpecifierSet(">=1.0, !=1.3.*, <50").contains` on 100,000 strings | 264.8 to 312.2 ms | 75.0 to 81.7 ms |
+| `filter` of 1,000 strings, 100 times | 259.9 to 312.1 ms | 75.3 to 76.0 ms |
+
+The inputs are the 1,000 versions in `bench/inputs.json`. The port was written to match,
+not for speed: numbers are kept as decimal strings so that any size works. To reproduce,
+run `python bench/bench.py` with packaging 26.4 installed and
+`cargo run --release --example bench`.
+
+## Project layout
+
+```text
+src/version.rs          Version: parsing, str(), properties, PEP 440 order
+src/specifiers.rs       Specifier and SpecifierSet: parsing, contains, filter, prereleases
+src/ranges.rs           each specifier as ranges on the version line; their intersection
+src/num.rs              non-negative integers of any size, with Python's digit limit
+src/pyws.rs             Python's whitespace and str.lower()
+src/adapter.rs          the JSON-lines protocol the replay talks to
+src/json.rs             a small JSON reader and writer (no dependencies)
+src/bin/                the adapter program
+tests/tapes.rs          replays every tape in shadow/
+shadow/                 the recorded tapes and verification.json
+fuzz/                   the calls (pep440.py), the generators and the recorder script
+bench/                  the speed comparison
+verify.sh               reproduces verification.json
+LOG.md                  each iteration of the replay loop
+```
+
+## Contributing
+
+Fixes, new recorded cases and clearer documentation are all welcome.
+[CONTRIBUTING.md](CONTRIBUTING.md) has the setup, the checks and the counts a change must
+keep. In short: pick an issue (the
+[good first issues](https://github.com/Pushkal-Gupta/pgchangeling-pep440-rs/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+are the place to start), comment on it to say you are taking it, write a test that fails
+on `main`, fix the port, run `cargo test`, and open a pull request that says `Closes #N`.
+Never edit a tape to make it match. Everyone taking part follows the
+[code of conduct](CODE_OF_CONDUCT.md).
+
+**AI policy:** AI-assisted contributions are welcome with disclosure in the pull request;
+see [AGENTS.md](AGENTS.md).
+
+## Using pgremlin with this repository
+
+pgremlin, the PGoblin bot, reads an issue, writes a test that fails, fixes the code, and
+stops with a bundle for you to review. Once you approve it, your own bot opens the pull
+request as a draft in your fork, never here. Fork this repository, clone your fork under
+`~/Desktop` with an `upstream` remote pointing here, then:
+
+```sh
+curl -fsSL https://pgremlin.com/install.sh | sh
+goblin init
+goblin app-create
+goblin learn Pushkal-Gupta/pgchangeling-pep440-rs
+goblin fix Pushkal-Gupta/pgchangeling-pep440-rs#N
+```
+
+`goblin init` writes `goblin.toml` and finds your clone (pass `--scan <folder>` if it is
+not under `~/Desktop`). `goblin app-create` makes your own bot, which can write only to
+your forks. `goblin learn` drafts the policy pack that tells PGoblin how to build and test
+this repository; read the draft before the first run. pgremlin leaves claimed issues
+alone, so claim the issue in a comment first. If you then want the change merged here,
+open the pull request yourself and disclose the AI use.
+
+## Security
+
+Please report a vulnerability privately, as [SECURITY.md](SECURITY.md) describes, not in a
+public issue.
+
+## Licence
+
+Apache-2.0 OR BSD-2-Clause, as packaging is. packaging's copyright notice is kept in
+[LICENSE.BSD](LICENSE.BSD) and its licence texts in [LICENSE.APACHE](LICENSE.APACHE) and
+[LICENSE.BSD](LICENSE.BSD); [LICENSE](LICENSE) says which files the port translates.
+
+## About pgremlin
+
+pgremlin is the bot of PGoblin, made by Pushkal Gupta. Its PGchangeling records what old
+code does and replays it on a port, as this repository shows. Install it and read more at
+[pgremlin.com](https://pgremlin.com).

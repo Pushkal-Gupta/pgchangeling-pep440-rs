@@ -1,0 +1,11 @@
+This software is made available under the terms of *either* of the licenses
+found in LICENSE.APACHE or LICENSE.BSD. Contributions to this software are made
+under the terms of *both* these licenses.
+
+This crate is a Rust translation of the version and specifier code of the Python
+package packaging 26.4 (src/packaging/version.py, src/packaging/specifiers.py and
+src/packaging/_ranges.py, https://github.com/pypa/packaging, tag 26.4, commit
+19a13d0652ab358ac6be3f069a7fb2f1b304ac73). packaging is dual licensed under the same
+two licenses, with the notice above; its copyright notice is kept in LICENSE.BSD and
+its Apache License text in LICENSE.APACHE. The translation changes the language and
+the structure of that code, as described in README.md.

@@ -1,0 +1,618 @@
+{
+  "port": "pep440-rs",
+  "upstream": {
+    "package": "packaging",
+    "version": "26.4",
+    "commit": "19a13d0652ab358ac6be3f069a7fb2f1b304ac73",
+    "python": "3.14.7",
+    "license": "Apache-2.0 OR BSD-2-Clause",
+    "source": "https://github.com/pypa/packaging/tree/26.4"
+  },
+  "toolchain": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "harness": {
+    "repo": "https://github.com/Pushkal-Gupta/pgchangeling",
+    "commit": "95919aa51911883105b5b36cfaedf37dd817fddb plus the rename to pgchangeling 0.2.0 (not yet committed when measured)"
+  },
+  "comparison": [
+    "cargo test (tests/tapes.rs) replays every tape in process and compares results exactly as JSON values: strings and booleans by value, integers by their digits, lists in order, objects as maps",
+    "an exception matches when the type name is the same (InvalidVersion, InvalidSpecifier, ValueError, TypeError); messages are not compared",
+    "no result holds a float, so no tolerance and no NaN rule applies",
+    "a Version object given to or returned by contains and filter is written {\"Version\": str(v)}; other items are returned as given",
+    "the port may answer {\"unsupported\": true} for a float, list or dict where packaging expects an item; no recorded call gets that answer",
+    "pgchangeling replay (and pgchangeling mutate) at the harness commit compares two integers exactly, other numbers within math.isclose (relative 1e-9); replayed that way all four tapes match in full. The harness before commit 95919aa compared integers as floats and stopped with OverflowError on the 37 recorded results past about 1.8e308"
+  ],
+  "tapes": [
+    {
+      "file": "shadow/edge.jsonl",
+      "role": "edge",
+      "sha256": "6661365d6901809ef9c84cc6f255d2661972a7c88ebf2e72c3e1b73083eaeb5a",
+      "calls": 31767,
+      "matched": 31767,
+      "seed": null,
+      "origin": "fuzz/edge_cases.py: every pre, post and dev spelling and separator, each Python whitespace character and look-alikes, non-ASCII digits and letters, 4300 and 4301 digit numbers in each part, non-string arguments, all ordered pairs of 60 versions, a matrix of 121 specifiers by 37 candidates with each prereleases value, sets whose str() removes duplicates, === against letters whose lowercase depends on the Unicode version; then 1,056 calls added after the mutation run (missing, extra and keyword arguments for every function, specifiers with almost nothing after the operator, bounds at the lowest version alone and in sets, numbers that carry when one is added, local labels around every bound, and one sort of versions that differ only after the release); the first 30,711 calls are the earlier edge tape, byte for byte; recorded with the PGchangeling recorder, then part of PGoblin (fuzz/record.py); `./verify.sh --full` records it again with the public recorder (pgchangeling) and gets the same bytes"
+    },
+    {
+      "file": "shadow/holdout.jsonl",
+      "role": "holdout",
+      "sha256": "56992b1dc16b3cbe28fb9e8cdb4674a1a3cb225f2b6e668170920f659e45f310",
+      "calls": 20000,
+      "matched": 20000,
+      "seed": 7,
+      "origin": "fuzz/gen_random.py, 20,000 calls, seed 7, recorded after the port matched the suite, random and first edge tapes and never used to change the port; recorded with the PGchangeling recorder, then part of PGoblin (fuzz/record.py); `./verify.sh --full` records it again with the public recorder (pgchangeling) and gets the same bytes"
+    },
+    {
+      "file": "shadow/random.jsonl",
+      "role": "random",
+      "sha256": "cbe0790b3fbbc7fb0b951cc295b609b66852b7f2ce651eacca432a75c29659c9",
+      "calls": 10000,
+      "matched": 10000,
+      "seed": 20261203,
+      "origin": "fuzz/gen_random.py, 10,000 calls, seed 20261203; the tape used while building the port; recorded with the PGchangeling recorder, then part of PGoblin (fuzz/record.py); `./verify.sh --full` records it again with the public recorder (pgchangeling) and gets the same bytes"
+    },
+    {
+      "file": "shadow/suite.jsonl",
+      "role": "suite",
+      "sha256": "f4157f31c9715b6e2958e27b5b8deb863634a09e10cd0b7105d91ba474ee40b1",
+      "calls": 42506,
+      "matched": 42506,
+      "seed": null,
+      "origin": "packaging 26.4's tests/test_version.py and tests/test_specifiers.py and the doctests of packaging.version and packaging.specifiers, run under pytest 9.2.0 by fuzz/capture_suite.py: every call a test made directly that maps to a function in fuzz/pep440.py, once each, in first-seen order; recorded with the PGchangeling recorder, then part of PGoblin (fuzz/record.py); `./verify.sh --full` records it again with the public recorder (pgchangeling) and gets the same bytes"
+    }
+  ],
+  "coverage": {
+    "tool": "coverage.py 7.18.0 --branch",
+    "scope": [
+      "packaging._ranges",
+      "packaging.specifiers",
+      "packaging.version"
+    ],
+    "lines": [
+      938,
+      1294
+    ],
+    "branches": [
+      347,
+      552
+    ],
+    "by_tape": {
+      "edge": {
+        "lines": [
+          937,
+          1294
+        ],
+        "branches": [
+          346,
+          552
+        ]
+      },
+      "holdout": {
+        "lines": [
+          926,
+          1294
+        ],
+        "branches": [
+          337,
+          552
+        ]
+      },
+      "random": {
+        "lines": [
+          925,
+          1294
+        ],
+        "branches": [
+          336,
+          552
+        ]
+      },
+      "suite": {
+        "lines": [
+          931,
+          1294
+        ],
+        "branches": [
+          344,
+          552
+        ]
+      }
+    },
+    "missed": [
+      "pickling (__getstate__, __setstate__), __replace__, Version.from_parts and its validators, __hash__ and __repr__: not part of the ported API",
+      "SpecifierSet.__and__, __eq__, is_unsatisfiable, to_range, is_subset, is_superset, is_disjoint and the _ranges helpers only they use (ranges_are_disjoint, ranges_are_prerelease_only, _lowest_release_at_or_above): not ported",
+      "LowerBound.__eq__, __lt__, __le__ and UpperBound.__gt__: contains and filter never call them",
+      "the branches that reuse ranges cached on a Specifier or SpecifierSet from an earlier call: each recorded call builds new objects",
+      "filter_by_ranges with a region: only VersionRange passes one",
+      "the comparison operators' fallback for operands that are not Version objects"
+    ]
+  },
+  "faults": [
+    {
+      "change": "`>V` (V a final or pre-release) no longer leaves out V's post-releases (src/specifiers.rs, fast_match)",
+      "caught_by": [
+        "suite",
+        "random",
+        "edge",
+        "holdout"
+      ],
+      "calls_failed": 177
+    },
+    {
+      "change": "in a local label, numbers sort before text instead of after it (src/version.rs, cmp_local)",
+      "caught_by": [
+        "suite",
+        "random",
+        "edge",
+        "holdout"
+      ],
+      "calls_failed": 202
+    },
+    {
+      "change": "U+001C to U+001F stop counting as whitespace, as in Rust's char::is_whitespace (src/pyws.rs)",
+      "caught_by": [
+        "random",
+        "edge",
+        "holdout"
+      ],
+      "calls_failed": 683
+    }
+  ],
+  "divergences": [],
+  "benchmark": {
+    "in_process": "100,000 items each, best of 5, three interleaved runs; Rust release build vs Python 3.14.7 with packaging 26.4: parse and str() 85.0-94.2 ms vs 272.1-282.3 ms; sorting 1,000 parsed versions 100 times 57.0-62.1 ms vs 97.3-106.8 ms; SpecifierSet('>=1.0, !=1.3.*, <50').contains on strings 75.0-81.7 ms vs 264.8-312.2 ms; filter of 1,000 strings 100 times 75.3-76.0 ms vs 259.9-312.1 ms (bench/bench.rs, bench/bench.py)",
+    "replay_overhead": "cargo test replays the suite tape (42,506 calls, reading and comparing included) in 190-248 ms in process; replaying the same tape through the adapter process with the harness took 4.0 s and 8.2 s wall in two runs, uv start-up included",
+    "machine": "Apple M5 Max, macOS 26.5.1; other jobs ran at the same time (load average about 30)"
+  },
+  "reproduce": "./verify.sh (cargo test, which replays every tape exactly, and the tape hashes) or ./verify.sh --full (also records all four tapes again from packaging 26.4 and requires them byte for byte, the coverage and the fault check)",
+  "verified": "2026-12-03",
+  "mutation": {
+    "tool": "pgchangeling mutate",
+    "driven_by": "tape replay only",
+    "mutants": 488,
+    "killed": 368,
+    "survived": 85,
+    "unviable": 26,
+    "timeout": 9,
+    "score": 0.8124,
+    "by_tape": {
+      "shadow/edge.jsonl": 366,
+      "shadow/holdout.jsonl": 357,
+      "shadow/random.jsonl": 349,
+      "shadow/suite.jsonl": 339
+    },
+    "operators": [
+      "arithmetic",
+      "boolean",
+      "integer",
+      "logical",
+      "not",
+      "relational"
+    ],
+    "survivors": [
+      {
+        "where": "src/adapter.rs:50",
+        "change": "'true' -> 'false'",
+        "why": "the adapter's answer when the port cannot take an argument (a float, list or dict where an item goes); no recorded call gets it"
+      },
+      {
+        "where": "src/adapter.rs:117",
+        "change": "'&&' -> '||'",
+        "why": "missed, not killed: every object item on the tapes is {\"Version\": text}; an object with one other key would be read as a version"
+      },
+      {
+        "where": "src/adapter.rs:200",
+        "change": "'1' -> '2'",
+        "why": "equivalent: a missing required argument becomes None, and the function raises the same TypeError for None that Python raises for the missing argument; a count above the number of parameters is never consulted"
+      },
+      {
+        "where": "src/adapter.rs:230",
+        "change": "'2' -> '3'",
+        "why": "equivalent: a missing required argument becomes None, and the function raises the same TypeError for None that Python raises for the missing argument; a count above the number of parameters is never consulted"
+      },
+      {
+        "where": "src/adapter.rs:240",
+        "change": "'1' -> '2'",
+        "why": "equivalent: a missing required argument becomes None, and the function raises the same TypeError for None that Python raises for the missing argument; a count above the number of parameters is never consulted"
+      },
+      {
+        "where": "src/adapter.rs:240",
+        "change": "'1' -> '0'",
+        "why": "equivalent: a missing required argument becomes None, and the function raises the same TypeError for None that Python raises for the missing argument; a count above the number of parameters is never consulted"
+      },
+      {
+        "where": "src/adapter.rs:251",
+        "change": "'1' -> '0'",
+        "why": "equivalent: a missing required argument becomes None, and the function raises the same TypeError for None that Python raises for the missing argument; a count above the number of parameters is never consulted"
+      },
+      {
+        "where": "src/adapter.rs:276",
+        "change": "'2' -> '1'",
+        "why": "equivalent: a missing required argument becomes None, and the function raises the same TypeError for None that Python raises for the missing argument; a count above the number of parameters is never consulted"
+      },
+      {
+        "where": "src/adapter.rs:287",
+        "change": "'1' -> '0'",
+        "why": "equivalent: a missing required argument becomes None, and the function raises the same TypeError for None that Python raises for the missing argument; a count above the number of parameters is never consulted"
+      },
+      {
+        "where": "src/adapter.rs:323",
+        "change": "'2' -> '1'",
+        "why": "equivalent: a missing required argument becomes None, and the function raises the same TypeError for None that Python raises for the missing argument; a count above the number of parameters is never consulted"
+      },
+      {
+        "where": "src/json.rs:21",
+        "change": "'true' -> 'false'",
+        "why": "not reachable by a replay: Value's == is used by tests/tapes.rs to compare answers, not by the adapter"
+      },
+      {
+        "where": "src/json.rs:22",
+        "change": "'==' -> '!='",
+        "why": "not reachable by a replay: Value's == is used by tests/tapes.rs to compare answers, not by the adapter"
+      },
+      {
+        "where": "src/json.rs:23",
+        "change": "'==' -> '!='",
+        "why": "not reachable by a replay: Value's == is used by tests/tapes.rs to compare answers, not by the adapter"
+      },
+      {
+        "where": "src/json.rs:24",
+        "change": "'==' -> '!='",
+        "why": "not reachable by a replay: Value's == is used by tests/tapes.rs to compare answers, not by the adapter"
+      },
+      {
+        "where": "src/json.rs:25",
+        "change": "'==' -> '!='",
+        "why": "not reachable by a replay: Value's == is used by tests/tapes.rs to compare answers, not by the adapter"
+      },
+      {
+        "where": "src/json.rs:27",
+        "change": "'==' -> '!='",
+        "why": "not reachable by a replay: Value's == is used by tests/tapes.rs to compare answers, not by the adapter"
+      },
+      {
+        "where": "src/json.rs:28",
+        "change": "'&&' -> '||'",
+        "why": "not reachable by a replay: Value's == is used by tests/tapes.rs to compare answers, not by the adapter"
+      },
+      {
+        "where": "src/json.rs:29",
+        "change": "'==' -> '!='",
+        "why": "not reachable by a replay: Value's == is used by tests/tapes.rs to compare answers, not by the adapter"
+      },
+      {
+        "where": "src/json.rs:29",
+        "change": "'&&' -> '||'",
+        "why": "not reachable by a replay: Value's == is used by tests/tapes.rs to compare answers, not by the adapter"
+      },
+      {
+        "where": "src/json.rs:29",
+        "change": "'==' -> '!='",
+        "why": "not reachable by a replay: Value's == is used by tests/tapes.rs to compare answers, not by the adapter"
+      },
+      {
+        "where": "src/json.rs:31",
+        "change": "'false' -> 'true'",
+        "why": "not reachable by a replay: Value's == is used by tests/tapes.rs to compare answers, not by the adapter"
+      },
+      {
+        "where": "src/json.rs:107",
+        "change": "'1' -> '2'",
+        "why": "equivalent for the replay: the harness writes a space after every comma, so skipping one more character skips that space; cargo test, which reads the compact tape lines, fails with it"
+      },
+      {
+        "where": "src/json.rs:131",
+        "change": "'1' -> '2'",
+        "why": "equivalent for the replay: the harness writes a space after every colon, so skipping one more character skips that space; cargo test, which reads the compact tape lines, fails with it"
+      },
+      {
+        "where": "src/json.rs:136",
+        "change": "'1' -> '2'",
+        "why": "equivalent for the replay: the harness writes a space after every comma, so skipping one more character skips that space; cargo test, which reads the compact tape lines, fails with it"
+      },
+      {
+        "where": "src/json.rs:223",
+        "change": "'<' -> '<='",
+        "why": "equivalent: writing a space as \\u0020 gives the same JSON string"
+      },
+      {
+        "where": "src/json.rs:284",
+        "change": "removed '!'",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      },
+      {
+        "where": "src/num.rs:26",
+        "change": "'&&' -> '||'",
+        "why": "a debug_assert!, compiled out of the release build the replay runs"
+      },
+      {
+        "where": "src/num.rs:26",
+        "change": "removed '!'",
+        "why": "a debug_assert!, compiled out of the release build the replay runs"
+      },
+      {
+        "where": "src/num.rs:49",
+        "change": "'0' -> '1'",
+        "why": "equivalent: the carried 1 lands one place late (0100 for 1000), and such a digit string still sorts above every shorter number and below every real number of its length, so no comparison changes"
+      },
+      {
+        "where": "src/num.rs:109",
+        "change": "'4300' -> '4301'",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      },
+      {
+        "where": "src/num.rs:109",
+        "change": "'4300' -> '4299'",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      },
+      {
+        "where": "src/num.rs:110",
+        "change": "'4301' -> '4302'",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      },
+      {
+        "where": "src/num.rs:110",
+        "change": "'4301' -> '4300'",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      },
+      {
+        "where": "src/num.rs:116",
+        "change": "'<' -> '<='",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      },
+      {
+        "where": "src/num.rs:117",
+        "change": "'>' -> '>='",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      },
+      {
+        "where": "src/ranges.rs:29",
+        "change": "'1' -> '2'",
+        "why": "equivalent: the boundary after every post-release has an infinite post number, so a larger post rank changes no comparison with a real version"
+      },
+      {
+        "where": "src/ranges.rs:31",
+        "change": "'1' -> '2'",
+        "why": "equivalent: the boundary's infinite post number decides every comparison before the dev rank is read"
+      },
+      {
+        "where": "src/ranges.rs:31",
+        "change": "'1' -> '0'",
+        "why": "equivalent: the boundary's infinite post number decides every comparison before the dev rank is read"
+      },
+      {
+        "where": "src/ranges.rs:94",
+        "change": "'false' -> 'true'",
+        "why": "equivalent: an end with no point is never compared by its inclusive flag"
+      },
+      {
+        "where": "src/ranges.rs:206",
+        "change": "removed '!'",
+        "why": "equivalent: an interval with no lower end and an upper end at the lowest version there is (0.dev0) holds no version either way"
+      },
+      {
+        "where": "src/ranges.rs:206",
+        "change": "'<=' -> '<'",
+        "why": "equivalent: an interval with no lower end and an upper end at the lowest version there is (0.dev0) holds no version either way"
+      },
+      {
+        "where": "src/ranges.rs:211",
+        "change": "removed '!'",
+        "why": "missed, not killed: needs an intersection whose lower end is a boundary and whose upper end is the version right after it, with the item reaching the interval path (a local label, ~=, === or a wildcard in the set); the added calls did not produce one"
+      },
+      {
+        "where": "src/ranges.rs:213",
+        "change": "'<' -> '<='",
+        "why": "missed, not killed: as for line 211, an intersection whose ends meet right after a boundary"
+      },
+      {
+        "where": "src/ranges.rs:217",
+        "change": "'&&' -> '||'",
+        "why": "missed, not killed: needs an intersection that closes on a single version from both sides through the interval path"
+      },
+      {
+        "where": "src/ranges.rs:219",
+        "change": "'>' -> '>='",
+        "why": "equivalent: a lower end equal to the upper end is handled on line 217 first, so > and >= agree here"
+      },
+      {
+        "where": "src/ranges.rs:298",
+        "change": "'true' -> 'false'",
+        "why": "equivalent: the end is a boundary between real versions, so whether it is inclusive never decides a version"
+      },
+      {
+        "where": "src/ranges.rs:314",
+        "change": "'false' -> 'true'",
+        "why": "equivalent: the end is a boundary between real versions, so whether it is inclusive never decides a version"
+      },
+      {
+        "where": "src/ranges.rs:325",
+        "change": "'<=' -> '<'",
+        "why": "equivalent: no version lies below the lowest one (0.dev0), so an empty interval and one that ends there match the same nothing"
+      },
+      {
+        "where": "src/specifiers.rs:241",
+        "change": "'1' -> '0'",
+        "why": "equivalent: the grammar reads one or more release numbers, so a version with none never reaches this check"
+      },
+      {
+        "where": "src/specifiers.rs:259",
+        "change": "'1' -> '0'",
+        "why": "equivalent: the grammar reads one or more release numbers, so a version with none never reaches this check"
+      },
+      {
+        "where": "src/specifiers.rs:268",
+        "change": "'1' -> '0'",
+        "why": "equivalent: the grammar reads one or more release numbers, so a version with none never reaches this check"
+      },
+      {
+        "where": "src/specifiers.rs:361",
+        "change": "'==' -> '!='",
+        "why": "not reachable by a replay: Specifier::equals is Rust API the adapter does not call"
+      },
+      {
+        "where": "src/specifiers.rs:631",
+        "change": "'true' -> 'false'",
+        "why": "equivalent on every recorded call: it sends every item through the interval path instead of packaging's fast path, and the two agree, as packaging means them to"
+      },
+      {
+        "where": "src/specifiers.rs:649",
+        "change": "'&&' -> '||'",
+        "why": "equivalent: with the change a string item is passed to filter as text, which parses it as contains would"
+      },
+      {
+        "where": "src/version.rs:100",
+        "change": "'1' -> '0'",
+        "why": "equivalent: the grammar reads one or more release numbers, so a version with none never reaches this check"
+      },
+      {
+        "where": "src/version.rs:197",
+        "change": "'true' -> 'false'",
+        "why": "missed, not killed: the flag on a parsed wildcard; every recorded wildcard specifier keeps its .* in the text, which the specifier code reads instead"
+      },
+      {
+        "where": "src/version.rs:277",
+        "change": "'||' -> '&&'",
+        "why": "equivalent: packaging's fast path for digits and dots is an optimisation; the full parser gives the same answer"
+      },
+      {
+        "where": "src/version.rs:435",
+        "change": "'>' -> '>='",
+        "why": "missed, not killed: trim_release feeds only the canonical form that str() of a SpecifierSet uses to drop duplicates; no recorded set holds two specifiers that differ only in trailing zeros of a version of all zeros"
+      },
+      {
+        "where": "src/version.rs:435",
+        "change": "'1' -> '2'",
+        "why": "missed, not killed: trim_release feeds only the canonical form that str() of a SpecifierSet uses to drop duplicates; no recorded set holds two specifiers that differ only in trailing zeros of a version of all zeros"
+      },
+      {
+        "where": "src/version.rs:435",
+        "change": "'1' -> '0'",
+        "why": "missed, not killed: trim_release feeds only the canonical form that str() of a SpecifierSet uses to drop duplicates; no recorded set holds two specifiers that differ only in trailing zeros of a version of all zeros"
+      },
+      {
+        "where": "src/version.rs:444",
+        "change": "'0' -> '1'",
+        "why": "equivalent: keeping a single zero for a release of all zeros does it for every key alike, so no two keys change order"
+      },
+      {
+        "where": "src/version.rs:449",
+        "change": "'1' -> '2'",
+        "why": "equivalent: -2 still sorts below every pre-release rank, as -1 did"
+      },
+      {
+        "where": "src/version.rs:450",
+        "change": "'3' -> '4'",
+        "why": "equivalent: 4 still sorts above every pre-release rank, as 3 did"
+      },
+      {
+        "where": "src/version.rs:576",
+        "change": "'0' -> '1'",
+        "why": "equivalent: keeping a single zero for a release of all zeros does it for every key alike, so no two keys change order"
+      },
+      {
+        "where": "src/version.rs:580",
+        "change": "'1' -> '2'",
+        "why": "equivalent: -2 still sorts below every pre-release rank, as -1 did"
+      },
+      {
+        "where": "src/version.rs:581",
+        "change": "'3' -> '4'",
+        "why": "equivalent: 4 still sorts above every pre-release rank, as 3 did"
+      },
+      {
+        "where": "src/version.rs:600",
+        "change": "'==' -> '!='",
+        "why": "not reachable by a replay: Version's == is Rust API; the paths the adapter takes compare with cmp"
+      },
+      {
+        "where": "src/version.rs:667",
+        "change": "'0' -> '1'",
+        "why": "missed, not killed: ties a version's key with the point just past it, which only the interval path compares; no recorded call puts an item on such an end"
+      },
+      {
+        "where": "src/version.rs:668",
+        "change": "'1' -> '2'",
+        "why": "missed, not killed: ties the point just past a version with the version or with its local labels, which only the interval path compares"
+      },
+      {
+        "where": "src/version.rs:668",
+        "change": "'1' -> '0'",
+        "why": "missed, not killed: ties the point just past a version with the version or with its local labels, which only the interval path compares"
+      },
+      {
+        "where": "src/version.rs:669",
+        "change": "'2' -> '1'",
+        "why": "missed, not killed: ties a local label with the point just past a version, which only the interval path compares"
+      },
+      {
+        "where": "src/version.rs:670",
+        "change": "'3' -> '4'",
+        "why": "equivalent: 4 still sorts after every other tail, as 3 did"
+      },
+      {
+        "where": "src/version.rs:737",
+        "change": "'4301' -> '4302'",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      },
+      {
+        "where": "src/version.rs:737",
+        "change": "'4301' -> '4300'",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      },
+      {
+        "where": "src/version.rs:741",
+        "change": "'4301' -> '4302'",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      },
+      {
+        "where": "src/version.rs:741",
+        "change": "'4301' -> '4300'",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      },
+      {
+        "where": "src/version.rs:764",
+        "change": "'2' -> '3'",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      },
+      {
+        "where": "src/version.rs:764",
+        "change": "'2' -> '1'",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      },
+      {
+        "where": "src/version.rs:766",
+        "change": "'0' -> '1'",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      },
+      {
+        "where": "src/version.rs:766",
+        "change": "'<' -> '<='",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      },
+      {
+        "where": "src/version.rs:766",
+        "change": "'1' -> '2'",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      },
+      {
+        "where": "src/version.rs:766",
+        "change": "'1' -> '0'",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      },
+      {
+        "where": "src/version.rs:768",
+        "change": "'0' -> '1'",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      },
+      {
+        "where": "src/version.rs:769",
+        "change": "'1' -> '2'",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      },
+      {
+        "where": "src/version.rs:769",
+        "change": "'1' -> '0'",
+        "why": "inside a #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it"
+      }
+    ]
+  }
+}

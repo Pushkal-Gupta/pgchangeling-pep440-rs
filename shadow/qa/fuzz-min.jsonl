@@ -1,0 +1,5 @@
+{"fn":"pep440:sort","args":[{}],"kwargs":{},"result":[],"error":null,"state":null}
+{"fn":"pep440:specifier","args":["",{}],"kwargs":{},"result":null,"error":"InvalidSpecifier","state":null}
+{"fn":"pep440:specifier_contains","args":[{},[],true],"kwargs":{"spec_prereleases":false},"result":null,"error":"TypeError","state":null}
+{"fn":"pep440:specifier_filter","args":["",[],{}],"kwargs":{"spec_prereleases":true},"result":null,"error":"InvalidSpecifier","state":null}
+{"fn":"pep440:specifier_set","args":[0,""],"kwargs":{},"result":null,"error":"TypeError","state":null}

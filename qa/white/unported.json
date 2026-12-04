@@ -1,0 +1,442 @@
+{
+ "measured": [
+  "packaging._ranges:BoundaryVersion.__eq__",
+  "packaging._ranges:BoundaryVersion.__gt__",
+  "packaging._ranges:BoundaryVersion.__init__",
+  "packaging._ranges:BoundaryVersion.__lt__",
+  "packaging._ranges:BoundaryVersion.successor",
+  "packaging._ranges:IntervalIndex.__init__",
+  "packaging._ranges:IntervalIndex.contains",
+  "packaging._ranges:LowerBound.__gt__",
+  "packaging._ranges:UpperBound.__lt__",
+  "packaging._ranges:_Bound.__init__",
+  "packaging._ranges:_Bound.filter_key",
+  "packaging._ranges:_base_dev0",
+  "packaging._ranges:_interval_start",
+  "packaging._ranges:_next_prefix_dev0",
+  "packaging._ranges:bounds_for_spec",
+  "packaging._ranges:coerce_version",
+  "packaging._ranges:filter_by_ranges",
+  "packaging._ranges:first_version_after_locals",
+  "packaging._ranges:index_intervals",
+  "packaging._ranges:intersect_ranges",
+  "packaging._ranges:intersect_specifier_bounds",
+  "packaging._ranges:matches_bounds_only",
+  "packaging._ranges:range_is_empty",
+  "packaging._ranges:resolve_prereleases",
+  "packaging._ranges:standard_ranges",
+  "packaging._ranges:wildcard_ranges",
+  "packaging.specifiers:Specifier.__eq__",
+  "packaging.specifiers:Specifier.__hash__",
+  "packaging.specifiers:Specifier.__init__",
+  "packaging.specifiers:Specifier.__str__",
+  "packaging.specifiers:Specifier._canonical_spec",
+  "packaging.specifiers:Specifier._get_spec_version",
+  "packaging.specifiers:Specifier._require_spec_version",
+  "packaging.specifiers:Specifier._to_intervals",
+  "packaging.specifiers:Specifier._to_ranges",
+  "packaging.specifiers:Specifier.contains",
+  "packaging.specifiers:Specifier.filter",
+  "packaging.specifiers:Specifier.operator",
+  "packaging.specifiers:Specifier.prereleases",
+  "packaging.specifiers:Specifier.version",
+  "packaging.specifiers:SpecifierSet.__init__",
+  "packaging.specifiers:SpecifierSet.__len__",
+  "packaging.specifiers:SpecifierSet.__str__",
+  "packaging.specifiers:SpecifierSet._canonical_specs",
+  "packaging.specifiers:SpecifierSet._get_ranges",
+  "packaging.specifiers:SpecifierSet.contains",
+  "packaging.specifiers:SpecifierSet.filter",
+  "packaging.specifiers:SpecifierSet.prereleases",
+  "packaging.specifiers:_apply_prereleases_filter",
+  "packaging.specifiers:_fast_match",
+  "packaging.specifiers:_pep440_filter_prereleases",
+  "packaging.version:Version.__eq__",
+  "packaging.version:Version.__gt__",
+  "packaging.version:Version.__init__",
+  "packaging.version:Version.__le__",
+  "packaging.version:Version.__lt__",
+  "packaging.version:Version.__ne__",
+  "packaging.version:Version.__replace__",
+  "packaging.version:Version.__str__",
+  "packaging.version:Version._key",
+  "packaging.version:Version._trim_release",
+  "packaging.version:Version.base_version",
+  "packaging.version:Version.dev",
+  "packaging.version:Version.epoch",
+  "packaging.version:Version.from_parts",
+  "packaging.version:Version.is_devrelease",
+  "packaging.version:Version.is_postrelease",
+  "packaging.version:Version.is_prerelease",
+  "packaging.version:Version.local",
+  "packaging.version:Version.major",
+  "packaging.version:Version.micro",
+  "packaging.version:Version.minor",
+  "packaging.version:Version.post",
+  "packaging.version:Version.pre",
+  "packaging.version:Version.public",
+  "packaging.version:Version.release",
+  "packaging.version:_cmpkey",
+  "packaging.version:_parse_letter_version",
+  "packaging.version:_parse_local_version",
+  "packaging.version:_validate_dev",
+  "packaging.version:_validate_epoch",
+  "packaging.version:_validate_local",
+  "packaging.version:_validate_post",
+  "packaging.version:_validate_pre",
+  "packaging.version:_validate_release",
+  "packaging.version:normalize_pre"
+ ],
+ "not_ported": [
+  {
+   "target": "packaging.version:__dir__",
+   "line": 66,
+   "why": "__dir__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging.version:parse",
+   "line": 107,
+   "why": "packaging.version.parse, a one-line alias of Version() the wrappers do not call"
+  },
+  {
+   "target": "packaging.version:_BaseVersion.__hash__",
+   "line": 142,
+   "why": "__hash__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging.version:_BaseVersion.__lt__",
+   "line": 148,
+   "why": "a comparison the recorded API never makes; the ones it makes are measured"
+  },
+  {
+   "target": "packaging.version:_BaseVersion.__le__",
+   "line": 154,
+   "why": "a comparison the recorded API never makes; the ones it makes are measured"
+  },
+  {
+   "target": "packaging.version:_BaseVersion.__eq__",
+   "line": 160,
+   "why": "a comparison the recorded API never makes; the ones it makes are measured"
+  },
+  {
+   "target": "packaging.version:_BaseVersion.__ge__",
+   "line": 166,
+   "why": "a comparison the recorded API never makes; the ones it makes are measured"
+  },
+  {
+   "target": "packaging.version:_BaseVersion.__gt__",
+   "line": 172,
+   "why": "a comparison the recorded API never makes; the ones it makes are measured"
+  },
+  {
+   "target": "packaging.version:_BaseVersion.__ne__",
+   "line": 178,
+   "why": "a comparison the recorded API never makes; the ones it makes are measured"
+  },
+  {
+   "target": "packaging.version:_adapt_possessive",
+   "line": 226,
+   "why": "only for Python before 3.11.5, which lacks possessive quantifiers; never runs on 3.14.7"
+  },
+  {
+   "target": "packaging.version:Version.__hash__",
+   "line": 612,
+   "why": "__hash__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging.version:Version.__ge__",
+   "line": 711,
+   "why": "a comparison the recorded API never makes; the ones it makes are measured"
+  },
+  {
+   "target": "packaging.version:Version.__getstate__",
+   "line": 792,
+   "why": "pickling support, which the port does not have"
+  },
+  {
+   "target": "packaging.version:Version.__setstate__",
+   "line": 814,
+   "why": "pickling support, which the port does not have"
+  },
+  {
+   "target": "packaging.version:Version._version",
+   "line": 859,
+   "why": "_version: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging.version:Version._version",
+   "line": 866,
+   "why": "a property setter; the port's objects are not changed after they are built"
+  },
+  {
+   "target": "packaging.version:Version.__repr__",
+   "line": 878,
+   "why": "__repr__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging.version:Version._str",
+   "line": 916,
+   "why": "_str: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging.specifiers:__dir__",
+   "line": 59,
+   "why": "__dir__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging.specifiers:_validate_spec",
+   "line": 63,
+   "why": "pickling support, which the port does not have"
+  },
+  {
+   "target": "packaging.specifiers:_validate_pre",
+   "line": 72,
+   "why": "pickling support, which the port does not have"
+  },
+  {
+   "target": "packaging.specifiers:BaseSpecifier._str",
+   "line": 158,
+   "why": "an abstract method of the base class; the concrete one is measured"
+  },
+  {
+   "target": "packaging.specifiers:BaseSpecifier.__str__",
+   "line": 163,
+   "why": "an abstract method of the base class; the concrete one is measured"
+  },
+  {
+   "target": "packaging.specifiers:BaseSpecifier.__hash__",
+   "line": 170,
+   "why": "an abstract method of the base class; the concrete one is measured"
+  },
+  {
+   "target": "packaging.specifiers:BaseSpecifier.__eq__",
+   "line": 176,
+   "why": "an abstract method of the base class; the concrete one is measured"
+  },
+  {
+   "target": "packaging.specifiers:BaseSpecifier.prereleases",
+   "line": 185,
+   "why": "an abstract method of the base class; the concrete one is measured"
+  },
+  {
+   "target": "packaging.specifiers:BaseSpecifier.prereleases",
+   "line": 194,
+   "why": "a property setter; the port's objects are not changed after they are built"
+  },
+  {
+   "target": "packaging.specifiers:BaseSpecifier.contains",
+   "line": 201,
+   "why": "an abstract method of the base class; the concrete one is measured"
+  },
+  {
+   "target": "packaging.specifiers:BaseSpecifier.filter",
+   "line": 207,
+   "why": "a typing overload stub; the real definition is measured"
+  },
+  {
+   "target": "packaging.specifiers:BaseSpecifier.filter",
+   "line": 215,
+   "why": "a typing overload stub; the real definition is measured"
+  },
+  {
+   "target": "packaging.specifiers:BaseSpecifier.filter",
+   "line": 223,
+   "why": "an abstract method of the base class; the concrete one is measured"
+  },
+  {
+   "target": "packaging.specifiers:Specifier.__replace__",
+   "line": 412,
+   "why": "__replace__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging.specifiers:Specifier.__getstate__",
+   "line": 528,
+   "why": "pickling support, which the port does not have"
+  },
+  {
+   "target": "packaging.specifiers:Specifier.__setstate__",
+   "line": 534,
+   "why": "pickling support, which the port does not have"
+  },
+  {
+   "target": "packaging.specifiers:Specifier.__repr__",
+   "line": 586,
+   "why": "__repr__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging.specifiers:Specifier.__contains__",
+   "line": 675,
+   "why": "__contains__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging.specifiers:SpecifierSet.__replace__",
+   "line": 923,
+   "why": "__replace__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging.specifiers:SpecifierSet.__getstate__",
+   "line": 984,
+   "why": "pickling support, which the port does not have"
+  },
+  {
+   "target": "packaging.specifiers:SpecifierSet.__setstate__",
+   "line": 990,
+   "why": "pickling support, which the port does not have"
+  },
+  {
+   "target": "packaging.specifiers:SpecifierSet.__repr__",
+   "line": 1047,
+   "why": "__repr__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging.specifiers:SpecifierSet.__hash__",
+   "line": 1081,
+   "why": "__hash__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging.specifiers:SpecifierSet.__and__",
+   "line": 1084,
+   "why": "__and__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging.specifiers:SpecifierSet.__eq__",
+   "line": 1116,
+   "why": "a comparison the recorded API never makes; the ones it makes are measured"
+  },
+  {
+   "target": "packaging.specifiers:SpecifierSet.__iter__",
+   "line": 1146,
+   "why": "__iter__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging.specifiers:SpecifierSet.is_unsatisfiable",
+   "line": 1173,
+   "why": "set algebra on specifier sets (packaging 26's new API), which the port does not have"
+  },
+  {
+   "target": "packaging.specifiers:SpecifierSet._check_arbitrary_unsatisfiable",
+   "line": 1208,
+   "why": "set algebra on specifier sets (packaging 26's new API), which the port does not have"
+  },
+  {
+   "target": "packaging.specifiers:SpecifierSet.to_range",
+   "line": 1247,
+   "why": "set algebra on specifier sets (packaging 26's new API), which the port does not have"
+  },
+  {
+   "target": "packaging.specifiers:SpecifierSet._check_relation_operand",
+   "line": 1262,
+   "why": "set algebra on specifier sets (packaging 26's new API), which the port does not have"
+  },
+  {
+   "target": "packaging.specifiers:SpecifierSet.is_subset",
+   "line": 1268,
+   "why": "set algebra on specifier sets (packaging 26's new API), which the port does not have"
+  },
+  {
+   "target": "packaging.specifiers:SpecifierSet.is_superset",
+   "line": 1288,
+   "why": "set algebra on specifier sets (packaging 26's new API), which the port does not have"
+  },
+  {
+   "target": "packaging.specifiers:SpecifierSet.is_disjoint",
+   "line": 1306,
+   "why": "set algebra on specifier sets (packaging 26's new API), which the port does not have"
+  },
+  {
+   "target": "packaging.specifiers:SpecifierSet.__contains__",
+   "line": 1326,
+   "why": "__contains__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging._ranges:BoundaryVersion.__hash__",
+   "line": 136,
+   "why": "__hash__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging._ranges:BoundaryVersion.__repr__",
+   "line": 139,
+   "why": "__repr__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging._ranges:LowerBound.__eq__",
+   "line": 200,
+   "why": "a comparison the recorded API never makes; the ones it makes are measured"
+  },
+  {
+   "target": "packaging._ranges:LowerBound.__lt__",
+   "line": 205,
+   "why": "a comparison the recorded API never makes; the ones it makes are measured"
+  },
+  {
+   "target": "packaging._ranges:LowerBound.__le__",
+   "line": 245,
+   "why": "a comparison the recorded API never makes; the ones it makes are measured"
+  },
+  {
+   "target": "packaging._ranges:LowerBound.__hash__",
+   "line": 263,
+   "why": "__hash__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging._ranges:LowerBound.__repr__",
+   "line": 266,
+   "why": "__repr__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging._ranges:UpperBound.__eq__",
+   "line": 283,
+   "why": "a comparison the recorded API never makes; the ones it makes are measured"
+  },
+  {
+   "target": "packaging._ranges:UpperBound.__gt__",
+   "line": 309,
+   "why": "a comparison the recorded API never makes; the ones it makes are measured"
+  },
+  {
+   "target": "packaging._ranges:UpperBound.__hash__",
+   "line": 327,
+   "why": "__hash__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging._ranges:UpperBound.__repr__",
+   "line": 330,
+   "why": "__repr__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging._ranges:IntervalIndex.__iter__",
+   "line": 355,
+   "why": "__iter__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging._ranges:IntervalIndex.__len__",
+   "line": 358,
+   "why": "__len__: a Python protocol method the recorded API does not use"
+  },
+  {
+   "target": "packaging._ranges:trim_release",
+   "line": 409,
+   "why": "set algebra on specifier sets (packaging 26's new API), which the port does not have"
+  },
+  {
+   "target": "packaging._ranges:ranges_are_disjoint",
+   "line": 514,
+   "why": "set algebra on specifier sets (packaging 26's new API), which the port does not have"
+  },
+  {
+   "target": "packaging._ranges:_nearest_release_above_prerelease",
+   "line": 608,
+   "why": "set algebra on specifier sets (packaging 26's new API), which the port does not have"
+  },
+  {
+   "target": "packaging._ranges:_lowest_release_at_or_above",
+   "line": 620,
+   "why": "set algebra on specifier sets (packaging 26's new API), which the port does not have"
+  },
+  {
+   "target": "packaging._ranges:ranges_are_prerelease_only",
+   "line": 643,
+   "why": "set algebra on specifier sets (packaging 26's new API), which the port does not have"
+  }
+ ]
+}

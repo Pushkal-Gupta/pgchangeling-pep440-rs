@@ -1,0 +1,2336 @@
+{
+  "functions": [
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L126 -> L128 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L126 -> L127 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 3197,
+      "complexity": 2,
+      "target": "packaging._ranges:BoundaryVersion.__eq__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L134 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 1400,
+      "complexity": 1,
+      "target": "packaging._ranges:BoundaryVersion.__gt__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L91 -> L92 -> L93 -> L95 -> L96 -> L97 -> L101 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L91 -> L92 -> L93 -> L95 -> L96 -> L97 -> L99 -> L101 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 5781,
+      "complexity": 2,
+      "target": "packaging._ranges:BoundaryVersion.__init__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L131 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 1734,
+      "complexity": 1,
+      "target": "packaging._ranges:BoundaryVersion.__lt__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L111 -> L114 -> L115 -> L123 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L111 -> L114 -> L116 -> L123 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L111 -> L114 -> L116 -> L118 -> L119 -> L123 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L111 -> L112 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 1171,
+      "complexity": 4,
+      "target": "packaging._ranges:BoundaryVersion.successor",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L350 -> L352 -> L353 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 4843,
+      "complexity": 1,
+      "target": "packaging._ranges:IntervalIndex.__init__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L362 -> L363 -> L366 -> L367 -> L369 -> L370 -> L371 -> L375 -> L376 -> L378 -> L385 -> L388 -> L391 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L362 -> L363 -> L366 -> L367 -> L369 -> L370 -> L371 -> L372 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L362 -> L363 -> L364 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L362 -> L363 -> L366 -> L367 -> L369 -> L370 -> L371 -> L375 -> L376 -> L378 -> L379 -> L380 -> L381 -> L382 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L362 -> L363 -> L366 -> L367 -> L369 -> L391 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 66572,
+      "complexity": 5,
+      "target": "packaging._ranges:IntervalIndex.contains",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L228 -> L230 -> L232 -> L235 -> L236 -> L237 -> L238 -> L239 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L228 -> L230 -> L231 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L228 -> L230 -> L232 -> L235 -> L236 -> L237 -> L238 -> L243 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L228 -> L230 -> L232 -> L233 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L228 -> L230 -> L232 -> L235 -> L236 -> L237 -> L240 -> L243 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L228 -> L230 -> L232 -> L235 -> L236 -> L237 -> L240 -> L241 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P7",
+          "path": "entry -> L228 -> L229 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 11306,
+      "complexity": 7,
+      "target": "packaging._ranges:LowerBound.__gt__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L289 -> L292 -> L293 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L289 -> L292 -> L294 -> L295 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L289 -> L292 -> L294 -> L298 -> L299 -> L300 -> L303 -> L307 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L289 -> L292 -> L294 -> L298 -> L299 -> L300 -> L301 -> L302 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L289 -> L292 -> L294 -> L298 -> L299 -> L300 -> L303 -> L304 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L289 -> L292 -> L294 -> L298 -> L299 -> L300 -> L301 -> L307 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P7",
+          "path": "entry -> L289 -> L290 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 11306,
+      "complexity": 7,
+      "target": "packaging._ranges:UpperBound.__lt__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L154 -> L155 -> L157 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 33925,
+      "complexity": 1,
+      "target": "packaging._ranges:_Bound.__init__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L161 -> L162 -> L165 -> L166 -> L170 -> L173 -> L176 -> L177 -> L181 -> L184 -> L185 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L161 -> L162 -> L165 -> L166 -> L170 -> L171 -> L184 -> L185 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L161 -> L162 -> L165 -> L166 -> L170 -> L173 -> L176 -> L179 -> L181 -> L182 -> L184 -> L185 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L161 -> L162 -> L165 -> L166 -> L170 -> L173 -> L176 -> L179 -> L181 -> L184 -> L185 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L161 -> L162 -> L165 -> L166 -> L167 -> L184 -> L185 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L161 -> L162 -> L163 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 32994,
+      "complexity": 6,
+      "target": "packaging._ranges:_Bound.filter_key",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L425 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 4093,
+      "complexity": 1,
+      "target": "packaging._ranges:_base_dev0",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L341 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 151,
+      "complexity": 1,
+      "target": "packaging._ranges:_interval_start",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L419 -> L420 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 7604,
+      "complexity": 1,
+      "target": "packaging._ranges:_next_prefix_dev0",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L754 -> L756 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L754 -> L755 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 22140,
+      "complexity": 2,
+      "target": "packaging._ranges:bounds_for_spec",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L429 -> L430 -> L431 -> L434 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L429 -> L430 -> L431 -> L433 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L429 -> L434 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 290838,
+      "complexity": 3,
+      "target": "packaging._ranges:coerce_version",
+      "unmapped_calls": 82
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L549 -> L550 -> L551 -> L552 -> L557 -> L566 -> L567 -> L568 -> L570 -> L604 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L549 -> L550 -> L551 -> L552 -> L557 -> L566 -> L567 -> L568 -> L570 -> L604 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L549 -> L550 -> L551 -> L552 -> L557 -> L566 -> L570 -> L604 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L549 -> L550 -> L551 -> L552 -> L557 -> L566 -> L570 -> L604 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L549 -> L550 -> L551 -> L552 -> L557 -> L566 -> L567 -> L568 -> L570 -> L604 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L549 -> L550 -> L551 -> L552 -> L557 -> L566 -> L570 -> L604 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P7",
+          "path": "entry -> L549 -> L550 -> L551 -> L552 -> L557 -> L566 -> L567 -> L568 -> L570 -> L604 -> L605 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P8",
+          "path": "entry -> L549 -> L550 -> L551 -> L552 -> L557 -> L566 -> L567 -> L568 -> L570 -> L604 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P9",
+          "path": "entry -> L549 -> L550 -> L551 -> L552 -> L557 -> L566 -> L567 -> L568 -> L570 -> L604 -> L605 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P10",
+          "path": "entry -> L549 -> L550 -> L551 -> L552 -> L557 -> L566 -> L570 -> L604 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P11",
+          "path": "entry -> L549 -> L563 -> L564 -> L566 -> L567 -> L568 -> L570 -> L604 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P12",
+          "path": "entry -> L549 -> L563 -> L564 -> L566 -> L570 -> L604 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P13",
+          "path": "entry -> L549 -> L563 -> L564 -> L566 -> L567 -> L568 -> L570 -> L604 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P14",
+          "path": "entry -> L549 -> L563 -> L564 -> L566 -> L567 -> L568 -> L570 -> L604 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P15",
+          "path": "entry -> L549 -> L563 -> L564 -> L566 -> L570 -> L604 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P16",
+          "path": "entry -> L549 -> L563 -> L564 -> L566 -> L567 -> L568 -> L570 -> L604 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P17",
+          "path": "entry -> L549 -> L563 -> L564 -> L566 -> L567 -> L568 -> L570 -> L604 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P18",
+          "path": "entry -> L549 -> L563 -> L564 -> L566 -> L570 -> L604 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 6386,
+      "complexity": 18,
+      "target": "packaging._ranges:filter_by_ranges",
+      "unmapped_calls": 9
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L439 -> L442 -> L443 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L439 -> L440 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 771,
+      "complexity": 2,
+      "target": "packaging._ranges:first_version_after_locals",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L400 -> L401 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 16077,
+      "complexity": 1,
+      "target": "packaging._ranges:index_intervals",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L492 -> L493 -> L494 -> L511 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L492 -> L493 -> L494 -> L511 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L492 -> L493 -> L494 -> L511 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L492 -> L493 -> L494 -> L511 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 6099,
+      "complexity": 4,
+      "target": "packaging._ranges:intersect_ranges",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L763 -> L764 -> L769 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L763 -> L764 -> L765 -> L766 -> L767 -> L769 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L763 -> L764 -> L765 -> L766 -> L767 -> L769 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 4786,
+      "complexity": 3,
+      "target": "packaging._ranges:intersect_specifier_bounds",
+      "unmapped_calls": 6
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L780 -> L783 -> L784 -> L785 -> L787 -> L788 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L780 -> L783 -> L784 -> L789 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L780 -> L783 -> L784 -> L785 -> L786 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L780 -> L781 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L780 -> L783 -> L784 -> L789 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 9691,
+      "complexity": 5,
+      "target": "packaging._ranges:matches_bounds_only",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L453 -> L454 -> L455 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L453 -> L454 -> L457 -> L458 -> L467 -> L468 -> L469 -> L474 -> L481 -> L484 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L453 -> L454 -> L457 -> L458 -> L467 -> L468 -> L469 -> L470 -> L471 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L453 -> L454 -> L457 -> L458 -> L467 -> L468 -> L469 -> L470 -> L472 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L453 -> L454 -> L457 -> L458 -> L467 -> L468 -> L469 -> L474 -> L475 -> L476 -> L477 -> L479 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L453 -> L454 -> L457 -> L458 -> L467 -> L468 -> L469 -> L474 -> L475 -> L476 -> L481 -> L484 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P7",
+          "path": "entry -> L453 -> L454 -> L457 -> L458 -> L467 -> L468 -> L469 -> L474 -> L475 -> L476 -> L477 -> L478 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P8",
+          "path": "entry -> L453 -> L454 -> L457 -> L458 -> L467 -> L468 -> L469 -> L474 -> L481 -> L482 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P9",
+          "path": "entry -> L453 -> L454 -> L457 -> L458 -> L461 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 11306,
+      "complexity": 9,
+      "target": "packaging._ranges:range_is_empty",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L800 -> L803 -> L806 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L800 -> L801 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L800 -> L803 -> L804 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 11072,
+      "complexity": 3,
+      "target": "packaging._ranges:resolve_prereleases",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L681 -> L682 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L681 -> L684 -> L692 -> L711 -> L721 -> L728 -> L732 -> L733 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L681 -> L684 -> L692 -> L711 -> L721 -> L728 -> L732 -> L735 -> L736 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L681 -> L684 -> L685 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L681 -> L684 -> L692 -> L711 -> L714 -> L717 -> L719 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L681 -> L684 -> L692 -> L711 -> L714 -> L717 -> L718 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P7",
+          "path": "entry -> L681 -> L684 -> L692 -> L693 -> L698 -> L704 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P8",
+          "path": "entry -> L681 -> L684 -> L692 -> L693 -> L696 -> L697 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P9",
+          "path": "entry -> L681 -> L684 -> L692 -> L693 -> L698 -> L700 -> L701 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P10",
+          "path": "entry -> L681 -> L684 -> L692 -> L711 -> L721 -> L722 -> L723 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P11",
+          "path": "entry -> L681 -> L684 -> L692 -> L711 -> L721 -> L728 -> L732 -> L735 -> L741 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 18047,
+      "complexity": 11,
+      "target": "packaging._ranges:standard_ranges",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L663 -> L664 -> L665 -> L666 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L663 -> L664 -> L665 -> L668 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 4093,
+      "complexity": 2,
+      "target": "packaging._ranges:wildcard_ranges",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L661 -> L666 -> L669 -> L671 -> L673 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L661 -> L662 -> L665 -> exit",
+          "taken": false
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L661 -> L662 -> L663 -> L669 -> L671 -> L673 -> exit",
+          "taken": false
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L661 -> L662 -> L663 -> L669 -> L671 -> L672 -> L673 -> exit",
+          "taken": false
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L661 -> L662 -> L663 -> L669 -> L670 -> L671 -> L673 -> exit",
+          "taken": false
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L661 -> L666 -> L667 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 62,
+      "complexity": 6,
+      "target": "packaging.specifiers:Specifier.__eq__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L638 -> L639 -> L640 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L638 -> L640 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 2977,
+      "complexity": 2,
+      "target": "packaging.specifiers:Specifier.__hash__",
+      "unmapped_calls": 11
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L387 -> L390 -> L391 -> L393 -> L394 -> L398 -> L401 -> L404 -> L407 -> L410 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L387 -> L390 -> L391 -> L392 -> L398 -> L401 -> L404 -> L407 -> L410 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L387 -> L388 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L387 -> L390 -> L391 -> L393 -> L396 -> L398 -> L401 -> L404 -> L407 -> L410 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 97541,
+      "complexity": 4,
+      "target": "packaging.specifiers:Specifier.__init__",
+      "unmapped_calls": 31
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L612 -> L613 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 9848,
+      "complexity": 1,
+      "target": "packaging.specifiers:Specifier.__str__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L617 -> L618 -> L621 -> L622 -> L625 -> L626 -> L631 -> L633 -> L634 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L617 -> L618 -> L621 -> L622 -> L623 -> L633 -> L634 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L617 -> L618 -> L619 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 2977,
+      "complexity": 3,
+      "target": "packaging.specifiers:Specifier._canonical_spec",
+      "unmapped_calls": 11
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L454 -> L457 -> L458 -> L459 -> L460 -> L461 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L454 -> L457 -> L458 -> L460 -> L461 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L454 -> L455 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 63095,
+      "complexity": 3,
+      "target": "packaging.specifiers:Specifier._get_spec_version",
+      "unmapped_calls": 55
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L469 -> L470 -> L471 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 51389,
+      "complexity": 1,
+      "target": "packaging.specifiers:Specifier._require_spec_version",
+      "unmapped_calls": 27
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L475 -> L476 -> L477 -> L478 -> L484 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L475 -> L476 -> L484 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 22148,
+      "complexity": 2,
+      "target": "packaging.specifiers:Specifier._to_intervals",
+      "unmapped_calls": 8
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L488 -> L489 -> L492 -> L493 -> L494 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L488 -> L489 -> L490 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 11299,
+      "complexity": 2,
+      "target": "packaging.specifiers:Specifier._to_ranges",
+      "unmapped_calls": 2
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L730 -> L733 -> L734 -> L738 -> L739 -> L741 -> L746 -> L747 -> L748 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L730 -> L731 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L730 -> L733 -> L734 -> L738 -> L741 -> L746 -> L747 -> L748 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L730 -> L733 -> L734 -> L738 -> L741 -> L742 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L730 -> L733 -> L734 -> L738 -> L739 -> L741 -> L746 -> L747 -> L750 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L730 -> L733 -> L734 -> L736 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 58818,
+      "complexity": 6,
+      "target": "packaging.specifiers:Specifier.contains",
+      "unmapped_calls": 19
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L808 -> L809 -> L811 -> L812 -> L813 -> L818 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L808 -> L811 -> L812 -> L813 -> L818 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L808 -> L809 -> L811 -> L820 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 43119,
+      "complexity": 3,
+      "target": "packaging.specifiers:Specifier.filter",
+      "unmapped_calls": 7
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L575 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 70062,
+      "complexity": 1,
+      "target": "packaging.specifiers:Specifier.operator",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L500 -> L505 -> L506 -> L511 -> L516 -> L517 -> L522 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L500 -> L505 -> L506 -> L511 -> L516 -> L517 -> L518 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L500 -> L505 -> L506 -> L507 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L500 -> L505 -> L506 -> L511 -> L512 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L500 -> L501 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 20373,
+      "complexity": 5,
+      "target": "packaging.specifiers:Specifier.prereleases",
+      "unmapped_calls": 28
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L584 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 66738,
+      "complexity": 1,
+      "target": "packaging.specifiers:Specifier.version",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L900 -> L903 -> L905 -> L907 -> L915 -> L916 -> L917 -> L921 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L900 -> L910 -> L913 -> L915 -> L916 -> L917 -> L921 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 38990,
+      "complexity": 2,
+      "target": "packaging.specifiers:SpecifierSet.__init__",
+      "unmapped_calls": 3478
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L1144 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 2113,
+      "complexity": 1,
+      "target": "packaging.specifiers:SpecifierSet.__len__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L1079 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 2113,
+      "complexity": 1,
+      "target": "packaging.specifiers:SpecifierSet.__str__",
+      "unmapped_calls": 11
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L954 -> L955 -> L956 -> L957 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L954 -> L957 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 2113,
+      "complexity": 2,
+      "target": "packaging.specifiers:SpecifierSet._canonical_specs",
+      "unmapped_calls": 11
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L1162 -> L1165 -> L1166 -> L1171 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L1162 -> L1165 -> L1168 -> L1171 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L1162 -> L1163 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 9396,
+      "complexity": 3,
+      "target": "packaging.specifiers:SpecifierSet._get_ranges",
+      "unmapped_calls": 7
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L1387 -> L1389 -> L1394 -> L1397 -> L1400 -> L1401 -> L1407 -> L1408 -> L1413 -> L1420 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L1387 -> L1389 -> L1394 -> L1397 -> L1400 -> L1401 -> L1407 -> L1408 -> L1413 -> L1414 -> L1415 -> L1417 -> L1418 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L1387 -> L1389 -> L1394 -> L1397 -> L1400 -> L1401 -> L1407 -> L1408 -> L1413 -> L1414 -> L1415 -> L1417 -> L1418 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L1387 -> L1389 -> L1394 -> L1395 -> L1400 -> L1426 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L1387 -> L1389 -> L1394 -> L1397 -> L1400 -> L1426 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L1387 -> L1389 -> L1390 -> L1394 -> L1397 -> L1400 -> L1426 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P7",
+          "path": "entry -> L1387 -> L1389 -> L1394 -> L1397 -> L1400 -> L1401 -> L1405 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P8",
+          "path": "entry -> L1387 -> L1389 -> L1394 -> L1397 -> L1400 -> L1401 -> L1407 -> L1408 -> L1413 -> L1414 -> L1415 -> L1416 -> L1422 -> L1424 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P9",
+          "path": "entry -> L1387 -> L1389 -> L1394 -> L1397 -> L1400 -> L1401 -> L1407 -> L1408 -> L1413 -> L1414 -> L1415 -> L1416 -> L1422 -> L1424 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 30373,
+      "complexity": 9,
+      "target": "packaging.specifiers:SpecifierSet.contains",
+      "unmapped_calls": 20
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L1504 -> L1507 -> L1508 -> L1521 -> L1522 -> L1523 -> L1524 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L1504 -> L1507 -> L1508 -> L1510 -> L1511 -> L1519 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L1504 -> L1507 -> L1527 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L1504 -> L1505 -> L1507 -> L1527 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L1504 -> L1507 -> L1508 -> L1521 -> L1522 -> L1524 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 9710,
+      "complexity": 5,
+      "target": "packaging.specifiers:SpecifierSet.filter",
+      "unmapped_calls": 10
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L963 -> L969 -> L974 -> L977 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L963 -> L969 -> L974 -> L975 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L963 -> L969 -> L970 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L963 -> L964 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 9700,
+      "complexity": 4,
+      "target": "packaging.specifiers:SpecifierSet.prereleases",
+      "unmapped_calls": 11
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L833 -> L834 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L833 -> L835 -> L836 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L833 -> L835 -> L837 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 46426,
+      "complexity": 3,
+      "target": "packaging.specifiers:_apply_prereleases_filter",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L98 -> L101 -> L104 -> L106 -> L107 -> L109 -> L110 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L98 -> L101 -> L104 -> L106 -> L107 -> L109 -> L111 -> L113 -> L115 -> L121 -> L122 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L98 -> L101 -> L104 -> L106 -> L107 -> L109 -> L111 -> L113 -> L114 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L98 -> L101 -> L102 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L98 -> L101 -> L104 -> L106 -> L107 -> L109 -> L111 -> L113 -> L115 -> L116 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L98 -> L101 -> L104 -> L106 -> L107 -> L109 -> L111 -> L112 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P7",
+          "path": "entry -> L98 -> L101 -> L104 -> L106 -> L107 -> L109 -> L111 -> L113 -> L115 -> L121 -> L124 -> L127 -> L129 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P8",
+          "path": "entry -> L98 -> L101 -> L104 -> L106 -> L107 -> L109 -> L111 -> L113 -> L115 -> L121 -> L124 -> L127 -> L128 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P9",
+          "path": "entry -> L98 -> L101 -> L104 -> L106 -> L107 -> L109 -> L111 -> L113 -> L115 -> L121 -> L124 -> L133 -> L135 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P10",
+          "path": "entry -> L98 -> L101 -> L104 -> L106 -> L107 -> L109 -> L111 -> L113 -> L115 -> L121 -> L124 -> L133 -> L134 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 38695,
+      "complexity": 10,
+      "target": "packaging.specifiers:_fast_match",
+      "unmapped_calls": 8
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L1537 -> L1538 -> L1540 -> L1541 -> L1568 -> L1569 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L1537 -> L1538 -> L1540 -> L1541 -> L1568 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L1537 -> L1538 -> L1540 -> L1541 -> L1568 -> L1569 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L1537 -> L1538 -> L1540 -> L1541 -> L1568 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L1537 -> L1538 -> L1540 -> L1541 -> L1568 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L1537 -> L1538 -> L1540 -> L1541 -> L1568 -> L1569 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P7",
+          "path": "entry -> L1537 -> L1538 -> L1540 -> L1541 -> L1568 -> L1569 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P8",
+          "path": "entry -> L1537 -> L1538 -> L1540 -> L1541 -> L1568 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 1963,
+      "complexity": 8,
+      "target": "packaging.specifiers:_pep440_filter_prereleases",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L685 -> L706 -> L707 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L685 -> L686 -> L687 -> L695 -> L704 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L685 -> L686 -> L695 -> L696 -> L704 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L685 -> L686 -> L695 -> L704 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L685 -> L706 -> L709 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 4242,
+      "complexity": 5,
+      "target": "packaging.version:Version.__eq__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L739 -> L740 -> L741 -> L749 -> L750 -> L758 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L739 -> L760 -> L761 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L739 -> L740 -> L749 -> L758 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L739 -> L760 -> L763 -> exit",
+          "taken": false
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L739 -> L740 -> L749 -> L750 -> L758 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 18306,
+      "complexity": 5,
+      "target": "packaging.version:Version.__gt__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L433 -> L434 -> L438 -> L461 -> L462 -> L465 -> L467 -> L468 -> L471 -> L472 -> L475 -> L476 -> L479 -> L480 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L433 -> L434 -> L438 -> L461 -> L462 -> L465 -> L466 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L433 -> L434 -> L438 -> L439 -> L440 -> L447 -> L448 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L433 -> L434 -> L438 -> L439 -> L440 -> L451 -> L452 -> L453 -> L454 -> L455 -> L456 -> L457 -> L458 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L433 -> L434 -> L436 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L433 -> L434 -> L438 -> L439 -> L440 -> L442 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P7",
+          "path": "entry -> L433 -> L434 -> L438 -> L461 -> L462 -> L464 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P8",
+          "path": "entry -> L433 -> L434 -> L438 -> L439 -> L440 -> L447 -> L449 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 346139,
+      "complexity": 8,
+      "target": "packaging.version:Version.__init__",
+      "unmapped_calls": 127
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L658 -> L659 -> L660 -> L668 -> L669 -> L677 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L658 -> L659 -> L660 -> L668 -> L677 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L658 -> L659 -> L668 -> L677 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L658 -> L679 -> L682 -> exit",
+          "taken": false
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L658 -> L679 -> L680 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 4916,
+      "complexity": 5,
+      "target": "packaging.version:Version.__le__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L631 -> L632 -> L641 -> L650 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L631 -> L632 -> L633 -> L641 -> L642 -> L650 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L631 -> L632 -> L633 -> L641 -> L650 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L631 -> L652 -> L653 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L631 -> L652 -> L655 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 31913,
+      "complexity": 5,
+      "target": "packaging.version:Version.__lt__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L766 -> L767 -> L768 -> L776 -> L777 -> L785 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L766 -> L767 -> L768 -> L776 -> L785 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L766 -> L787 -> L788 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L766 -> L767 -> L776 -> L777 -> L785 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L766 -> L787 -> L790 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 5047,
+      "complexity": 5,
+      "target": "packaging.version:Version.__ne__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L568 -> L569 -> L570 -> L571 -> L572 -> L573 -> L575 -> L585 -> L586 -> L587 -> L588 -> L589 -> L590 -> L591 -> L592 -> L593 -> L595 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L568 -> L569 -> L570 -> L571 -> L572 -> L573 -> L575 -> L583 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 8041,
+      "complexity": 2,
+      "target": "packaging.version:Version.__replace__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L892 -> L895 -> L899 -> L900 -> L903 -> L907 -> L911 -> L914 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L892 -> L895 -> L899 -> L903 -> L904 -> L907 -> L911 -> L914 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L892 -> L895 -> L899 -> L903 -> L907 -> L908 -> L911 -> L914 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L892 -> L895 -> L899 -> L900 -> L903 -> L907 -> L908 -> L911 -> L914 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L892 -> L895 -> L896 -> L899 -> L903 -> L907 -> L911 -> L914 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L892 -> L895 -> L899 -> L903 -> L907 -> L911 -> L912 -> L914 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 28627,
+      "complexity": 6,
+      "target": "packaging.version:Version.__str__",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L599 -> L600 -> L608 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L599 -> L608 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 181394,
+      "complexity": 2,
+      "target": "packaging.version:Version._key",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L1122 -> L1123 -> L1124 -> L1126 -> L1127 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L1122 -> L1123 -> L1124 -> L1126 -> L1129 -> L1130 -> L1131 -> L1132 -> L1133 -> L1134 -> L1135 -> L1136 -> L1137 -> L1138 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L1122 -> L1123 -> L1124 -> L1126 -> L1129 -> L1130 -> L1131 -> L1132 -> L1133 -> L1134 -> L1135 -> L1136 -> L1137 -> L1138 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 2238,
+      "complexity": 3,
+      "target": "packaging.version:Version._trim_release",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L1033 -> L1034 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 9208,
+      "complexity": 1,
+      "target": "packaging.version:Version.base_version",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L983 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 20849,
+      "complexity": 1,
+      "target": "packaging.version:Version.dev",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L930 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 20905,
+      "complexity": 1,
+      "target": "packaging.version:Version.epoch",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L510 -> L511 -> L512 -> L513 -> L514 -> L515 -> L517 -> L518 -> L519 -> L520 -> L521 -> L522 -> L523 -> L524 -> L525 -> L527 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 11697,
+      "complexity": 1,
+      "target": "packaging.version:Version.from_parts",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L1073 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 9208,
+      "complexity": 1,
+      "target": "packaging.version:Version.is_devrelease",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L1062 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 9208,
+      "complexity": 1,
+      "target": "packaging.version:Version.is_postrelease",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L1051 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 84177,
+      "complexity": 1,
+      "target": "packaging.version:Version.is_prerelease",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L994 -> L997 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L994 -> L995 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 9208,
+      "complexity": 2,
+      "target": "packaging.version:Version.local",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L1084 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 9208,
+      "complexity": 1,
+      "target": "packaging.version:Version.major",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L1110 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 9208,
+      "complexity": 1,
+      "target": "packaging.version:Version.micro",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L1097 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 9208,
+      "complexity": 1,
+      "target": "packaging.version:Version.minor",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L972 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 20412,
+      "complexity": 1,
+      "target": "packaging.version:Version.post",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L961 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 12656,
+      "complexity": 1,
+      "target": "packaging.version:Version.pre",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L1013 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 9208,
+      "complexity": 1,
+      "target": "packaging.version:Version.public",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L946 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 80763,
+      "complexity": 1,
+      "target": "packaging.version:Version.release",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L1237 -> L1238 -> L1239 -> L1241 -> L1244 -> L1245 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L1237 -> L1238 -> L1239 -> L1241 -> L1244 -> L1245 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L1237 -> L1238 -> L1239 -> L1241 -> L1244 -> L1247 -> L1249 -> L1255 -> L1256 -> L1258 -> L1259 -> L1261 -> L1263 -> L1264 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L1237 -> L1238 -> L1239 -> L1241 -> L1244 -> L1247 -> L1250 -> L1253 -> L1255 -> L1256 -> L1258 -> L1259 -> L1261 -> L1263 -> L1264 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L1237 -> L1238 -> L1239 -> L1241 -> L1244 -> L1247 -> L1250 -> L1251 -> L1255 -> L1256 -> L1258 -> L1259 -> L1261 -> L1263 -> L1266 -> L1269 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L1237 -> L1238 -> L1239 -> L1241 -> L1244 -> L1247 -> L1250 -> L1251 -> L1255 -> L1256 -> L1258 -> L1259 -> L1261 -> L1263 -> L1264 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 227702,
+      "complexity": 6,
+      "target": "packaging.version:_cmpkey",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L1144 -> L1146 -> L1151 -> L1155 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L1144 -> L1157 -> L1162 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L1144 -> L1157 -> L1160 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 786231,
+      "complexity": 3,
+      "target": "packaging.version:_parse_letter_version",
+      "unmapped_calls": 27
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L1173 -> L1178 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L1173 -> L1174 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 262059,
+      "complexity": 2,
+      "target": "packaging.version:_parse_local_version",
+      "unmapped_calls": 16
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L328 -> L330 -> L331 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L328 -> L330 -> L332 -> L333 -> exit",
+          "taken": false
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L328 -> L329 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 16227,
+      "complexity": 3,
+      "target": "packaging.version:_validate_dev",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L280 -> L281 -> L282 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L280 -> L281 -> L283 -> L284 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 11697,
+      "complexity": 2,
+      "target": "packaging.version:_validate_epoch",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L337 -> L338 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L337 -> L339 -> L341 -> L342 -> exit",
+          "taken": false
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L337 -> L339 -> L340 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 4530,
+      "complexity": 3,
+      "target": "packaging.version:_validate_local",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L319 -> L321 -> L322 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L319 -> L320 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L319 -> L321 -> L323 -> L324 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 1124,
+      "complexity": 3,
+      "target": "packaging.version:_validate_post",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L301 -> L303 -> L304 -> L306 -> L313 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L301 -> L303 -> L314 -> L315 -> exit",
+          "taken": false
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L301 -> L303 -> L304 -> L306 -> L314 -> L315 -> exit",
+          "taken": false
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L301 -> L302 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 103,
+      "complexity": 4,
+      "target": "packaging.version:_validate_pre",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L288 -> L290 -> L291 -> L295 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L288 -> L290 -> L296 -> L297 -> exit",
+          "taken": false
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L288 -> L290 -> L291 -> L292 -> L293 -> L296 -> L297 -> exit",
+          "taken": false
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L288 -> L290 -> L291 -> L295 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 15208,
+      "complexity": 4,
+      "target": "packaging.version:_validate_release",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L103 -> L104 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 103,
+      "complexity": 1,
+      "target": "packaging.version:normalize_pre",
+      "unmapped_calls": 0
+    }
+  ],
+  "unreached": [
+    {
+      "id": "packaging._ranges:IntervalIndex.contains#P5",
+      "path": "entry -> L362 -> L363 -> L366 -> L367 -> L369 -> L391 -> exit",
+      "reason": "filter_by_ranges asks an IntervalIndex's contains() only while its edge table is empty, then searches the table itself, and each call builds a new index; so contains() never starts with the table built, and a version's key is a non-empty tuple.",
+      "target": "packaging._ranges:IntervalIndex.contains"
+    },
+    {
+      "id": "packaging._ranges:LowerBound.__gt__#P7",
+      "path": "entry -> L228 -> L229 -> exit",
+      "reason": "Bounds are compared only with bounds of the same kind inside _ranges, so the NotImplemented path for another type never runs.",
+      "target": "packaging._ranges:LowerBound.__gt__"
+    },
+    {
+      "id": "packaging._ranges:UpperBound.__lt__#P7",
+      "path": "entry -> L289 -> L290 -> exit",
+      "reason": "Bounds are compared only with bounds of the same kind inside _ranges, so the NotImplemented path for another type never runs.",
+      "target": "packaging._ranges:UpperBound.__lt__"
+    },
+    {
+      "id": "packaging._ranges:matches_bounds_only#P5",
+      "path": "entry -> L780 -> L783 -> L784 -> L789 -> exit",
+      "reason": "index_intervals keeps a plain tuple only for exactly one interval (any other count becomes an IntervalIndex, answered at the top), so the loop runs once, and the cached-key reads see keys that are non-empty tuples or not yet filled.",
+      "target": "packaging._ranges:matches_bounds_only"
+    },
+    {
+      "id": "packaging._ranges:standard_ranges#P11",
+      "path": "entry -> L681 -> L684 -> L692 -> L711 -> L721 -> L728 -> L732 -> L735 -> L741 -> exit",
+      "reason": "The final raise is packaging's own '# pragma: no cover': the operators reaching standard_ranges are exactly the ones handled above it.",
+      "target": "packaging._ranges:standard_ranges"
+    },
+    {
+      "id": "packaging.specifiers:Specifier.__eq__#P2",
+      "path": "entry -> L661 -> L662 -> L665 -> exit",
+      "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes.",
+      "target": "packaging.specifiers:Specifier.__eq__"
+    },
+    {
+      "id": "packaging.specifiers:Specifier.__eq__#P3",
+      "path": "entry -> L661 -> L662 -> L663 -> L669 -> L671 -> L673 -> exit",
+      "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes.",
+      "target": "packaging.specifiers:Specifier.__eq__"
+    },
+    {
+      "id": "packaging.specifiers:Specifier.__eq__#P4",
+      "path": "entry -> L661 -> L662 -> L663 -> L669 -> L671 -> L672 -> L673 -> exit",
+      "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes.",
+      "target": "packaging.specifiers:Specifier.__eq__"
+    },
+    {
+      "id": "packaging.specifiers:Specifier.__eq__#P5",
+      "path": "entry -> L661 -> L662 -> L663 -> L669 -> L670 -> L671 -> L673 -> exit",
+      "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes.",
+      "target": "packaging.specifiers:Specifier.__eq__"
+    },
+    {
+      "id": "packaging.specifiers:Specifier.__eq__#P6",
+      "path": "entry -> L661 -> L666 -> L667 -> exit",
+      "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes.",
+      "target": "packaging.specifiers:Specifier.__eq__"
+    },
+    {
+      "id": "packaging.specifiers:Specifier.__hash__#P2",
+      "path": "entry -> L638 -> L640 -> exit",
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs.",
+      "target": "packaging.specifiers:Specifier.__hash__"
+    },
+    {
+      "id": "packaging.specifiers:Specifier._canonical_spec#P3",
+      "path": "entry -> L617 -> L618 -> L619 -> exit",
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs.",
+      "target": "packaging.specifiers:Specifier._canonical_spec"
+    },
+    {
+      "id": "packaging.specifiers:Specifier._to_intervals#P2",
+      "path": "entry -> L475 -> L476 -> L484 -> exit",
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs.",
+      "target": "packaging.specifiers:Specifier._to_intervals"
+    },
+    {
+      "id": "packaging.specifiers:Specifier._to_ranges#P2",
+      "path": "entry -> L488 -> L489 -> L490 -> exit",
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs.",
+      "target": "packaging.specifiers:Specifier._to_ranges"
+    },
+    {
+      "id": "packaging.specifiers:SpecifierSet._get_ranges#P3",
+      "path": "entry -> L1162 -> L1163 -> exit",
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs.",
+      "target": "packaging.specifiers:SpecifierSet._get_ranges"
+    },
+    {
+      "id": "packaging.specifiers:SpecifierSet.filter#P5",
+      "path": "entry -> L1504 -> L1507 -> L1508 -> L1521 -> L1522 -> L1524 -> exit",
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs.",
+      "target": "packaging.specifiers:SpecifierSet.filter"
+    },
+    {
+      "id": "packaging.version:Version.__eq__#P5",
+      "path": "entry -> L685 -> L706 -> L709 -> exit",
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+      "target": "packaging.version:Version.__eq__"
+    },
+    {
+      "id": "packaging.version:Version.__gt__#P4",
+      "path": "entry -> L739 -> L760 -> L763 -> exit",
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+      "target": "packaging.version:Version.__gt__"
+    },
+    {
+      "id": "packaging.version:Version.__gt__#P5",
+      "path": "entry -> L739 -> L740 -> L749 -> L750 -> L758 -> exit",
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+      "target": "packaging.version:Version.__gt__"
+    },
+    {
+      "id": "packaging.version:Version.__le__#P4",
+      "path": "entry -> L658 -> L679 -> L682 -> exit",
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+      "target": "packaging.version:Version.__le__"
+    },
+    {
+      "id": "packaging.version:Version.__le__#P5",
+      "path": "entry -> L658 -> L679 -> L680 -> exit",
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+      "target": "packaging.version:Version.__le__"
+    },
+    {
+      "id": "packaging.version:Version.__lt__#P5",
+      "path": "entry -> L631 -> L652 -> L655 -> exit",
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+      "target": "packaging.version:Version.__lt__"
+    },
+    {
+      "id": "packaging.version:Version.__ne__#P5",
+      "path": "entry -> L766 -> L787 -> L790 -> exit",
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+      "target": "packaging.version:Version.__ne__"
+    },
+    {
+      "id": "packaging.version:Version.__replace__#P2",
+      "path": "entry -> L568 -> L569 -> L570 -> L571 -> L572 -> L573 -> L575 -> L583 -> exit",
+      "reason": "Unreachable through the recorded API: packaging's range code calls __replace__ only to change a part (the next dev, post or pre number, a shorter release, a dropped local label), so the no-change return and the validators' other outcomes never run.",
+      "target": "packaging.version:Version.__replace__"
+    },
+    {
+      "id": "packaging.version:Version._trim_release#P3",
+      "path": "entry -> L1122 -> L1123 -> L1124 -> L1126 -> L1129 -> L1130 -> L1131 -> L1132 -> L1133 -> L1134 -> L1135 -> L1136 -> L1137 -> L1138 -> exit",
+      "reason": "i keeps its first value (the release's length) only when no trailing zero is trimmed, and then the version is returned at once, so the paths and def-use pairs that combine the untrimmed i with the copy below are infeasible.",
+      "target": "packaging.version:Version._trim_release"
+    },
+    {
+      "id": "packaging.version:_validate_dev#P2",
+      "path": "entry -> L328 -> L330 -> L332 -> L333 -> exit",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "target": "packaging.version:_validate_dev"
+    },
+    {
+      "id": "packaging.version:_validate_dev#P3",
+      "path": "entry -> L328 -> L329 -> exit",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "target": "packaging.version:_validate_dev"
+    },
+    {
+      "id": "packaging.version:_validate_epoch#P2",
+      "path": "entry -> L280 -> L281 -> L283 -> L284 -> exit",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "target": "packaging.version:_validate_epoch"
+    },
+    {
+      "id": "packaging.version:_validate_local#P2",
+      "path": "entry -> L337 -> L339 -> L341 -> L342 -> exit",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "target": "packaging.version:_validate_local"
+    },
+    {
+      "id": "packaging.version:_validate_local#P3",
+      "path": "entry -> L337 -> L339 -> L340 -> exit",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "target": "packaging.version:_validate_local"
+    },
+    {
+      "id": "packaging.version:_validate_post#P3",
+      "path": "entry -> L319 -> L321 -> L323 -> L324 -> exit",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "target": "packaging.version:_validate_post"
+    },
+    {
+      "id": "packaging.version:_validate_pre#P2",
+      "path": "entry -> L301 -> L303 -> L314 -> L315 -> exit",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "target": "packaging.version:_validate_pre"
+    },
+    {
+      "id": "packaging.version:_validate_pre#P3",
+      "path": "entry -> L301 -> L303 -> L304 -> L306 -> L314 -> L315 -> exit",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "target": "packaging.version:_validate_pre"
+    },
+    {
+      "id": "packaging.version:_validate_pre#P4",
+      "path": "entry -> L301 -> L302 -> exit",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "target": "packaging.version:_validate_pre"
+    },
+    {
+      "id": "packaging.version:_validate_release#P2",
+      "path": "entry -> L288 -> L290 -> L296 -> L297 -> exit",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "target": "packaging.version:_validate_release"
+    },
+    {
+      "id": "packaging.version:_validate_release#P3",
+      "path": "entry -> L288 -> L290 -> L291 -> L292 -> L293 -> L296 -> L297 -> exit",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "target": "packaging.version:_validate_release"
+    },
+    {
+      "id": "packaging.version:_validate_release#P4",
+      "path": "entry -> L288 -> L290 -> L291 -> L295 -> exit",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "target": "packaging.version:_validate_release"
+    }
+  ]
+}

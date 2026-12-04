@@ -1,0 +1,27 @@
+[package]
+name = "pgchangeling-pep440"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+license = "Apache-2.0 OR BSD-2-Clause"
+description = "Rust port of the version and specifier rules of Python's packaging 26.4 (PEP 440), proved by replaying calls recorded from the Python original"
+repository = "https://github.com/Pushkal-Gupta/pgchangeling-pep440-rs"
+homepage = "https://changeling.pgremlin.com/ports/pep440-rs"
+documentation = "https://docs.rs/pgchangeling-pep440"
+readme = "README.md"
+keywords = ["pep440", "version", "python", "packaging", "specifier"]
+categories = ["parser-implementations"]
+exclude = ["/shadow", "/fuzz", "/.github", "/target", "/verify.sh", "/bench/bench.py", "/qa"]
+
+[dependencies]
+
+[[bin]]
+name = "pgchangeling-adapter"
+path = "src/bin/pgchangeling-adapter.rs"
+
+[[example]]
+name = "bench"
+path = "bench/bench.rs"
+
+[profile.release]
+debug = false

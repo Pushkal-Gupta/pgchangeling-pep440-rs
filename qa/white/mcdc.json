@@ -1,0 +1,5438 @@
+{
+  "conditions": [
+    {
+      "condition": "isinstance(other, BoundaryVersion)",
+      "decision": 0,
+      "false": true,
+      "id": "packaging._ranges:BoundaryVersion.__eq__@L126d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 126,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(other, BoundaryVersion)",
+      "true": true
+    },
+    {
+      "condition": "kind is BoundaryKind.AFTER_POSTS",
+      "decision": 0,
+      "false": true,
+      "id": "packaging._ranges:BoundaryVersion.__init__@L97d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 97,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "kind is BoundaryKind.AFTER_POSTS",
+      "true": true
+    },
+    {
+      "condition": "self._cached_successor is not None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging._ranges:BoundaryVersion.successor@L111d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 111,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "self._cached_successor is not None",
+      "true": true
+    },
+    {
+      "condition": "self.kind is BoundaryKind.AFTER_LOCALS",
+      "decision": 1,
+      "false": true,
+      "id": "packaging._ranges:BoundaryVersion.successor@L114d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 114,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "self.kind is BoundaryKind.AFTER_LOCALS",
+      "true": true
+    },
+    {
+      "condition": "self.version.pre is not None",
+      "decision": 2,
+      "false": true,
+      "id": "packaging._ranges:BoundaryVersion.successor@L116d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 116,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "self.version.pre is not None",
+      "true": true
+    },
+    {
+      "condition": "intervals",
+      "decision": 0,
+      "false": true,
+      "id": "packaging._ranges:IntervalIndex.contains@L363d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 363,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "not intervals",
+      "true": true
+    },
+    {
+      "condition": "version._key_cache",
+      "decision": 1,
+      "false": true,
+      "id": "packaging._ranges:IntervalIndex.contains@L366d1c0",
+      "index": 0,
+      "kind": "",
+      "line": 366,
+      "pair": [],
+      "text": "version._key_cache or version._key",
+      "true": true
+    },
+    {
+      "condition": "version._key",
+      "decision": 1,
+      "false": false,
+      "id": "packaging._ranges:IntervalIndex.contains@L366d1c1",
+      "index": 1,
+      "kind": "",
+      "line": 366,
+      "pair": [],
+      "text": "version._key_cache or version._key",
+      "true": true
+    },
+    {
+      "condition": "edges",
+      "decision": 2,
+      "false": true,
+      "id": "packaging._ranges:IntervalIndex.contains@L369d2c0",
+      "index": 0,
+      "kind": "",
+      "line": 369,
+      "pair": [],
+      "text": "not edges",
+      "true": false
+    },
+    {
+      "condition": "key < upper.filter_key()",
+      "decision": 3,
+      "false": true,
+      "id": "packaging._ranges:IntervalIndex.contains@L371d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 371,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "key < upper.filter_key()",
+      "true": true
+    },
+    {
+      "condition": "probes < size",
+      "decision": 4,
+      "false": true,
+      "id": "packaging._ranges:IntervalIndex.contains@L378d4c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 378,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "probes < size",
+      "true": true
+    },
+    {
+      "condition": "isinstance(other, LowerBound)",
+      "decision": 0,
+      "false": false,
+      "id": "packaging._ranges:LowerBound.__gt__@L228d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 228,
+      "pair": [],
+      "text": "not isinstance(other, LowerBound)",
+      "true": true
+    },
+    {
+      "condition": "self.version is None",
+      "decision": 1,
+      "false": true,
+      "id": "packaging._ranges:LowerBound.__gt__@L230d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 230,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "self.version is None",
+      "true": true
+    },
+    {
+      "condition": "other.version is None",
+      "decision": 2,
+      "false": true,
+      "id": "packaging._ranges:LowerBound.__gt__@L232d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 232,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "other.version is None",
+      "true": true
+    },
+    {
+      "condition": "self_key is None",
+      "decision": 3,
+      "false": true,
+      "id": "packaging._ranges:LowerBound.__gt__@L237d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 237,
+      "pair": [
+        "T-",
+        "FF"
+      ],
+      "text": "self_key is None or other_key is None",
+      "true": true
+    },
+    {
+      "condition": "other_key is None",
+      "decision": 3,
+      "false": true,
+      "id": "packaging._ranges:LowerBound.__gt__@L237d3c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 237,
+      "pair": [
+        "FT",
+        "FF"
+      ],
+      "text": "self_key is None or other_key is None",
+      "true": true
+    },
+    {
+      "condition": "self.version != other.version",
+      "decision": 4,
+      "false": true,
+      "id": "packaging._ranges:LowerBound.__gt__@L238d4c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 238,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "self.version != other.version",
+      "true": true
+    },
+    {
+      "condition": "self_key != other_key",
+      "decision": 5,
+      "false": true,
+      "id": "packaging._ranges:LowerBound.__gt__@L240d5c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 240,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "self_key != other_key",
+      "true": true
+    },
+    {
+      "condition": "other.inclusive",
+      "decision": 6,
+      "false": true,
+      "id": "packaging._ranges:LowerBound.__gt__@L243d6c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 243,
+      "pair": [
+        "F-",
+        "TF"
+      ],
+      "text": "other.inclusive and (not self.inclusive)",
+      "true": true
+    },
+    {
+      "condition": "self.inclusive",
+      "decision": 6,
+      "false": true,
+      "id": "packaging._ranges:LowerBound.__gt__@L243d6c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 243,
+      "pair": [
+        "TT",
+        "TF"
+      ],
+      "text": "other.inclusive and (not self.inclusive)",
+      "true": true
+    },
+    {
+      "condition": "isinstance(other, UpperBound)",
+      "decision": 0,
+      "false": false,
+      "id": "packaging._ranges:UpperBound.__lt__@L289d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 289,
+      "pair": [],
+      "text": "not isinstance(other, UpperBound)",
+      "true": true
+    },
+    {
+      "condition": "self.version is None",
+      "decision": 1,
+      "false": true,
+      "id": "packaging._ranges:UpperBound.__lt__@L292d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 292,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "self.version is None",
+      "true": true
+    },
+    {
+      "condition": "other.version is None",
+      "decision": 2,
+      "false": true,
+      "id": "packaging._ranges:UpperBound.__lt__@L294d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 294,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "other.version is None",
+      "true": true
+    },
+    {
+      "condition": "self_key is None",
+      "decision": 3,
+      "false": true,
+      "id": "packaging._ranges:UpperBound.__lt__@L300d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 300,
+      "pair": [
+        "FF",
+        "T-"
+      ],
+      "text": "self_key is None or other_key is None",
+      "true": true
+    },
+    {
+      "condition": "other_key is None",
+      "decision": 3,
+      "false": true,
+      "id": "packaging._ranges:UpperBound.__lt__@L300d3c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 300,
+      "pair": [
+        "FF",
+        "FT"
+      ],
+      "text": "self_key is None or other_key is None",
+      "true": true
+    },
+    {
+      "condition": "self.version != other.version",
+      "decision": 4,
+      "false": true,
+      "id": "packaging._ranges:UpperBound.__lt__@L301d4c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 301,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "self.version != other.version",
+      "true": true
+    },
+    {
+      "condition": "self_key != other_key",
+      "decision": 5,
+      "false": true,
+      "id": "packaging._ranges:UpperBound.__lt__@L303d5c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 303,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "self_key != other_key",
+      "true": true
+    },
+    {
+      "condition": "self.inclusive",
+      "decision": 6,
+      "false": true,
+      "id": "packaging._ranges:UpperBound.__lt__@L307d6c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 307,
+      "pair": [
+        "T-",
+        "FT"
+      ],
+      "text": "not self.inclusive and other.inclusive",
+      "true": true
+    },
+    {
+      "condition": "other.inclusive",
+      "decision": 6,
+      "false": true,
+      "id": "packaging._ranges:UpperBound.__lt__@L307d6c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 307,
+      "pair": [
+        "FF",
+        "FT"
+      ],
+      "text": "not self.inclusive and other.inclusive",
+      "true": true
+    },
+    {
+      "condition": "version is not None",
+      "decision": 0,
+      "false": false,
+      "id": "packaging._ranges:_Bound.__init__@L155d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 155,
+      "pair": [],
+      "text": "version is not None and inclusive",
+      "true": true
+    },
+    {
+      "condition": "inclusive",
+      "decision": 0,
+      "false": true,
+      "id": "packaging._ranges:_Bound.__init__@L155d0c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 155,
+      "pair": [
+        "TT",
+        "TF"
+      ],
+      "text": "version is not None and inclusive",
+      "true": true
+    },
+    {
+      "condition": "key is not None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging._ranges:_Bound.filter_key@L162d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 162,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "key is not None",
+      "true": true
+    },
+    {
+      "condition": "version is None",
+      "decision": 1,
+      "false": true,
+      "id": "packaging._ranges:_Bound.filter_key@L166d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 166,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "version is None",
+      "true": true
+    },
+    {
+      "condition": "isinstance(self, LowerBound)",
+      "decision": 2,
+      "false": true,
+      "id": "packaging._ranges:_Bound.filter_key@L168d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 168,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "isinstance(self, LowerBound)",
+      "true": true
+    },
+    {
+      "condition": "isinstance(version, BoundaryVersion)",
+      "decision": 3,
+      "false": true,
+      "id": "packaging._ranges:_Bound.filter_key@L170d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 170,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(version, BoundaryVersion)",
+      "true": true
+    },
+    {
+      "condition": "version._key_cache",
+      "decision": 4,
+      "false": true,
+      "id": "packaging._ranges:_Bound.filter_key@L173d4c0",
+      "index": 0,
+      "kind": "",
+      "line": 173,
+      "pair": [],
+      "text": "version._key_cache or version._key",
+      "true": true
+    },
+    {
+      "condition": "version._key",
+      "decision": 4,
+      "false": false,
+      "id": "packaging._ranges:_Bound.filter_key@L173d4c1",
+      "index": 1,
+      "kind": "",
+      "line": 173,
+      "pair": [],
+      "text": "version._key_cache or version._key",
+      "true": true
+    },
+    {
+      "condition": "isinstance(self, LowerBound)",
+      "decision": 5,
+      "false": true,
+      "id": "packaging._ranges:_Bound.filter_key@L176d5c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 176,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "isinstance(self, LowerBound)",
+      "true": true
+    },
+    {
+      "condition": "after_version",
+      "decision": 6,
+      "false": true,
+      "id": "packaging._ranges:_Bound.filter_key@L181d6c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 181,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "after_version",
+      "true": true
+    },
+    {
+      "condition": "version_str.endswith('.*')",
+      "decision": 0,
+      "false": true,
+      "id": "packaging._ranges:bounds_for_spec@L754d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 754,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "version_str.endswith('.*')",
+      "true": true
+    },
+    {
+      "condition": "isinstance(version, Version)",
+      "decision": 0,
+      "false": true,
+      "id": "packaging._ranges:coerce_version@L429d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 429,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "not isinstance(version, Version)",
+      "true": true
+    },
+    {
+      "condition": "isinstance(ranges, tuple)",
+      "decision": 0,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L549d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 549,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "isinstance(ranges, tuple)",
+      "true": true
+    },
+    {
+      "condition": "lower.version is not None",
+      "decision": 1,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L554d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 554,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "lower.version is not None",
+      "true": true
+    },
+    {
+      "condition": "lower._filter_key",
+      "decision": 2,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L553d2c0",
+      "index": 0,
+      "kind": "",
+      "line": 553,
+      "pair": [],
+      "text": "lower._filter_key or lower.filter_key()",
+      "true": false
+    },
+    {
+      "condition": "lower.filter_key()",
+      "decision": 2,
+      "false": false,
+      "id": "packaging._ranges:filter_by_ranges@L553d2c1",
+      "index": 1,
+      "kind": "",
+      "line": 553,
+      "pair": [],
+      "text": "lower._filter_key or lower.filter_key()",
+      "true": true
+    },
+    {
+      "condition": "upper.version is not None",
+      "decision": 3,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L559d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 559,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "upper.version is not None",
+      "true": true
+    },
+    {
+      "condition": "upper._filter_key",
+      "decision": 4,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L558d4c0",
+      "index": 0,
+      "kind": "",
+      "line": 558,
+      "pair": [],
+      "text": "upper._filter_key or upper.filter_key()",
+      "true": false
+    },
+    {
+      "condition": "upper.filter_key()",
+      "decision": 4,
+      "false": false,
+      "id": "packaging._ranges:filter_by_ranges@L558d4c1",
+      "index": 1,
+      "kind": "",
+      "line": 558,
+      "pair": [],
+      "text": "upper._filter_key or upper.filter_key()",
+      "true": true
+    },
+    {
+      "condition": "prereleases is None",
+      "decision": 5,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L566d5c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 566,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "prereleases is None",
+      "true": true
+    },
+    {
+      "condition": "key is None",
+      "decision": 6,
+      "false": false,
+      "id": "packaging._ranges:filter_by_ranges@L571d6c0",
+      "index": 0,
+      "kind": "",
+      "line": 571,
+      "pair": [],
+      "text": "key is None",
+      "true": true
+    },
+    {
+      "condition": "isinstance(parsed, Version)",
+      "decision": 7,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L572d7c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 572,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "not isinstance(parsed, Version)",
+      "true": true
+    },
+    {
+      "condition": "parsed is None",
+      "decision": 8,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L574d8c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 574,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "parsed is None",
+      "true": true
+    },
+    {
+      "condition": "prereleases is False",
+      "decision": 9,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L576d9c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 576,
+      "pair": [
+        "F-",
+        "TT"
+      ],
+      "text": "prereleases is False and parsed.is_prerelease",
+      "true": true
+    },
+    {
+      "condition": "parsed.is_prerelease",
+      "decision": 9,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L576d9c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 576,
+      "pair": [
+        "TT",
+        "TF"
+      ],
+      "text": "prereleases is False and parsed.is_prerelease",
+      "true": true
+    },
+    {
+      "condition": "indexed is None",
+      "decision": 10,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L579d10c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 579,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "indexed is None",
+      "true": true
+    },
+    {
+      "condition": "floor is not None",
+      "decision": 11,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L580d11c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 580,
+      "pair": [
+        "TT",
+        "F-"
+      ],
+      "text": "floor is not None and (parsed._key_cache or parsed._key) < floor",
+      "true": true
+    },
+    {
+      "condition": "(parsed._key_cache or parsed._key) < floor",
+      "decision": 11,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L580d11c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 580,
+      "pair": [
+        "TF",
+        "TT"
+      ],
+      "text": "floor is not None and (parsed._key_cache or parsed._key) < floor",
+      "true": true
+    },
+    {
+      "condition": "parsed._key_cache",
+      "decision": 12,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L580d12c0",
+      "index": 0,
+      "kind": "",
+      "line": 580,
+      "pair": [],
+      "text": "parsed._key_cache or parsed._key",
+      "true": false
+    },
+    {
+      "condition": "parsed._key",
+      "decision": 12,
+      "false": false,
+      "id": "packaging._ranges:filter_by_ranges@L580d12c1",
+      "index": 1,
+      "kind": "",
+      "line": 580,
+      "pair": [],
+      "text": "parsed._key_cache or parsed._key",
+      "true": true
+    },
+    {
+      "condition": "ceiling is not None",
+      "decision": 13,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L582d13c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 582,
+      "pair": [
+        "F-",
+        "TT"
+      ],
+      "text": "ceiling is not None and (parsed._key_cache or parsed._key) >= ceiling",
+      "true": true
+    },
+    {
+      "condition": "(parsed._key_cache or parsed._key) >= ceiling",
+      "decision": 13,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L582d13c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 582,
+      "pair": [
+        "TF",
+        "TT"
+      ],
+      "text": "ceiling is not None and (parsed._key_cache or parsed._key) >= ceiling",
+      "true": true
+    },
+    {
+      "condition": "parsed._key_cache",
+      "decision": 14,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L582d14c0",
+      "index": 0,
+      "kind": "",
+      "line": 582,
+      "pair": [],
+      "text": "parsed._key_cache or parsed._key",
+      "true": true
+    },
+    {
+      "condition": "parsed._key",
+      "decision": 14,
+      "false": false,
+      "id": "packaging._ranges:filter_by_ranges@L582d14c1",
+      "index": 1,
+      "kind": "",
+      "line": 582,
+      "pair": [],
+      "text": "parsed._key_cache or parsed._key",
+      "true": true
+    },
+    {
+      "condition": "edges",
+      "decision": 15,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L584d15c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 584,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "edges",
+      "true": true
+    },
+    {
+      "condition": "bisect_right(edges, parsed._key_cache or parsed._key) % 2 == 0",
+      "decision": 16,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L586d16c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 586,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "bisect_right(edges, parsed._key_cache or parsed._key) % 2 == 0",
+      "true": true
+    },
+    {
+      "condition": "parsed._key_cache",
+      "decision": 17,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L586d17c0",
+      "index": 0,
+      "kind": "",
+      "line": 586,
+      "pair": [],
+      "text": "parsed._key_cache or parsed._key",
+      "true": false
+    },
+    {
+      "condition": "parsed._key",
+      "decision": 17,
+      "false": false,
+      "id": "packaging._ranges:filter_by_ranges@L586d17c1",
+      "index": 1,
+      "kind": "",
+      "line": 586,
+      "pair": [],
+      "text": "parsed._key_cache or parsed._key",
+      "true": true
+    },
+    {
+      "condition": "matches",
+      "decision": 18,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L591d18c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 591,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "not matches",
+      "true": true
+    },
+    {
+      "condition": "prereleases is not None",
+      "decision": 19,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L594d19c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 594,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "prereleases is not None",
+      "true": true
+    },
+    {
+      "condition": "parsed.is_prerelease",
+      "decision": 20,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L596d20c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 596,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "not parsed.is_prerelease",
+      "true": true
+    },
+    {
+      "condition": "region",
+      "decision": 21,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L599d21c0",
+      "index": 0,
+      "kind": "",
+      "line": 599,
+      "pair": [],
+      "text": "region and matches_bounds_only(region, parsed)",
+      "true": false
+    },
+    {
+      "condition": "matches_bounds_only(region, parsed)",
+      "decision": 21,
+      "false": false,
+      "id": "packaging._ranges:filter_by_ranges@L599d21c1",
+      "index": 1,
+      "kind": "",
+      "line": 599,
+      "pair": [],
+      "text": "region and matches_bounds_only(region, parsed)",
+      "true": false
+    },
+    {
+      "condition": "found_final",
+      "decision": 22,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L601d22c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 601,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "not found_final",
+      "true": true
+    },
+    {
+      "condition": "prereleases is None",
+      "decision": 23,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L604d23c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 604,
+      "pair": [
+        "F-",
+        "TF"
+      ],
+      "text": "prereleases is None and (not found_final)",
+      "true": true
+    },
+    {
+      "condition": "found_final",
+      "decision": 23,
+      "false": true,
+      "id": "packaging._ranges:filter_by_ranges@L604d23c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 604,
+      "pair": [
+        "TT",
+        "TF"
+      ],
+      "text": "prereleases is None and (not found_final)",
+      "true": true
+    },
+    {
+      "condition": "version.dev is not None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging._ranges:first_version_after_locals@L439d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 439,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "version.dev is not None",
+      "true": true
+    },
+    {
+      "condition": "version.post is not None",
+      "decision": 1,
+      "false": true,
+      "id": "packaging._ranges:first_version_after_locals@L442d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 442,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "version.post is not None",
+      "true": true
+    },
+    {
+      "condition": "len(bounds) == 1",
+      "decision": 0,
+      "false": true,
+      "id": "packaging._ranges:index_intervals@L401d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 401,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "len(bounds) == 1",
+      "true": true
+    },
+    {
+      "condition": "left_index < len(left)",
+      "decision": 0,
+      "false": true,
+      "id": "packaging._ranges:intersect_ranges@L494d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 494,
+      "pair": [
+        "TT",
+        "F-"
+      ],
+      "text": "left_index < len(left) and right_index < len(right)",
+      "true": true
+    },
+    {
+      "condition": "right_index < len(right)",
+      "decision": 0,
+      "false": true,
+      "id": "packaging._ranges:intersect_ranges@L494d0c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 494,
+      "pair": [
+        "TT",
+        "TF"
+      ],
+      "text": "left_index < len(left) and right_index < len(right)",
+      "true": true
+    },
+    {
+      "condition": "right_upper < left_upper",
+      "decision": 1,
+      "false": true,
+      "id": "packaging._ranges:intersect_ranges@L501d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 501,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "right_upper < left_upper",
+      "true": true
+    },
+    {
+      "condition": "range_is_empty(lower, upper)",
+      "decision": 2,
+      "false": true,
+      "id": "packaging._ranges:intersect_ranges@L508d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 508,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "not range_is_empty(lower, upper)",
+      "true": true
+    },
+    {
+      "condition": "result",
+      "decision": 0,
+      "false": true,
+      "id": "packaging._ranges:intersect_specifier_bounds@L766d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 766,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "not result",
+      "true": true
+    },
+    {
+      "condition": "isinstance(ranges, IntervalIndex)",
+      "decision": 0,
+      "false": true,
+      "id": "packaging._ranges:matches_bounds_only@L780d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 780,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(ranges, IntervalIndex)",
+      "true": true
+    },
+    {
+      "condition": "version._key_cache",
+      "decision": 1,
+      "false": true,
+      "id": "packaging._ranges:matches_bounds_only@L783d1c0",
+      "index": 0,
+      "kind": "",
+      "line": 783,
+      "pair": [],
+      "text": "version._key_cache or version._key",
+      "true": true
+    },
+    {
+      "condition": "version._key",
+      "decision": 1,
+      "false": false,
+      "id": "packaging._ranges:matches_bounds_only@L783d1c1",
+      "index": 1,
+      "kind": "",
+      "line": 783,
+      "pair": [],
+      "text": "version._key_cache or version._key",
+      "true": true
+    },
+    {
+      "condition": "key < (lower._filter_key or lower.filter_key())",
+      "decision": 2,
+      "false": true,
+      "id": "packaging._ranges:matches_bounds_only@L785d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 785,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "key < (lower._filter_key or lower.filter_key())",
+      "true": true
+    },
+    {
+      "condition": "lower._filter_key",
+      "decision": 3,
+      "false": true,
+      "id": "packaging._ranges:matches_bounds_only@L785d3c0",
+      "index": 0,
+      "kind": "",
+      "line": 785,
+      "pair": [],
+      "text": "lower._filter_key or lower.filter_key()",
+      "true": true
+    },
+    {
+      "condition": "lower.filter_key()",
+      "decision": 3,
+      "false": false,
+      "id": "packaging._ranges:matches_bounds_only@L785d3c1",
+      "index": 1,
+      "kind": "",
+      "line": 785,
+      "pair": [],
+      "text": "lower._filter_key or lower.filter_key()",
+      "true": true
+    },
+    {
+      "condition": "key < (upper._filter_key or upper.filter_key())",
+      "decision": 4,
+      "false": true,
+      "id": "packaging._ranges:matches_bounds_only@L787d4c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 787,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "key < (upper._filter_key or upper.filter_key())",
+      "true": true
+    },
+    {
+      "condition": "upper._filter_key",
+      "decision": 5,
+      "false": true,
+      "id": "packaging._ranges:matches_bounds_only@L787d5c0",
+      "index": 0,
+      "kind": "",
+      "line": 787,
+      "pair": [],
+      "text": "upper._filter_key or upper.filter_key()",
+      "true": true
+    },
+    {
+      "condition": "upper.filter_key()",
+      "decision": 5,
+      "false": false,
+      "id": "packaging._ranges:matches_bounds_only@L787d5c1",
+      "index": 1,
+      "kind": "",
+      "line": 787,
+      "pair": [],
+      "text": "upper._filter_key or upper.filter_key()",
+      "true": true
+    },
+    {
+      "condition": "upper_version is None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging._ranges:range_is_empty@L454d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 454,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "upper_version is None",
+      "true": true
+    },
+    {
+      "condition": "lower_version is None",
+      "decision": 1,
+      "false": true,
+      "id": "packaging._ranges:range_is_empty@L458d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 458,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "lower_version is None",
+      "true": true
+    },
+    {
+      "condition": "upper.inclusive",
+      "decision": 2,
+      "false": true,
+      "id": "packaging._ranges:range_is_empty@L462d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 462,
+      "pair": [
+        "T--",
+        "FTT"
+      ],
+      "text": "not upper.inclusive and isinstance(upper_version, Version) and (upper_version <= MIN_VERSION)",
+      "true": true
+    },
+    {
+      "condition": "isinstance(upper_version, Version)",
+      "decision": 2,
+      "false": false,
+      "id": "packaging._ranges:range_is_empty@L462d2c1",
+      "index": 1,
+      "kind": "",
+      "line": 462,
+      "pair": [],
+      "text": "not upper.inclusive and isinstance(upper_version, Version) and (upper_version <= MIN_VERSION)",
+      "true": true
+    },
+    {
+      "condition": "upper_version <= MIN_VERSION",
+      "decision": 2,
+      "false": true,
+      "id": "packaging._ranges:range_is_empty@L462d2c2",
+      "index": 2,
+      "kind": "unique-cause",
+      "line": 462,
+      "pair": [
+        "FTF",
+        "FTT"
+      ],
+      "text": "not upper.inclusive and isinstance(upper_version, Version) and (upper_version <= MIN_VERSION)",
+      "true": true
+    },
+    {
+      "condition": "lower_key is not None",
+      "decision": 3,
+      "false": true,
+      "id": "packaging._ranges:range_is_empty@L469d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 469,
+      "pair": [
+        "F-",
+        "TT"
+      ],
+      "text": "lower_key is not None and upper_key is not None",
+      "true": true
+    },
+    {
+      "condition": "upper_key is not None",
+      "decision": 3,
+      "false": true,
+      "id": "packaging._ranges:range_is_empty@L469d3c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 469,
+      "pair": [
+        "TF",
+        "TT"
+      ],
+      "text": "lower_key is not None and upper_key is not None",
+      "true": true
+    },
+    {
+      "condition": "lower.inclusive",
+      "decision": 4,
+      "false": true,
+      "id": "packaging._ranges:range_is_empty@L470d4c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 470,
+      "pair": [
+        "TT",
+        "F-"
+      ],
+      "text": "lower.inclusive and upper.inclusive",
+      "true": true
+    },
+    {
+      "condition": "upper.inclusive",
+      "decision": 4,
+      "false": true,
+      "id": "packaging._ranges:range_is_empty@L470d4c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 470,
+      "pair": [
+        "TT",
+        "TF"
+      ],
+      "text": "lower.inclusive and upper.inclusive",
+      "true": true
+    },
+    {
+      "condition": "isinstance(lower_version, BoundaryVersion)",
+      "decision": 5,
+      "false": true,
+      "id": "packaging._ranges:range_is_empty@L474d5c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 474,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(lower_version, BoundaryVersion)",
+      "true": true
+    },
+    {
+      "condition": "successor is not None",
+      "decision": 6,
+      "false": true,
+      "id": "packaging._ranges:range_is_empty@L476d6c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 476,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "successor is not None",
+      "true": true
+    },
+    {
+      "condition": "upper_version == successor",
+      "decision": 7,
+      "false": true,
+      "id": "packaging._ranges:range_is_empty@L477d7c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 477,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "upper_version == successor",
+      "true": true
+    },
+    {
+      "condition": "lower_version == upper_version",
+      "decision": 8,
+      "false": true,
+      "id": "packaging._ranges:range_is_empty@L481d8c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 481,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "lower_version == upper_version",
+      "true": true
+    },
+    {
+      "condition": "lower.inclusive",
+      "decision": 9,
+      "false": false,
+      "id": "packaging._ranges:range_is_empty@L482d9c0",
+      "index": 0,
+      "kind": "",
+      "line": 482,
+      "pair": [],
+      "text": "lower.inclusive and upper.inclusive",
+      "true": true
+    },
+    {
+      "condition": "upper.inclusive",
+      "decision": 9,
+      "false": true,
+      "id": "packaging._ranges:range_is_empty@L482d9c1",
+      "index": 1,
+      "kind": "",
+      "line": 482,
+      "pair": [],
+      "text": "lower.inclusive and upper.inclusive",
+      "true": false
+    },
+    {
+      "condition": "configured is not None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging._ranges:resolve_prereleases@L800d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 800,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "configured is not None",
+      "true": true
+    },
+    {
+      "condition": "autodetected",
+      "decision": 1,
+      "false": true,
+      "id": "packaging._ranges:resolve_prereleases@L803d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 803,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "autodetected",
+      "true": true
+    },
+    {
+      "condition": "op == '>='",
+      "decision": 0,
+      "false": true,
+      "id": "packaging._ranges:standard_ranges@L681d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 681,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "op == '>='",
+      "true": true
+    },
+    {
+      "condition": "op == '<='",
+      "decision": 1,
+      "false": true,
+      "id": "packaging._ranges:standard_ranges@L684d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 684,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "op == '<='",
+      "true": true
+    },
+    {
+      "condition": "op == '>'",
+      "decision": 2,
+      "false": true,
+      "id": "packaging._ranges:standard_ranges@L692d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 692,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "op == '>'",
+      "true": true
+    },
+    {
+      "condition": "version.dev is not None",
+      "decision": 3,
+      "false": true,
+      "id": "packaging._ranges:standard_ranges@L693d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 693,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "version.dev is not None",
+      "true": true
+    },
+    {
+      "condition": "version.post is not None",
+      "decision": 4,
+      "false": true,
+      "id": "packaging._ranges:standard_ranges@L698d4c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 698,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "version.post is not None",
+      "true": true
+    },
+    {
+      "condition": "op == '<'",
+      "decision": 5,
+      "false": true,
+      "id": "packaging._ranges:standard_ranges@L711d5c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 711,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "op == '<'",
+      "true": true
+    },
+    {
+      "condition": "version.is_prerelease",
+      "decision": 6,
+      "false": true,
+      "id": "packaging._ranges:standard_ranges@L715d6c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 715,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "version.is_prerelease",
+      "true": true
+    },
+    {
+      "condition": "bound <= MIN_VERSION",
+      "decision": 7,
+      "false": true,
+      "id": "packaging._ranges:standard_ranges@L717d7c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 717,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "bound <= MIN_VERSION",
+      "true": true
+    },
+    {
+      "condition": "op == '~='",
+      "decision": 8,
+      "false": true,
+      "id": "packaging._ranges:standard_ranges@L721d8c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 721,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "op == '~='",
+      "true": true
+    },
+    {
+      "condition": "has_local",
+      "decision": 9,
+      "false": true,
+      "id": "packaging._ranges:standard_ranges@L729d9c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 729,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "has_local",
+      "true": true
+    },
+    {
+      "condition": "op == '=='",
+      "decision": 10,
+      "false": true,
+      "id": "packaging._ranges:standard_ranges@L732d10c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 732,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "op == '=='",
+      "true": true
+    },
+    {
+      "condition": "op == '!='",
+      "decision": 11,
+      "false": false,
+      "id": "packaging._ranges:standard_ranges@L735d11c0",
+      "index": 0,
+      "kind": "",
+      "line": 735,
+      "pair": [],
+      "text": "op == '!='",
+      "true": true
+    },
+    {
+      "condition": "op == '=='",
+      "decision": 0,
+      "false": true,
+      "id": "packaging._ranges:wildcard_ranges@L665d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 665,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "op == '=='",
+      "true": true
+    },
+    {
+      "condition": "isinstance(other, str)",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.__eq__@L661d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 661,
+      "pair": [],
+      "text": "isinstance(other, str)",
+      "true": false
+    },
+    {
+      "condition": "isinstance(other, self.__class__)",
+      "decision": 1,
+      "false": false,
+      "id": "packaging.specifiers:Specifier.__eq__@L666d1c0",
+      "index": 0,
+      "kind": "",
+      "line": 666,
+      "pair": [],
+      "text": "not isinstance(other, self.__class__)",
+      "true": true
+    },
+    {
+      "condition": "(canonical := self._canonical_spec_cache) is None",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.__eq__@L669d2c0",
+      "index": 0,
+      "kind": "",
+      "line": 669,
+      "pair": [],
+      "text": "(canonical := self._canonical_spec_cache) is None",
+      "true": false
+    },
+    {
+      "condition": "(other_canonical := other._canonical_spec_cache) is None",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.__eq__@L671d3c0",
+      "index": 0,
+      "kind": "",
+      "line": 671,
+      "pair": [],
+      "text": "(other_canonical := other._canonical_spec_cache) is None",
+      "true": false
+    },
+    {
+      "condition": "(canonical := self._canonical_spec_cache) is None",
+      "decision": 0,
+      "false": false,
+      "id": "packaging.specifiers:Specifier.__hash__@L638d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 638,
+      "pair": [],
+      "text": "(canonical := self._canonical_spec_cache) is None",
+      "true": true
+    },
+    {
+      "condition": "self._regex.fullmatch(spec)",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.__init__@L387d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 387,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "not self._regex.fullmatch(spec)",
+      "true": true
+    },
+    {
+      "condition": "spec.startswith('===')",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.__init__@L391d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 391,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "spec.startswith('===')",
+      "true": true
+    },
+    {
+      "condition": "spec.startswith(('~=', '==', '!=', '<=', '>='))",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.__init__@L393d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 393,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "spec.startswith(('~=', '==', '!=', '<=', '>='))",
+      "true": true
+    },
+    {
+      "condition": "cached is not None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.specifiers:Specifier._canonical_spec@L618d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 618,
+      "pair": [],
+      "text": "cached is not None",
+      "true": false
+    },
+    {
+      "condition": "operator == '==='",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.specifiers:Specifier._canonical_spec@L622d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 622,
+      "pair": [
+        "FF",
+        "T-"
+      ],
+      "text": "operator == '===' or version.endswith('.*')",
+      "true": true
+    },
+    {
+      "condition": "version.endswith('.*')",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.specifiers:Specifier._canonical_spec@L622d1c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 622,
+      "pair": [
+        "FF",
+        "FT"
+      ],
+      "text": "operator == '===' or version.endswith('.*')",
+      "true": true
+    },
+    {
+      "condition": "operator == '~='",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.specifiers:Specifier._canonical_spec@L627d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 627,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "operator == '~='",
+      "true": true
+    },
+    {
+      "condition": "canonical == version",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.specifiers:Specifier._canonical_spec@L631d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 631,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "canonical == version",
+      "true": true
+    },
+    {
+      "condition": "(cached := self._spec_version) is not None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.specifiers:Specifier._get_spec_version@L454d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 454,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "(cached := self._spec_version) is not None",
+      "true": true
+    },
+    {
+      "condition": "operator != '==='",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.specifiers:Specifier._get_spec_version@L458d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 458,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "operator != '==='",
+      "true": true
+    },
+    {
+      "condition": "spec_version is not None",
+      "decision": 0,
+      "false": false,
+      "id": "packaging.specifiers:Specifier._require_spec_version@L470d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 470,
+      "pair": [],
+      "text": "spec_version is not None",
+      "true": true
+    },
+    {
+      "condition": "ranges is None",
+      "decision": 0,
+      "false": false,
+      "id": "packaging.specifiers:Specifier._to_intervals@L476d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 476,
+      "pair": [],
+      "text": "ranges is None",
+      "true": true
+    },
+    {
+      "condition": "op == '==='",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.specifiers:Specifier._to_intervals@L480d1c0",
+      "index": 0,
+      "kind": "",
+      "line": 480,
+      "pair": [],
+      "text": "op == '==='",
+      "true": false
+    },
+    {
+      "condition": "isinstance(ranges, IntervalIndex)",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.specifiers:Specifier._to_intervals@L484d2c0",
+      "index": 0,
+      "kind": "",
+      "line": 484,
+      "pair": [],
+      "text": "isinstance(ranges, IntervalIndex)",
+      "true": false
+    },
+    {
+      "condition": "isinstance(ranges, IntervalIndex)",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.specifiers:Specifier._to_ranges@L489d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 489,
+      "pair": [],
+      "text": "isinstance(ranges, IntervalIndex)",
+      "true": false
+    },
+    {
+      "condition": "ranges is None",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.specifiers:Specifier._to_ranges@L492d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 492,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "ranges is None",
+      "true": true
+    },
+    {
+      "condition": "self._spec[0] == '==='",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.contains@L730d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 730,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "self._spec[0] == '==='",
+      "true": true
+    },
+    {
+      "condition": "parsed is None",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.contains@L734d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 734,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "parsed is None",
+      "true": true
+    },
+    {
+      "condition": "prereleases is None",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.contains@L738d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 738,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "prereleases is None",
+      "true": true
+    },
+    {
+      "condition": "prereleases is False",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.contains@L741d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 741,
+      "pair": [
+        "F-",
+        "TT"
+      ],
+      "text": "prereleases is False and parsed.is_prerelease",
+      "true": true
+    },
+    {
+      "condition": "parsed.is_prerelease",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.contains@L741d3c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 741,
+      "pair": [
+        "TT",
+        "TF"
+      ],
+      "text": "prereleases is False and parsed.is_prerelease",
+      "true": true
+    },
+    {
+      "condition": "match is not None",
+      "decision": 4,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.contains@L747d4c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 747,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "match is not None",
+      "true": true
+    },
+    {
+      "condition": "prereleases is None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.filter@L808d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 808,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "prereleases is None",
+      "true": true
+    },
+    {
+      "condition": "self.operator == '==='",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.filter@L811d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 811,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "self.operator == '==='",
+      "true": true
+    },
+    {
+      "condition": "str(item if key is None else key(item)).lower() == spec_lower",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.filter@L816d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 816,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "str(item if key is None else key(item)).lower() == spec_lower",
+      "true": true
+    },
+    {
+      "condition": "key is None",
+      "decision": 3,
+      "false": false,
+      "id": "packaging.specifiers:Specifier.filter@L816d3c0",
+      "index": 0,
+      "kind": "",
+      "line": 816,
+      "pair": [],
+      "text": "key is None",
+      "true": true
+    },
+    {
+      "condition": "self._prereleases is not None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.prereleases@L500d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 500,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "self._prereleases is not None",
+      "true": true
+    },
+    {
+      "condition": "operator == '!='",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.prereleases@L506d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 506,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "operator == '!='",
+      "true": true
+    },
+    {
+      "condition": "operator == '=='",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.prereleases@L511d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 511,
+      "pair": [
+        "F-",
+        "TT"
+      ],
+      "text": "operator == '==' and version_str.endswith('.*')",
+      "true": true
+    },
+    {
+      "condition": "version_str.endswith('.*')",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.prereleases@L511d2c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 511,
+      "pair": [
+        "TF",
+        "TT"
+      ],
+      "text": "operator == '==' and version_str.endswith('.*')",
+      "true": true
+    },
+    {
+      "condition": "version is None",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.specifiers:Specifier.prereleases@L517d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 517,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "version is None",
+      "true": true
+    },
+    {
+      "condition": "isinstance(specifiers, str)",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.__init__@L900d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 900,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "isinstance(specifiers, str)",
+      "true": true
+    },
+    {
+      "condition": "s.strip()",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.__init__@L903d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 903,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "s.strip()",
+      "true": true
+    },
+    {
+      "condition": "isinstance(s, Specifier)",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.__init__@L911d2c0",
+      "index": 0,
+      "kind": "",
+      "line": 911,
+      "pair": [],
+      "text": "isinstance(s, Specifier)",
+      "true": false
+    },
+    {
+      "condition": "self._canonicalized",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet._canonical_specs@L954d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 954,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "not self._canonicalized",
+      "true": true
+    },
+    {
+      "condition": "self._ranges is not None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet._get_ranges@L1162d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 1162,
+      "pair": [],
+      "text": "self._ranges is not None",
+      "true": false
+    },
+    {
+      "condition": "len(self._specs) == 1",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet._get_ranges@L1165d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1165,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "len(self._specs) == 1",
+      "true": true
+    },
+    {
+      "condition": "isinstance(item, Version)",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1387d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1387,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(item, Version)",
+      "true": true
+    },
+    {
+      "condition": "installed",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1389d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1389,
+      "pair": [
+        "F--",
+        "TTT"
+      ],
+      "text": "installed and version is not None and version.is_prerelease",
+      "true": true
+    },
+    {
+      "condition": "version is not None",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1389d1c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 1389,
+      "pair": [
+        "TTT",
+        "TF-"
+      ],
+      "text": "installed and version is not None and version.is_prerelease",
+      "true": true
+    },
+    {
+      "condition": "version.is_prerelease",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1389d1c2",
+      "index": 2,
+      "kind": "unique-cause",
+      "line": 1389,
+      "pair": [
+        "TTT",
+        "TTF"
+      ],
+      "text": "installed and version is not None and version.is_prerelease",
+      "true": true
+    },
+    {
+      "condition": "version is None",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1394d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1394,
+      "pair": [
+        "FF-",
+        "T--"
+      ],
+      "text": "version is None or (self._has_arbitrary and (not isinstance(item, Version)))",
+      "true": true
+    },
+    {
+      "condition": "self._has_arbitrary",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1394d2c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 1394,
+      "pair": [
+        "FF-",
+        "FTF"
+      ],
+      "text": "version is None or (self._has_arbitrary and (not isinstance(item, Version)))",
+      "true": true
+    },
+    {
+      "condition": "isinstance(item, Version)",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1394d2c2",
+      "index": 2,
+      "kind": "unique-cause",
+      "line": 1394,
+      "pair": [
+        "FTF",
+        "FTT"
+      ],
+      "text": "version is None or (self._has_arbitrary and (not isinstance(item, Version)))",
+      "true": true
+    },
+    {
+      "condition": "version is not None",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1400d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1400,
+      "pair": [
+        "TFT",
+        "F--"
+      ],
+      "text": "version is not None and (not self._has_arbitrary) and self._specs",
+      "true": true
+    },
+    {
+      "condition": "self._has_arbitrary",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1400d3c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 1400,
+      "pair": [
+        "TFT",
+        "TT-"
+      ],
+      "text": "version is not None and (not self._has_arbitrary) and self._specs",
+      "true": true
+    },
+    {
+      "condition": "self._specs",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1400d3c2",
+      "index": 2,
+      "kind": "unique-cause",
+      "line": 1400,
+      "pair": [
+        "TFT",
+        "TFF"
+      ],
+      "text": "version is not None and (not self._has_arbitrary) and self._specs",
+      "true": true
+    },
+    {
+      "condition": "version._pre is not None",
+      "decision": 4,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1401d4c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1401,
+      "pair": [
+        "FF---",
+        "T-T--"
+      ],
+      "text": "(version._pre is not None or version._dev is not None) and (prereleases is False or (prereleases is None and self._prereleases is False))",
+      "true": true
+    },
+    {
+      "condition": "version._dev is not None",
+      "decision": 4,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1401d4c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 1401,
+      "pair": [
+        "FF---",
+        "FTT--"
+      ],
+      "text": "(version._pre is not None or version._dev is not None) and (prereleases is False or (prereleases is None and self._prereleases is False))",
+      "true": true
+    },
+    {
+      "condition": "prereleases is False",
+      "decision": 4,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1401d4c2",
+      "index": 2,
+      "kind": "unique-cause",
+      "line": 1401,
+      "pair": [
+        "FTFTF",
+        "FTT--"
+      ],
+      "text": "(version._pre is not None or version._dev is not None) and (prereleases is False or (prereleases is None and self._prereleases is False))",
+      "true": true
+    },
+    {
+      "condition": "prereleases is None",
+      "decision": 4,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1401d4c3",
+      "index": 3,
+      "kind": "unique-cause",
+      "line": 1401,
+      "pair": [
+        "FTFF-",
+        "FTFTT"
+      ],
+      "text": "(version._pre is not None or version._dev is not None) and (prereleases is False or (prereleases is None and self._prereleases is False))",
+      "true": true
+    },
+    {
+      "condition": "self._prereleases is False",
+      "decision": 4,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1401d4c4",
+      "index": 4,
+      "kind": "unique-cause",
+      "line": 1401,
+      "pair": [
+        "FTFTF",
+        "FTFTT"
+      ],
+      "text": "(version._pre is not None or version._dev is not None) and (prereleases is False or (prereleases is None and self._prereleases is False))",
+      "true": true
+    },
+    {
+      "condition": "bounds is None",
+      "decision": 5,
+      "false": false,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1408d5c0",
+      "index": 0,
+      "kind": "",
+      "line": 1408,
+      "pair": [],
+      "text": "bounds is None",
+      "true": true
+    },
+    {
+      "condition": "match is None",
+      "decision": 6,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1415d6c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1415,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "match is None",
+      "true": true
+    },
+    {
+      "condition": "match",
+      "decision": 7,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1417d7c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1417,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "not match",
+      "true": true
+    },
+    {
+      "condition": "prereleases is None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.filter@L1504d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1504,
+      "pair": [
+        "F-",
+        "TT"
+      ],
+      "text": "prereleases is None and self.prereleases is not None",
+      "true": true
+    },
+    {
+      "condition": "self.prereleases is not None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.filter@L1504d0c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 1504,
+      "pair": [
+        "TF",
+        "TT"
+      ],
+      "text": "prereleases is None and self.prereleases is not None",
+      "true": true
+    },
+    {
+      "condition": "self._specs",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.filter@L1507d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1507,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "self._specs",
+      "true": true
+    },
+    {
+      "condition": "self._has_arbitrary",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.filter@L1508d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1508,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "self._has_arbitrary",
+      "true": true
+    },
+    {
+      "condition": "all((s.contains(item if key is None else key(item), prereleases=True) for s in specs))",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.filter@L1514d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1514,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "all((s.contains(item if key is None else key(item), prereleases=True) for s in specs))",
+      "true": true
+    },
+    {
+      "condition": "key is None",
+      "decision": 4,
+      "false": false,
+      "id": "packaging.specifiers:SpecifierSet.filter@L1515d4c0",
+      "index": 0,
+      "kind": "",
+      "line": 1515,
+      "pair": [],
+      "text": "key is None",
+      "true": true
+    },
+    {
+      "condition": "ranges is None",
+      "decision": 5,
+      "false": false,
+      "id": "packaging.specifiers:SpecifierSet.filter@L1522d5c0",
+      "index": 0,
+      "kind": "",
+      "line": 1522,
+      "pair": [],
+      "text": "ranges is None",
+      "true": true
+    },
+    {
+      "condition": "self._prereleases is not None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.prereleases@L963d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 963,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "self._prereleases is not None",
+      "true": true
+    },
+    {
+      "condition": "self._specs",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.prereleases@L969d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 969,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "not self._specs",
+      "true": true
+    },
+    {
+      "condition": "any((s.prereleases for s in self._specs))",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.specifiers:SpecifierSet.prereleases@L974d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 974,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "any((s.prereleases for s in self._specs))",
+      "true": true
+    },
+    {
+      "condition": "prereleases is None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.specifiers:_apply_prereleases_filter@L833d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 833,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "prereleases is None",
+      "true": true
+    },
+    {
+      "condition": "prereleases",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.specifiers:_apply_prereleases_filter@L835d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 835,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "prereleases",
+      "true": true
+    },
+    {
+      "condition": "(parsed := coerce_version(item if key is None else key(item))) is None",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.specifiers:_apply_prereleases_filter@L840d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 840,
+      "pair": [
+        "FT",
+        "T-"
+      ],
+      "text": "(parsed := coerce_version(item if key is None else key(item))) is None or not parsed.is_prerelease",
+      "true": true
+    },
+    {
+      "condition": "parsed.is_prerelease",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.specifiers:_apply_prereleases_filter@L840d2c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 840,
+      "pair": [
+        "FF",
+        "FT"
+      ],
+      "text": "(parsed := coerce_version(item if key is None else key(item))) is None or not parsed.is_prerelease",
+      "true": true
+    },
+    {
+      "condition": "key is None",
+      "decision": 3,
+      "false": false,
+      "id": "packaging.specifiers:_apply_prereleases_filter@L840d3c0",
+      "index": 0,
+      "kind": "",
+      "line": 840,
+      "pair": [],
+      "text": "key is None",
+      "true": true
+    },
+    {
+      "condition": "parsed._local is not None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L101d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 101,
+      "pair": [
+        "FFF",
+        "T--"
+      ],
+      "text": "parsed._local is not None or op_str in {'~=', '==='} or ver_str.endswith('.*')",
+      "true": true
+    },
+    {
+      "condition": "op_str in {'~=', '==='}",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L101d0c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 101,
+      "pair": [
+        "FFF",
+        "FT-"
+      ],
+      "text": "parsed._local is not None or op_str in {'~=', '==='} or ver_str.endswith('.*')",
+      "true": true
+    },
+    {
+      "condition": "ver_str.endswith('.*')",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L101d0c2",
+      "index": 2,
+      "kind": "unique-cause",
+      "line": 101,
+      "pair": [
+        "FFF",
+        "FFT"
+      ],
+      "text": "parsed._local is not None or op_str in {'~=', '==='} or ver_str.endswith('.*')",
+      "true": true
+    },
+    {
+      "condition": "specifier._spec_version",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L104d1c0",
+      "index": 0,
+      "kind": "",
+      "line": 104,
+      "pair": [],
+      "text": "specifier._spec_version or specifier._require_spec_version()",
+      "true": true
+    },
+    {
+      "condition": "specifier._require_spec_version()",
+      "decision": 1,
+      "false": false,
+      "id": "packaging.specifiers:_fast_match@L104d1c1",
+      "index": 1,
+      "kind": "",
+      "line": 104,
+      "pair": [],
+      "text": "specifier._spec_version or specifier._require_spec_version()",
+      "true": true
+    },
+    {
+      "condition": "parsed._key_cache",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L106d2c0",
+      "index": 0,
+      "kind": "",
+      "line": 106,
+      "pair": [],
+      "text": "parsed._key_cache or parsed._key",
+      "true": true
+    },
+    {
+      "condition": "parsed._key",
+      "decision": 2,
+      "false": false,
+      "id": "packaging.specifiers:_fast_match@L106d2c1",
+      "index": 1,
+      "kind": "",
+      "line": 106,
+      "pair": [],
+      "text": "parsed._key_cache or parsed._key",
+      "true": true
+    },
+    {
+      "condition": "spec_v._key_cache",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L107d3c0",
+      "index": 0,
+      "kind": "",
+      "line": 107,
+      "pair": [],
+      "text": "spec_v._key_cache or spec_v._key",
+      "true": true
+    },
+    {
+      "condition": "spec_v._key",
+      "decision": 3,
+      "false": false,
+      "id": "packaging.specifiers:_fast_match@L107d3c1",
+      "index": 1,
+      "kind": "",
+      "line": 107,
+      "pair": [],
+      "text": "spec_v._key_cache or spec_v._key",
+      "true": true
+    },
+    {
+      "condition": "op_str == '>='",
+      "decision": 4,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L109d4c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 109,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "op_str == '>='",
+      "true": true
+    },
+    {
+      "condition": "op_str == '<='",
+      "decision": 5,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L111d5c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 111,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "op_str == '<='",
+      "true": true
+    },
+    {
+      "condition": "op_str == '=='",
+      "decision": 6,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L113d6c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 113,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "op_str == '=='",
+      "true": true
+    },
+    {
+      "condition": "op_str == '!='",
+      "decision": 7,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L115d7c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 115,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "op_str == '!='",
+      "true": true
+    },
+    {
+      "condition": "key[0] != spec_key[0]",
+      "decision": 8,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L121d8c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 121,
+      "pair": [
+        "FF",
+        "T-"
+      ],
+      "text": "key[0] != spec_key[0] or key[1] != spec_key[1]",
+      "true": true
+    },
+    {
+      "condition": "key[1] != spec_key[1]",
+      "decision": 8,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L121d8c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 121,
+      "pair": [
+        "FT",
+        "FF"
+      ],
+      "text": "key[0] != spec_key[0] or key[1] != spec_key[1]",
+      "true": true
+    },
+    {
+      "condition": "op_str == '<'",
+      "decision": 9,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L122d9c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 122,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "op_str == '<'",
+      "true": true
+    },
+    {
+      "condition": "op_str == '<'",
+      "decision": 10,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L124d10c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 124,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "op_str == '<'",
+      "true": true
+    },
+    {
+      "condition": "spec_v._pre is not None",
+      "decision": 11,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L127d11c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 127,
+      "pair": [
+        "FF",
+        "T-"
+      ],
+      "text": "spec_v._pre is not None or spec_v._dev is not None",
+      "true": true
+    },
+    {
+      "condition": "spec_v._dev is not None",
+      "decision": 11,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L127d11c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 127,
+      "pair": [
+        "FF",
+        "FT"
+      ],
+      "text": "spec_v._pre is not None or spec_v._dev is not None",
+      "true": true
+    },
+    {
+      "condition": "spec_v._post is None",
+      "decision": 12,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L129d12c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 129,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "spec_v._post is None",
+      "true": true
+    },
+    {
+      "condition": "spec_v._dev is not None",
+      "decision": 13,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L133d13c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 133,
+      "pair": [
+        "FF",
+        "T-"
+      ],
+      "text": "spec_v._dev is not None or spec_v._post is not None",
+      "true": true
+    },
+    {
+      "condition": "spec_v._post is not None",
+      "decision": 13,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L133d13c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 133,
+      "pair": [
+        "FF",
+        "FT"
+      ],
+      "text": "spec_v._dev is not None or spec_v._post is not None",
+      "true": true
+    },
+    {
+      "condition": "key > spec_key",
+      "decision": 14,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L135d14c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 135,
+      "pair": [
+        "F-",
+        "TT"
+      ],
+      "text": "key > spec_key and parsed._pre != spec_v._pre",
+      "true": true
+    },
+    {
+      "condition": "parsed._pre != spec_v._pre",
+      "decision": 14,
+      "false": true,
+      "id": "packaging.specifiers:_fast_match@L135d14c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 135,
+      "pair": [
+        "TF",
+        "TT"
+      ],
+      "text": "key > spec_key and parsed._pre != spec_v._pre",
+      "true": true
+    },
+    {
+      "condition": "key is None",
+      "decision": 0,
+      "false": false,
+      "id": "packaging.specifiers:_pep440_filter_prereleases@L1542d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 1542,
+      "pair": [],
+      "text": "key is None",
+      "true": true
+    },
+    {
+      "condition": "parsed is None",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.specifiers:_pep440_filter_prereleases@L1544d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1544,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "parsed is None",
+      "true": true
+    },
+    {
+      "condition": "found_final",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.specifiers:_pep440_filter_prereleases@L1548d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1548,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "found_final",
+      "true": true
+    },
+    {
+      "condition": "parsed.is_prerelease",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.specifiers:_pep440_filter_prereleases@L1555d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1555,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "not parsed.is_prerelease",
+      "true": true
+    },
+    {
+      "condition": "found_final",
+      "decision": 4,
+      "false": true,
+      "id": "packaging.specifiers:_pep440_filter_prereleases@L1557d4c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1557,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "not found_final",
+      "true": true
+    },
+    {
+      "condition": "found_final",
+      "decision": 5,
+      "false": true,
+      "id": "packaging.specifiers:_pep440_filter_prereleases@L1564d5c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1564,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "not found_final",
+      "true": true
+    },
+    {
+      "condition": "found_final",
+      "decision": 6,
+      "false": true,
+      "id": "packaging.specifiers:_pep440_filter_prereleases@L1568d6c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1568,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "not found_final",
+      "true": true
+    },
+    {
+      "condition": "isinstance(other, Version)",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:Version.__eq__@L685d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 685,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(other, Version)",
+      "true": true
+    },
+    {
+      "condition": "self._key_cache is None",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.version:Version.__eq__@L686d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 686,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "self._key_cache is None",
+      "true": true
+    },
+    {
+      "condition": "other._key_cache is None",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.version:Version.__eq__@L695d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 695,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "other._key_cache is None",
+      "true": true
+    },
+    {
+      "condition": "isinstance(other, _BaseVersion)",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.version:Version.__eq__@L706d3c0",
+      "index": 0,
+      "kind": "",
+      "line": 706,
+      "pair": [],
+      "text": "not isinstance(other, _BaseVersion)",
+      "true": false
+    },
+    {
+      "condition": "isinstance(other, Version)",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:Version.__gt__@L739d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 739,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "isinstance(other, Version)",
+      "true": true
+    },
+    {
+      "condition": "self._key_cache is None",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.version:Version.__gt__@L740d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 740,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "self._key_cache is None",
+      "true": true
+    },
+    {
+      "condition": "other._key_cache is None",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.version:Version.__gt__@L749d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 749,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "other._key_cache is None",
+      "true": true
+    },
+    {
+      "condition": "isinstance(other, _BaseVersion)",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.version:Version.__gt__@L760d3c0",
+      "index": 0,
+      "kind": "",
+      "line": 760,
+      "pair": [],
+      "text": "not isinstance(other, _BaseVersion)",
+      "true": false
+    },
+    {
+      "condition": "is_simple",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:Version.__init__@L438d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 438,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "is_simple",
+      "true": true
+    },
+    {
+      "condition": "'' in version.split('.')",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.version:Version.__init__@L447d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 447,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "'' in version.split('.')",
+      "true": true
+    },
+    {
+      "condition": "match",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.version:Version.__init__@L465d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 465,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "not match",
+      "true": true
+    },
+    {
+      "condition": "match.group('epoch')",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.version:Version.__init__@L467d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 467,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "match.group('epoch')",
+      "true": true
+    },
+    {
+      "condition": "match.group('post_n1')",
+      "decision": 4,
+      "false": true,
+      "id": "packaging.version:Version.__init__@L473d4c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 473,
+      "pair": [
+        "FF",
+        "T-"
+      ],
+      "text": "match.group('post_n1') or match.group('post_n2')",
+      "true": true
+    },
+    {
+      "condition": "match.group('post_n2')",
+      "decision": 4,
+      "false": true,
+      "id": "packaging.version:Version.__init__@L473d4c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 473,
+      "pair": [
+        "FF",
+        "FT"
+      ],
+      "text": "match.group('post_n1') or match.group('post_n2')",
+      "true": true
+    },
+    {
+      "condition": "isinstance(other, Version)",
+      "decision": 0,
+      "false": false,
+      "id": "packaging.version:Version.__le__@L658d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 658,
+      "pair": [],
+      "text": "isinstance(other, Version)",
+      "true": true
+    },
+    {
+      "condition": "self._key_cache is None",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.version:Version.__le__@L659d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 659,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "self._key_cache is None",
+      "true": true
+    },
+    {
+      "condition": "other._key_cache is None",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.version:Version.__le__@L668d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 668,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "other._key_cache is None",
+      "true": true
+    },
+    {
+      "condition": "isinstance(other, _BaseVersion)",
+      "decision": 3,
+      "false": false,
+      "id": "packaging.version:Version.__le__@L679d3c0",
+      "index": 0,
+      "kind": "",
+      "line": 679,
+      "pair": [],
+      "text": "not isinstance(other, _BaseVersion)",
+      "true": false
+    },
+    {
+      "condition": "isinstance(other, Version)",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:Version.__lt__@L631d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 631,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "isinstance(other, Version)",
+      "true": true
+    },
+    {
+      "condition": "self._key_cache is None",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.version:Version.__lt__@L632d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 632,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "self._key_cache is None",
+      "true": true
+    },
+    {
+      "condition": "other._key_cache is None",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.version:Version.__lt__@L641d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 641,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "other._key_cache is None",
+      "true": true
+    },
+    {
+      "condition": "isinstance(other, _BaseVersion)",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.version:Version.__lt__@L652d3c0",
+      "index": 0,
+      "kind": "",
+      "line": 652,
+      "pair": [],
+      "text": "not isinstance(other, _BaseVersion)",
+      "true": false
+    },
+    {
+      "condition": "isinstance(other, Version)",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:Version.__ne__@L766d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 766,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "isinstance(other, Version)",
+      "true": true
+    },
+    {
+      "condition": "self._key_cache is None",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.version:Version.__ne__@L767d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 767,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "self._key_cache is None",
+      "true": true
+    },
+    {
+      "condition": "other._key_cache is None",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.version:Version.__ne__@L776d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 776,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "other._key_cache is None",
+      "true": true
+    },
+    {
+      "condition": "isinstance(other, _BaseVersion)",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.version:Version.__ne__@L787d3c0",
+      "index": 0,
+      "kind": "",
+      "line": 787,
+      "pair": [],
+      "text": "not isinstance(other, _BaseVersion)",
+      "true": false
+    },
+    {
+      "condition": "epoch is _UNSET",
+      "decision": 0,
+      "false": false,
+      "id": "packaging.version:Version.__replace__@L568d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 568,
+      "pair": [],
+      "text": "epoch is _UNSET",
+      "true": true
+    },
+    {
+      "condition": "release is _UNSET",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.version:Version.__replace__@L569d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 569,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "release is _UNSET",
+      "true": true
+    },
+    {
+      "condition": "pre is _UNSET",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.version:Version.__replace__@L570d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 570,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "pre is _UNSET",
+      "true": true
+    },
+    {
+      "condition": "post is _UNSET",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.version:Version.__replace__@L571d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 571,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "post is _UNSET",
+      "true": true
+    },
+    {
+      "condition": "dev is _UNSET",
+      "decision": 4,
+      "false": true,
+      "id": "packaging.version:Version.__replace__@L572d4c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 572,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "dev is _UNSET",
+      "true": true
+    },
+    {
+      "condition": "local is _UNSET",
+      "decision": 5,
+      "false": true,
+      "id": "packaging.version:Version.__replace__@L573d5c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 573,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "local is _UNSET",
+      "true": true
+    },
+    {
+      "condition": "_epoch == self._epoch",
+      "decision": 6,
+      "false": false,
+      "id": "packaging.version:Version.__replace__@L576d6c0",
+      "index": 0,
+      "kind": "",
+      "line": 576,
+      "pair": [],
+      "text": "_epoch == self._epoch and _release == self._release and (_pre == self._pre) and (_post == self._post) and (_dev == self._dev) and (_local == self._local)",
+      "true": true
+    },
+    {
+      "condition": "_release == self._release",
+      "decision": 6,
+      "false": true,
+      "id": "packaging.version:Version.__replace__@L576d6c1",
+      "index": 1,
+      "kind": "",
+      "line": 576,
+      "pair": [],
+      "text": "_epoch == self._epoch and _release == self._release and (_pre == self._pre) and (_post == self._post) and (_dev == self._dev) and (_local == self._local)",
+      "true": true
+    },
+    {
+      "condition": "_pre == self._pre",
+      "decision": 6,
+      "false": true,
+      "id": "packaging.version:Version.__replace__@L576d6c2",
+      "index": 2,
+      "kind": "",
+      "line": 576,
+      "pair": [],
+      "text": "_epoch == self._epoch and _release == self._release and (_pre == self._pre) and (_post == self._post) and (_dev == self._dev) and (_local == self._local)",
+      "true": true
+    },
+    {
+      "condition": "_post == self._post",
+      "decision": 6,
+      "false": true,
+      "id": "packaging.version:Version.__replace__@L576d6c3",
+      "index": 3,
+      "kind": "",
+      "line": 576,
+      "pair": [],
+      "text": "_epoch == self._epoch and _release == self._release and (_pre == self._pre) and (_post == self._post) and (_dev == self._dev) and (_local == self._local)",
+      "true": true
+    },
+    {
+      "condition": "_dev == self._dev",
+      "decision": 6,
+      "false": true,
+      "id": "packaging.version:Version.__replace__@L576d6c4",
+      "index": 4,
+      "kind": "",
+      "line": 576,
+      "pair": [],
+      "text": "_epoch == self._epoch and _release == self._release and (_pre == self._pre) and (_post == self._post) and (_dev == self._dev) and (_local == self._local)",
+      "true": false
+    },
+    {
+      "condition": "_local == self._local",
+      "decision": 6,
+      "false": false,
+      "id": "packaging.version:Version.__replace__@L576d6c5",
+      "index": 5,
+      "kind": "",
+      "line": 576,
+      "pair": [],
+      "text": "_epoch == self._epoch and _release == self._release and (_pre == self._pre) and (_post == self._post) and (_dev == self._dev) and (_local == self._local)",
+      "true": false
+    },
+    {
+      "condition": "self._epoch",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:Version.__str__@L895d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 895,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "self._epoch",
+      "true": true
+    },
+    {
+      "condition": "self._pre is not None",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.version:Version.__str__@L899d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 899,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "self._pre is not None",
+      "true": true
+    },
+    {
+      "condition": "self._post",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.version:Version.__str__@L903d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 903,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "self._post",
+      "true": true
+    },
+    {
+      "condition": "self._dev",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.version:Version.__str__@L907d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 907,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "self._dev",
+      "true": true
+    },
+    {
+      "condition": "self._local",
+      "decision": 4,
+      "false": true,
+      "id": "packaging.version:Version.__str__@L911d4c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 911,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "self._local",
+      "true": true
+    },
+    {
+      "condition": "self._key_cache is None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:Version._key@L599d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 599,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "self._key_cache is None",
+      "true": true
+    },
+    {
+      "condition": "i > 1",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:Version._trim_release@L1124d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1124,
+      "pair": [
+        "TT",
+        "F-"
+      ],
+      "text": "i > 1 and release[i - 1] == 0",
+      "true": true
+    },
+    {
+      "condition": "release[i - 1] == 0",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:Version._trim_release@L1124d0c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 1124,
+      "pair": [
+        "TF",
+        "TT"
+      ],
+      "text": "i > 1 and release[i - 1] == 0",
+      "true": true
+    },
+    {
+      "condition": "i == len(release)",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.version:Version._trim_release@L1126d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1126,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "i == len(release)",
+      "true": true
+    },
+    {
+      "condition": "self._epoch",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:Version.base_version@L1034d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1034,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "self._epoch",
+      "true": true
+    },
+    {
+      "condition": "self._dev",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:Version.dev@L983d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 983,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "self._dev",
+      "true": true
+    },
+    {
+      "condition": "pre is not None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:Version.from_parts@L512d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 512,
+      "pair": [],
+      "text": "pre is not None",
+      "true": false
+    },
+    {
+      "condition": "post is not None",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.version:Version.from_parts@L513d1c0",
+      "index": 0,
+      "kind": "",
+      "line": 513,
+      "pair": [],
+      "text": "post is not None",
+      "true": false
+    },
+    {
+      "condition": "dev is not None",
+      "decision": 2,
+      "false": false,
+      "id": "packaging.version:Version.from_parts@L514d2c0",
+      "index": 0,
+      "kind": "",
+      "line": 514,
+      "pair": [],
+      "text": "dev is not None",
+      "true": true
+    },
+    {
+      "condition": "local is not None",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.version:Version.from_parts@L515d3c0",
+      "index": 0,
+      "kind": "",
+      "line": 515,
+      "pair": [],
+      "text": "local is not None",
+      "true": false
+    },
+    {
+      "condition": "self._dev is not None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:Version.is_prerelease@L1051d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1051,
+      "pair": [
+        "FF",
+        "T-"
+      ],
+      "text": "self._dev is not None or self._pre is not None",
+      "true": true
+    },
+    {
+      "condition": "self._pre is not None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:Version.is_prerelease@L1051d0c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 1051,
+      "pair": [
+        "FT",
+        "FF"
+      ],
+      "text": "self._dev is not None or self._pre is not None",
+      "true": true
+    },
+    {
+      "condition": "self._local",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:Version.local@L994d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 994,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "self._local",
+      "true": true
+    },
+    {
+      "condition": "len(self.release) >= 1",
+      "decision": 0,
+      "false": false,
+      "id": "packaging.version:Version.major@L1084d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 1084,
+      "pair": [],
+      "text": "len(self.release) >= 1",
+      "true": true
+    },
+    {
+      "condition": "len(self.release) >= 3",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:Version.micro@L1110d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1110,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "len(self.release) >= 3",
+      "true": true
+    },
+    {
+      "condition": "len(self.release) >= 2",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:Version.minor@L1097d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1097,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "len(self.release) >= 2",
+      "true": true
+    },
+    {
+      "condition": "self._post",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:Version.post@L972d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 972,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "self._post",
+      "true": true
+    },
+    {
+      "condition": "i",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:_cmpkey@L1239d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1239,
+      "pair": [
+        "TT",
+        "F-"
+      ],
+      "text": "i and release[i - 1] == 0",
+      "true": true
+    },
+    {
+      "condition": "release[i - 1] == 0",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:_cmpkey@L1239d0c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 1239,
+      "pair": [
+        "TF",
+        "TT"
+      ],
+      "text": "i and release[i - 1] == 0",
+      "true": true
+    },
+    {
+      "condition": "i == len_release",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.version:_cmpkey@L1241d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1241,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "i == len_release",
+      "true": true
+    },
+    {
+      "condition": "pre is None",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.version:_cmpkey@L1244d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1244,
+      "pair": [
+        "TTTT",
+        "F---"
+      ],
+      "text": "pre is None and post is None and (dev is None) and (local is None)",
+      "true": true
+    },
+    {
+      "condition": "post is None",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.version:_cmpkey@L1244d2c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 1244,
+      "pair": [
+        "TTTT",
+        "TF--"
+      ],
+      "text": "pre is None and post is None and (dev is None) and (local is None)",
+      "true": true
+    },
+    {
+      "condition": "dev is None",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.version:_cmpkey@L1244d2c2",
+      "index": 2,
+      "kind": "unique-cause",
+      "line": 1244,
+      "pair": [
+        "TTTT",
+        "TTF-"
+      ],
+      "text": "pre is None and post is None and (dev is None) and (local is None)",
+      "true": true
+    },
+    {
+      "condition": "local is None",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.version:_cmpkey@L1244d2c3",
+      "index": 3,
+      "kind": "unique-cause",
+      "line": 1244,
+      "pair": [
+        "TTTT",
+        "TTTF"
+      ],
+      "text": "pre is None and post is None and (dev is None) and (local is None)",
+      "true": true
+    },
+    {
+      "condition": "pre is None",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.version:_cmpkey@L1247d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1247,
+      "pair": [
+        "TTT",
+        "F--"
+      ],
+      "text": "pre is None and post is None and (dev is not None)",
+      "true": true
+    },
+    {
+      "condition": "post is None",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.version:_cmpkey@L1247d3c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 1247,
+      "pair": [
+        "TTT",
+        "TF-"
+      ],
+      "text": "pre is None and post is None and (dev is not None)",
+      "true": true
+    },
+    {
+      "condition": "dev is not None",
+      "decision": 3,
+      "false": true,
+      "id": "packaging.version:_cmpkey@L1247d3c2",
+      "index": 2,
+      "kind": "unique-cause",
+      "line": 1247,
+      "pair": [
+        "TTT",
+        "TTF"
+      ],
+      "text": "pre is None and post is None and (dev is not None)",
+      "true": true
+    },
+    {
+      "condition": "pre is None",
+      "decision": 4,
+      "false": true,
+      "id": "packaging.version:_cmpkey@L1250d4c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1250,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "pre is None",
+      "true": true
+    },
+    {
+      "condition": "post is None",
+      "decision": 5,
+      "false": true,
+      "id": "packaging.version:_cmpkey@L1255d5c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1255,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "post is None",
+      "true": true
+    },
+    {
+      "condition": "post is None",
+      "decision": 6,
+      "false": true,
+      "id": "packaging.version:_cmpkey@L1256d6c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1256,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "post is None",
+      "true": true
+    },
+    {
+      "condition": "dev is None",
+      "decision": 7,
+      "false": true,
+      "id": "packaging.version:_cmpkey@L1258d7c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1258,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "dev is None",
+      "true": true
+    },
+    {
+      "condition": "dev is None",
+      "decision": 8,
+      "false": true,
+      "id": "packaging.version:_cmpkey@L1259d8c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1259,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "dev is None",
+      "true": true
+    },
+    {
+      "condition": "local is None",
+      "decision": 9,
+      "false": true,
+      "id": "packaging.version:_cmpkey@L1263d9c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1263,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "local is None",
+      "true": true
+    },
+    {
+      "condition": "isinstance(seg, int)",
+      "decision": 10,
+      "false": true,
+      "id": "packaging.version:_cmpkey@L1267d10c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1267,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(seg, int)",
+      "true": true
+    },
+    {
+      "condition": "letter",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:_parse_letter_version@L1144d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1144,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "letter",
+      "true": true
+    },
+    {
+      "condition": "number",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.version:_parse_letter_version@L1155d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1155,
+      "pair": [
+        "T-",
+        "FF"
+      ],
+      "text": "number or 0",
+      "true": true
+    },
+    {
+      "condition": "0",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.version:_parse_letter_version@L1155d1c1",
+      "index": 1,
+      "kind": "",
+      "line": 1155,
+      "pair": [],
+      "text": "number or 0",
+      "true": false
+    },
+    {
+      "condition": "number",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.version:_parse_letter_version@L1157d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1157,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "number",
+      "true": true
+    },
+    {
+      "condition": "local is not None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:_parse_local_version@L1173d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1173,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "local is not None",
+      "true": true
+    },
+    {
+      "condition": "part.isdigit()",
+      "decision": 1,
+      "false": true,
+      "id": "packaging.version:_parse_local_version@L1175d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 1175,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "not part.isdigit()",
+      "true": true
+    },
+    {
+      "condition": "value is None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:_validate_dev@L328d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 328,
+      "pair": [],
+      "text": "value is None",
+      "true": false
+    },
+    {
+      "condition": "isinstance(value, int)",
+      "decision": 1,
+      "false": false,
+      "id": "packaging.version:_validate_dev@L330d1c0",
+      "index": 0,
+      "kind": "",
+      "line": 330,
+      "pair": [],
+      "text": "isinstance(value, int) and value >= 0",
+      "true": true
+    },
+    {
+      "condition": "value >= 0",
+      "decision": 1,
+      "false": false,
+      "id": "packaging.version:_validate_dev@L330d1c1",
+      "index": 1,
+      "kind": "",
+      "line": 330,
+      "pair": [],
+      "text": "isinstance(value, int) and value >= 0",
+      "true": true
+    },
+    {
+      "condition": "value",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:_validate_epoch@L280d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 280,
+      "pair": [
+        "FF",
+        "T-"
+      ],
+      "text": "value or 0",
+      "true": true
+    },
+    {
+      "condition": "0",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:_validate_epoch@L280d0c1",
+      "index": 1,
+      "kind": "",
+      "line": 280,
+      "pair": [],
+      "text": "value or 0",
+      "true": false
+    },
+    {
+      "condition": "isinstance(epoch, int)",
+      "decision": 1,
+      "false": false,
+      "id": "packaging.version:_validate_epoch@L281d1c0",
+      "index": 0,
+      "kind": "",
+      "line": 281,
+      "pair": [],
+      "text": "isinstance(epoch, int) and epoch >= 0",
+      "true": true
+    },
+    {
+      "condition": "epoch >= 0",
+      "decision": 1,
+      "false": false,
+      "id": "packaging.version:_validate_epoch@L281d1c1",
+      "index": 1,
+      "kind": "",
+      "line": 281,
+      "pair": [],
+      "text": "isinstance(epoch, int) and epoch >= 0",
+      "true": true
+    },
+    {
+      "condition": "value is None",
+      "decision": 0,
+      "false": false,
+      "id": "packaging.version:_validate_local@L337d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 337,
+      "pair": [],
+      "text": "value is None",
+      "true": true
+    },
+    {
+      "condition": "isinstance(value, str)",
+      "decision": 1,
+      "false": false,
+      "id": "packaging.version:_validate_local@L339d1c0",
+      "index": 0,
+      "kind": "",
+      "line": 339,
+      "pair": [],
+      "text": "isinstance(value, str) and _LOCAL_PATTERN.fullmatch(value)",
+      "true": false
+    },
+    {
+      "condition": "_LOCAL_PATTERN.fullmatch(value)",
+      "decision": 1,
+      "false": false,
+      "id": "packaging.version:_validate_local@L339d1c1",
+      "index": 1,
+      "kind": "",
+      "line": 339,
+      "pair": [],
+      "text": "isinstance(value, str) and _LOCAL_PATTERN.fullmatch(value)",
+      "true": false
+    },
+    {
+      "condition": "value is None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:_validate_post@L319d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 319,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "value is None",
+      "true": true
+    },
+    {
+      "condition": "isinstance(value, int)",
+      "decision": 1,
+      "false": false,
+      "id": "packaging.version:_validate_post@L321d1c0",
+      "index": 0,
+      "kind": "",
+      "line": 321,
+      "pair": [],
+      "text": "isinstance(value, int) and value >= 0",
+      "true": true
+    },
+    {
+      "condition": "value >= 0",
+      "decision": 1,
+      "false": false,
+      "id": "packaging.version:_validate_post@L321d1c1",
+      "index": 1,
+      "kind": "",
+      "line": 321,
+      "pair": [],
+      "text": "isinstance(value, int) and value >= 0",
+      "true": true
+    },
+    {
+      "condition": "value is None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:_validate_pre@L301d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 301,
+      "pair": [],
+      "text": "value is None",
+      "true": false
+    },
+    {
+      "condition": "isinstance(value, tuple)",
+      "decision": 1,
+      "false": false,
+      "id": "packaging.version:_validate_pre@L303d1c0",
+      "index": 0,
+      "kind": "",
+      "line": 303,
+      "pair": [],
+      "text": "isinstance(value, tuple) and len(value) == 2",
+      "true": true
+    },
+    {
+      "condition": "len(value) == 2",
+      "decision": 1,
+      "false": false,
+      "id": "packaging.version:_validate_pre@L303d1c1",
+      "index": 1,
+      "kind": "",
+      "line": 303,
+      "pair": [],
+      "text": "isinstance(value, tuple) and len(value) == 2",
+      "true": true
+    },
+    {
+      "condition": "isinstance(letter, str)",
+      "decision": 2,
+      "false": false,
+      "id": "packaging.version:_validate_pre@L307d2c0",
+      "index": 0,
+      "kind": "",
+      "line": 307,
+      "pair": [],
+      "text": "isinstance(letter, str) and (normalized := normalize_pre(letter)) in {'a', 'b', 'rc'} and isinstance(number, int) and (number >= 0)",
+      "true": true
+    },
+    {
+      "condition": "(normalized := normalize_pre(letter)) in {'a', 'b', 'rc'}",
+      "decision": 2,
+      "false": false,
+      "id": "packaging.version:_validate_pre@L307d2c1",
+      "index": 1,
+      "kind": "",
+      "line": 307,
+      "pair": [],
+      "text": "isinstance(letter, str) and (normalized := normalize_pre(letter)) in {'a', 'b', 'rc'} and isinstance(number, int) and (number >= 0)",
+      "true": true
+    },
+    {
+      "condition": "isinstance(number, int)",
+      "decision": 2,
+      "false": false,
+      "id": "packaging.version:_validate_pre@L307d2c2",
+      "index": 2,
+      "kind": "",
+      "line": 307,
+      "pair": [],
+      "text": "isinstance(letter, str) and (normalized := normalize_pre(letter)) in {'a', 'b', 'rc'} and isinstance(number, int) and (number >= 0)",
+      "true": true
+    },
+    {
+      "condition": "number >= 0",
+      "decision": 2,
+      "false": false,
+      "id": "packaging.version:_validate_pre@L307d2c3",
+      "index": 3,
+      "kind": "",
+      "line": 307,
+      "pair": [],
+      "text": "isinstance(letter, str) and (normalized := normalize_pre(letter)) in {'a', 'b', 'rc'} and isinstance(number, int) and (number >= 0)",
+      "true": true
+    },
+    {
+      "condition": "value is None",
+      "decision": 0,
+      "false": true,
+      "id": "packaging.version:_validate_release@L288d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 288,
+      "pair": [],
+      "text": "value is None",
+      "true": false
+    },
+    {
+      "condition": "isinstance(release, tuple)",
+      "decision": 1,
+      "false": false,
+      "id": "packaging.version:_validate_release@L290d1c0",
+      "index": 0,
+      "kind": "",
+      "line": 290,
+      "pair": [],
+      "text": "isinstance(release, tuple) and release",
+      "true": true
+    },
+    {
+      "condition": "release",
+      "decision": 1,
+      "false": false,
+      "id": "packaging.version:_validate_release@L290d1c1",
+      "index": 1,
+      "kind": "",
+      "line": 290,
+      "pair": [],
+      "text": "isinstance(release, tuple) and release",
+      "true": true
+    },
+    {
+      "condition": "isinstance(i, int)",
+      "decision": 2,
+      "false": false,
+      "id": "packaging.version:_validate_release@L292d2c0",
+      "index": 0,
+      "kind": "",
+      "line": 292,
+      "pair": [],
+      "text": "not isinstance(i, int) or i < 0",
+      "true": true
+    },
+    {
+      "condition": "i < 0",
+      "decision": 2,
+      "false": true,
+      "id": "packaging.version:_validate_release@L292d2c1",
+      "index": 1,
+      "kind": "",
+      "line": 292,
+      "pair": [],
+      "text": "not isinstance(i, int) or i < 0",
+      "true": false
+    }
+  ],
+  "unreached": [
+    {
+      "condition": "version._key_cache",
+      "decision": "version._key_cache or version._key",
+      "id": "packaging._ranges:IntervalIndex.contains@L366d1c0:mcdc",
+      "line": 366,
+      "reason": "filter_by_ranges asks an IntervalIndex's contains() only while its edge table is empty, then searches the table itself, and each call builds a new index; so contains() never starts with the table built, and a version's key is a non-empty tuple."
+    },
+    {
+      "condition": "version._key",
+      "decision": "version._key_cache or version._key",
+      "id": "packaging._ranges:IntervalIndex.contains@L366d1c1:mcdc",
+      "line": 366,
+      "reason": "filter_by_ranges asks an IntervalIndex's contains() only while its edge table is empty, then searches the table itself, and each call builds a new index; so contains() never starts with the table built, and a version's key is a non-empty tuple."
+    },
+    {
+      "condition": "edges",
+      "decision": "not edges",
+      "id": "packaging._ranges:IntervalIndex.contains@L369d2c0:mcdc",
+      "line": 369,
+      "reason": "filter_by_ranges asks an IntervalIndex's contains() only while its edge table is empty, then searches the table itself, and each call builds a new index; so contains() never starts with the table built, and a version's key is a non-empty tuple."
+    },
+    {
+      "condition": "isinstance(other, LowerBound)",
+      "decision": "not isinstance(other, LowerBound)",
+      "id": "packaging._ranges:LowerBound.__gt__@L228d0c0:mcdc",
+      "line": 228,
+      "reason": "Bounds are compared only with bounds of the same kind inside _ranges, so the NotImplemented path for another type never runs."
+    },
+    {
+      "condition": "isinstance(other, UpperBound)",
+      "decision": "not isinstance(other, UpperBound)",
+      "id": "packaging._ranges:UpperBound.__lt__@L289d0c0:mcdc",
+      "line": 289,
+      "reason": "Bounds are compared only with bounds of the same kind inside _ranges, so the NotImplemented path for another type never runs."
+    },
+    {
+      "condition": "version is not None",
+      "decision": "version is not None and inclusive",
+      "id": "packaging._ranges:_Bound.__init__@L155d0c0:mcdc",
+      "line": 155,
+      "reason": "Only NEG_INF and POS_INF have no version, and packaging builds them once when packaging._ranges is imported, before any call."
+    },
+    {
+      "condition": "version._key_cache",
+      "decision": "version._key_cache or version._key",
+      "id": "packaging._ranges:_Bound.filter_key@L173d4c0:mcdc",
+      "line": 173,
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew."
+    },
+    {
+      "condition": "version._key",
+      "decision": "version._key_cache or version._key",
+      "id": "packaging._ranges:_Bound.filter_key@L173d4c1:mcdc",
+      "line": 173,
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew."
+    },
+    {
+      "condition": "lower._filter_key",
+      "decision": "lower._filter_key or lower.filter_key()",
+      "id": "packaging._ranges:filter_by_ranges@L553d2c0:mcdc",
+      "line": 553,
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew."
+    },
+    {
+      "condition": "lower.filter_key()",
+      "decision": "lower._filter_key or lower.filter_key()",
+      "id": "packaging._ranges:filter_by_ranges@L553d2c1:mcdc",
+      "line": 553,
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew."
+    },
+    {
+      "condition": "upper._filter_key",
+      "decision": "upper._filter_key or upper.filter_key()",
+      "id": "packaging._ranges:filter_by_ranges@L558d4c0:mcdc",
+      "line": 558,
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew."
+    },
+    {
+      "condition": "upper.filter_key()",
+      "decision": "upper._filter_key or upper.filter_key()",
+      "id": "packaging._ranges:filter_by_ranges@L558d4c1:mcdc",
+      "line": 558,
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew."
+    },
+    {
+      "condition": "key is None",
+      "decision": "key is None",
+      "id": "packaging._ranges:filter_by_ranges@L571d6c0:mcdc",
+      "line": 571,
+      "reason": "The recorded API never passes key= to filter, so key is always None."
+    },
+    {
+      "condition": "parsed._key_cache",
+      "decision": "parsed._key_cache or parsed._key",
+      "id": "packaging._ranges:filter_by_ranges@L580d12c0:mcdc",
+      "line": 580,
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew."
+    },
+    {
+      "condition": "parsed._key",
+      "decision": "parsed._key_cache or parsed._key",
+      "id": "packaging._ranges:filter_by_ranges@L580d12c1:mcdc",
+      "line": 580,
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew."
+    },
+    {
+      "condition": "parsed._key_cache",
+      "decision": "parsed._key_cache or parsed._key",
+      "id": "packaging._ranges:filter_by_ranges@L582d14c0:mcdc",
+      "line": 582,
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew."
+    },
+    {
+      "condition": "parsed._key",
+      "decision": "parsed._key_cache or parsed._key",
+      "id": "packaging._ranges:filter_by_ranges@L582d14c1:mcdc",
+      "line": 582,
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew."
+    },
+    {
+      "condition": "parsed._key_cache",
+      "decision": "parsed._key_cache or parsed._key",
+      "id": "packaging._ranges:filter_by_ranges@L586d17c0:mcdc",
+      "line": 586,
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew."
+    },
+    {
+      "condition": "parsed._key",
+      "decision": "parsed._key_cache or parsed._key",
+      "id": "packaging._ranges:filter_by_ranges@L586d17c1:mcdc",
+      "line": 586,
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew."
+    },
+    {
+      "condition": "region",
+      "decision": "region and matches_bounds_only(region, parsed)",
+      "id": "packaging._ranges:filter_by_ranges@L599d21c0:mcdc",
+      "line": 599,
+      "reason": "region is passed only by packaging.ranges (the public ranges module), which is not ported; every measured caller leaves it empty."
+    },
+    {
+      "condition": "matches_bounds_only(region, parsed)",
+      "decision": "region and matches_bounds_only(region, parsed)",
+      "id": "packaging._ranges:filter_by_ranges@L599d21c1:mcdc",
+      "line": 599,
+      "reason": "region is passed only by packaging.ranges (the public ranges module), which is not ported; every measured caller leaves it empty."
+    },
+    {
+      "condition": "version._key_cache",
+      "decision": "version._key_cache or version._key",
+      "id": "packaging._ranges:matches_bounds_only@L783d1c0:mcdc",
+      "line": 783,
+      "reason": "index_intervals keeps a plain tuple only for exactly one interval (any other count becomes an IntervalIndex, answered at the top), so the loop runs once, and the cached-key reads see keys that are non-empty tuples or not yet filled."
+    },
+    {
+      "condition": "version._key",
+      "decision": "version._key_cache or version._key",
+      "id": "packaging._ranges:matches_bounds_only@L783d1c1:mcdc",
+      "line": 783,
+      "reason": "index_intervals keeps a plain tuple only for exactly one interval (any other count becomes an IntervalIndex, answered at the top), so the loop runs once, and the cached-key reads see keys that are non-empty tuples or not yet filled."
+    },
+    {
+      "condition": "lower._filter_key",
+      "decision": "lower._filter_key or lower.filter_key()",
+      "id": "packaging._ranges:matches_bounds_only@L785d3c0:mcdc",
+      "line": 785,
+      "reason": "index_intervals keeps a plain tuple only for exactly one interval (any other count becomes an IntervalIndex, answered at the top), so the loop runs once, and the cached-key reads see keys that are non-empty tuples or not yet filled."
+    },
+    {
+      "condition": "lower.filter_key()",
+      "decision": "lower._filter_key or lower.filter_key()",
+      "id": "packaging._ranges:matches_bounds_only@L785d3c1:mcdc",
+      "line": 785,
+      "reason": "index_intervals keeps a plain tuple only for exactly one interval (any other count becomes an IntervalIndex, answered at the top), so the loop runs once, and the cached-key reads see keys that are non-empty tuples or not yet filled."
+    },
+    {
+      "condition": "upper._filter_key",
+      "decision": "upper._filter_key or upper.filter_key()",
+      "id": "packaging._ranges:matches_bounds_only@L787d5c0:mcdc",
+      "line": 787,
+      "reason": "index_intervals keeps a plain tuple only for exactly one interval (any other count becomes an IntervalIndex, answered at the top), so the loop runs once, and the cached-key reads see keys that are non-empty tuples or not yet filled."
+    },
+    {
+      "condition": "upper.filter_key()",
+      "decision": "upper._filter_key or upper.filter_key()",
+      "id": "packaging._ranges:matches_bounds_only@L787d5c1:mcdc",
+      "line": 787,
+      "reason": "index_intervals keeps a plain tuple only for exactly one interval (any other count becomes an IntervalIndex, answered at the top), so the loop runs once, and the cached-key reads see keys that are non-empty tuples or not yet filled."
+    },
+    {
+      "condition": "isinstance(upper_version, Version)",
+      "decision": "not upper.inclusive and isinstance(upper_version, Version) and (upper_version <= MIN_VERSION)",
+      "id": "packaging._ranges:range_is_empty@L462d2c1:mcdc",
+      "line": 462,
+      "reason": "With no lower bound the upper bound is exclusive only for '<V' or '!=V', whose upper version is the Version V itself, never a boundary, so isinstance is never false here."
+    },
+    {
+      "condition": "lower.inclusive",
+      "decision": "lower.inclusive and upper.inclusive",
+      "id": "packaging._ranges:range_is_empty@L482d9c0:mcdc",
+      "line": 482,
+      "reason": "Both keys are cached here only when both versions were compared earlier in the same call; in the recorded calls that happened only for an inclusive lower bound with an exclusive upper one. Two calls added to reach the other combinations did not: the probe of about 30,000 generated set and item pairs that suggested them had computed the keys itself."
+    },
+    {
+      "condition": "upper.inclusive",
+      "decision": "lower.inclusive and upper.inclusive",
+      "id": "packaging._ranges:range_is_empty@L482d9c1:mcdc",
+      "line": 482,
+      "reason": "Both keys are cached here only when both versions were compared earlier in the same call; in the recorded calls that happened only for an inclusive lower bound with an exclusive upper one. Two calls added to reach the other combinations did not: the probe of about 30,000 generated set and item pairs that suggested them had computed the keys itself."
+    },
+    {
+      "condition": "op == '!='",
+      "decision": "op == '!='",
+      "id": "packaging._ranges:standard_ranges@L735d11c0:mcdc",
+      "line": 735,
+      "reason": "The final raise is packaging's own '# pragma: no cover': the operators reaching standard_ranges are exactly the ones handled above it."
+    },
+    {
+      "condition": "isinstance(other, str)",
+      "decision": "isinstance(other, str)",
+      "id": "packaging.specifiers:Specifier.__eq__@L661d0c0:mcdc",
+      "line": 661,
+      "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes."
+    },
+    {
+      "condition": "isinstance(other, self.__class__)",
+      "decision": "not isinstance(other, self.__class__)",
+      "id": "packaging.specifiers:Specifier.__eq__@L666d1c0:mcdc",
+      "line": 666,
+      "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes."
+    },
+    {
+      "condition": "(canonical := self._canonical_spec_cache) is None",
+      "decision": "(canonical := self._canonical_spec_cache) is None",
+      "id": "packaging.specifiers:Specifier.__eq__@L669d2c0:mcdc",
+      "line": 669,
+      "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes."
+    },
+    {
+      "condition": "(other_canonical := other._canonical_spec_cache) is None",
+      "decision": "(other_canonical := other._canonical_spec_cache) is None",
+      "id": "packaging.specifiers:Specifier.__eq__@L671d3c0:mcdc",
+      "line": 671,
+      "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes."
+    },
+    {
+      "condition": "(canonical := self._canonical_spec_cache) is None",
+      "decision": "(canonical := self._canonical_spec_cache) is None",
+      "id": "packaging.specifiers:Specifier.__hash__@L638d0c0:mcdc",
+      "line": 638,
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs."
+    },
+    {
+      "condition": "cached is not None",
+      "decision": "cached is not None",
+      "id": "packaging.specifiers:Specifier._canonical_spec@L618d0c0:mcdc",
+      "line": 618,
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs."
+    },
+    {
+      "condition": "spec_version is not None",
+      "decision": "spec_version is not None",
+      "id": "packaging.specifiers:Specifier._require_spec_version@L470d0c0:mcdc",
+      "line": 470,
+      "reason": "No specifier text reaches the failed assertion: for every operator but ===, text the specifier pattern accepts also parses as a Version, or has a number over Python's 4,300-digit limit, where Version() raises ValueError first. Probing every operator with ASCII, Arabic-Indic and fullwidth digits and over-long numbers on the original raised no AssertionError."
+    },
+    {
+      "condition": "ranges is None",
+      "decision": "ranges is None",
+      "id": "packaging.specifiers:Specifier._to_intervals@L476d0c0:mcdc",
+      "line": 476,
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs."
+    },
+    {
+      "condition": "op == '==='",
+      "decision": "op == '==='",
+      "id": "packaging.specifiers:Specifier._to_intervals@L480d1c0:mcdc",
+      "line": 480,
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs."
+    },
+    {
+      "condition": "isinstance(ranges, IntervalIndex)",
+      "decision": "isinstance(ranges, IntervalIndex)",
+      "id": "packaging.specifiers:Specifier._to_intervals@L484d2c0:mcdc",
+      "line": 484,
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs."
+    },
+    {
+      "condition": "isinstance(ranges, IntervalIndex)",
+      "decision": "isinstance(ranges, IntervalIndex)",
+      "id": "packaging.specifiers:Specifier._to_ranges@L489d0c0:mcdc",
+      "line": 489,
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs."
+    },
+    {
+      "condition": "key is None",
+      "decision": "key is None",
+      "id": "packaging.specifiers:Specifier.filter@L816d3c0:mcdc",
+      "line": 816,
+      "reason": "The recorded API never passes key= to filter, so key is always None."
+    },
+    {
+      "condition": "isinstance(s, Specifier)",
+      "decision": "isinstance(s, Specifier)",
+      "id": "packaging.specifiers:SpecifierSet.__init__@L911d2c0:mcdc",
+      "line": 911,
+      "reason": "JSON carries no Specifier objects, so the wrappers always pass text, never a Specifier."
+    },
+    {
+      "condition": "self._ranges is not None",
+      "decision": "self._ranges is not None",
+      "id": "packaging.specifiers:SpecifierSet._get_ranges@L1162d0c0:mcdc",
+      "line": 1162,
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs."
+    },
+    {
+      "condition": "bounds is None",
+      "decision": "bounds is None",
+      "id": "packaging.specifiers:SpecifierSet.contains@L1408d5c0:mcdc",
+      "line": 1408,
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs."
+    },
+    {
+      "condition": "key is None",
+      "decision": "key is None",
+      "id": "packaging.specifiers:SpecifierSet.filter@L1515d4c0:mcdc",
+      "line": 1515,
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs."
+    },
+    {
+      "condition": "ranges is None",
+      "decision": "ranges is None",
+      "id": "packaging.specifiers:SpecifierSet.filter@L1522d5c0:mcdc",
+      "line": 1522,
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs."
+    },
+    {
+      "condition": "key is None",
+      "decision": "key is None",
+      "id": "packaging.specifiers:_apply_prereleases_filter@L840d3c0:mcdc",
+      "line": 840,
+      "reason": "The recorded API never passes key= to filter, so key is always None."
+    },
+    {
+      "condition": "specifier._spec_version",
+      "decision": "specifier._spec_version or specifier._require_spec_version()",
+      "id": "packaging.specifiers:_fast_match@L104d1c0:mcdc",
+      "line": 104,
+      "reason": "_require_spec_version returns a Version (always true) or raises, so the decision is never false through its second condition."
+    },
+    {
+      "condition": "specifier._require_spec_version()",
+      "decision": "specifier._spec_version or specifier._require_spec_version()",
+      "id": "packaging.specifiers:_fast_match@L104d1c1:mcdc",
+      "line": 104,
+      "reason": "_require_spec_version returns a Version (always true) or raises, so the decision is never false through its second condition."
+    },
+    {
+      "condition": "parsed._key_cache",
+      "decision": "parsed._key_cache or parsed._key",
+      "id": "packaging.specifiers:_fast_match@L106d2c0:mcdc",
+      "line": 106,
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew."
+    },
+    {
+      "condition": "parsed._key",
+      "decision": "parsed._key_cache or parsed._key",
+      "id": "packaging.specifiers:_fast_match@L106d2c1:mcdc",
+      "line": 106,
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew."
+    },
+    {
+      "condition": "spec_v._key_cache",
+      "decision": "spec_v._key_cache or spec_v._key",
+      "id": "packaging.specifiers:_fast_match@L107d3c0:mcdc",
+      "line": 107,
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew."
+    },
+    {
+      "condition": "spec_v._key",
+      "decision": "spec_v._key_cache or spec_v._key",
+      "id": "packaging.specifiers:_fast_match@L107d3c1:mcdc",
+      "line": 107,
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew."
+    },
+    {
+      "condition": "key is None",
+      "decision": "key is None",
+      "id": "packaging.specifiers:_pep440_filter_prereleases@L1542d0c0:mcdc",
+      "line": 1542,
+      "reason": "The recorded API never passes key= to filter, so key is always None."
+    },
+    {
+      "condition": "isinstance(other, _BaseVersion)",
+      "decision": "not isinstance(other, _BaseVersion)",
+      "id": "packaging.version:Version.__eq__@L706d3c0:mcdc",
+      "line": 706,
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run."
+    },
+    {
+      "condition": "isinstance(other, _BaseVersion)",
+      "decision": "not isinstance(other, _BaseVersion)",
+      "id": "packaging.version:Version.__gt__@L760d3c0:mcdc",
+      "line": 760,
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run."
+    },
+    {
+      "condition": "isinstance(other, Version)",
+      "decision": "isinstance(other, Version)",
+      "id": "packaging.version:Version.__le__@L658d0c0:mcdc",
+      "line": 658,
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run."
+    },
+    {
+      "condition": "isinstance(other, _BaseVersion)",
+      "decision": "not isinstance(other, _BaseVersion)",
+      "id": "packaging.version:Version.__le__@L679d3c0:mcdc",
+      "line": 679,
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run."
+    },
+    {
+      "condition": "isinstance(other, _BaseVersion)",
+      "decision": "not isinstance(other, _BaseVersion)",
+      "id": "packaging.version:Version.__lt__@L652d3c0:mcdc",
+      "line": 652,
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run."
+    },
+    {
+      "condition": "isinstance(other, _BaseVersion)",
+      "decision": "not isinstance(other, _BaseVersion)",
+      "id": "packaging.version:Version.__ne__@L787d3c0:mcdc",
+      "line": 787,
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run."
+    },
+    {
+      "condition": "epoch is _UNSET",
+      "decision": "epoch is _UNSET",
+      "id": "packaging.version:Version.__replace__@L568d0c0:mcdc",
+      "line": 568,
+      "reason": "Unreachable through the recorded API: packaging's range code calls __replace__ only to change a part (the next dev, post or pre number, a shorter release, a dropped local label), so the no-change return and the validators' other outcomes never run."
+    },
+    {
+      "condition": "_epoch == self._epoch",
+      "decision": "_epoch == self._epoch and _release == self._release and (_pre == self._pre) and (_post == self._post) and (_dev == self._dev) and (_local == self._local)",
+      "id": "packaging.version:Version.__replace__@L576d6c0:mcdc",
+      "line": 576,
+      "reason": "Unreachable through the recorded API: packaging's range code calls __replace__ only to change a part (the next dev, post or pre number, a shorter release, a dropped local label), so the no-change return and the validators' other outcomes never run."
+    },
+    {
+      "condition": "_release == self._release",
+      "decision": "_epoch == self._epoch and _release == self._release and (_pre == self._pre) and (_post == self._post) and (_dev == self._dev) and (_local == self._local)",
+      "id": "packaging.version:Version.__replace__@L576d6c1:mcdc",
+      "line": 576,
+      "reason": "Unreachable through the recorded API: packaging's range code calls __replace__ only to change a part (the next dev, post or pre number, a shorter release, a dropped local label), so the no-change return and the validators' other outcomes never run."
+    },
+    {
+      "condition": "_pre == self._pre",
+      "decision": "_epoch == self._epoch and _release == self._release and (_pre == self._pre) and (_post == self._post) and (_dev == self._dev) and (_local == self._local)",
+      "id": "packaging.version:Version.__replace__@L576d6c2:mcdc",
+      "line": 576,
+      "reason": "Unreachable through the recorded API: packaging's range code calls __replace__ only to change a part (the next dev, post or pre number, a shorter release, a dropped local label), so the no-change return and the validators' other outcomes never run."
+    },
+    {
+      "condition": "_post == self._post",
+      "decision": "_epoch == self._epoch and _release == self._release and (_pre == self._pre) and (_post == self._post) and (_dev == self._dev) and (_local == self._local)",
+      "id": "packaging.version:Version.__replace__@L576d6c3:mcdc",
+      "line": 576,
+      "reason": "Unreachable through the recorded API: packaging's range code calls __replace__ only to change a part (the next dev, post or pre number, a shorter release, a dropped local label), so the no-change return and the validators' other outcomes never run."
+    },
+    {
+      "condition": "_dev == self._dev",
+      "decision": "_epoch == self._epoch and _release == self._release and (_pre == self._pre) and (_post == self._post) and (_dev == self._dev) and (_local == self._local)",
+      "id": "packaging.version:Version.__replace__@L576d6c4:mcdc",
+      "line": 576,
+      "reason": "Unreachable through the recorded API: packaging's range code calls __replace__ only to change a part (the next dev, post or pre number, a shorter release, a dropped local label), so the no-change return and the validators' other outcomes never run."
+    },
+    {
+      "condition": "_local == self._local",
+      "decision": "_epoch == self._epoch and _release == self._release and (_pre == self._pre) and (_post == self._post) and (_dev == self._dev) and (_local == self._local)",
+      "id": "packaging.version:Version.__replace__@L576d6c5:mcdc",
+      "line": 576,
+      "reason": "Unreachable through the recorded API: packaging's range code calls __replace__ only to change a part (the next dev, post or pre number, a shorter release, a dropped local label), so the no-change return and the validators' other outcomes never run."
+    },
+    {
+      "condition": "pre is not None",
+      "decision": "pre is not None",
+      "id": "packaging.version:Version.from_parts@L512d0c0:mcdc",
+      "line": 512,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "post is not None",
+      "decision": "post is not None",
+      "id": "packaging.version:Version.from_parts@L513d1c0:mcdc",
+      "line": 513,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "dev is not None",
+      "decision": "dev is not None",
+      "id": "packaging.version:Version.from_parts@L514d2c0:mcdc",
+      "line": 514,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "local is not None",
+      "decision": "local is not None",
+      "id": "packaging.version:Version.from_parts@L515d3c0:mcdc",
+      "line": 515,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "len(self.release) >= 1",
+      "decision": "len(self.release) >= 1",
+      "id": "packaging.version:Version.major@L1084d0c0:mcdc",
+      "line": 1084,
+      "reason": "A Version's release always holds at least one number, so the length test is never false."
+    },
+    {
+      "condition": "0",
+      "decision": "number or 0",
+      "id": "packaging.version:_parse_letter_version@L1155d1c1:mcdc",
+      "line": 1155,
+      "reason": "The second operand of 'number or 0' is the literal 0, which is never true."
+    },
+    {
+      "condition": "value is None",
+      "decision": "value is None",
+      "id": "packaging.version:_validate_dev@L328d0c0:mcdc",
+      "line": 328,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "isinstance(value, int)",
+      "decision": "isinstance(value, int) and value >= 0",
+      "id": "packaging.version:_validate_dev@L330d1c0:mcdc",
+      "line": 330,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "value >= 0",
+      "decision": "isinstance(value, int) and value >= 0",
+      "id": "packaging.version:_validate_dev@L330d1c1:mcdc",
+      "line": 330,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "0",
+      "decision": "value or 0",
+      "id": "packaging.version:_validate_epoch@L280d0c1:mcdc",
+      "line": 280,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "isinstance(epoch, int)",
+      "decision": "isinstance(epoch, int) and epoch >= 0",
+      "id": "packaging.version:_validate_epoch@L281d1c0:mcdc",
+      "line": 281,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "epoch >= 0",
+      "decision": "isinstance(epoch, int) and epoch >= 0",
+      "id": "packaging.version:_validate_epoch@L281d1c1:mcdc",
+      "line": 281,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "value is None",
+      "decision": "value is None",
+      "id": "packaging.version:_validate_local@L337d0c0:mcdc",
+      "line": 337,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "isinstance(value, str)",
+      "decision": "isinstance(value, str) and _LOCAL_PATTERN.fullmatch(value)",
+      "id": "packaging.version:_validate_local@L339d1c0:mcdc",
+      "line": 339,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "_LOCAL_PATTERN.fullmatch(value)",
+      "decision": "isinstance(value, str) and _LOCAL_PATTERN.fullmatch(value)",
+      "id": "packaging.version:_validate_local@L339d1c1:mcdc",
+      "line": 339,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "isinstance(value, int)",
+      "decision": "isinstance(value, int) and value >= 0",
+      "id": "packaging.version:_validate_post@L321d1c0:mcdc",
+      "line": 321,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "value >= 0",
+      "decision": "isinstance(value, int) and value >= 0",
+      "id": "packaging.version:_validate_post@L321d1c1:mcdc",
+      "line": 321,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "value is None",
+      "decision": "value is None",
+      "id": "packaging.version:_validate_pre@L301d0c0:mcdc",
+      "line": 301,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "isinstance(value, tuple)",
+      "decision": "isinstance(value, tuple) and len(value) == 2",
+      "id": "packaging.version:_validate_pre@L303d1c0:mcdc",
+      "line": 303,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "len(value) == 2",
+      "decision": "isinstance(value, tuple) and len(value) == 2",
+      "id": "packaging.version:_validate_pre@L303d1c1:mcdc",
+      "line": 303,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "isinstance(letter, str)",
+      "decision": "isinstance(letter, str) and (normalized := normalize_pre(letter)) in {'a', 'b', 'rc'} and isinstance(number, int) and (number >= 0)",
+      "id": "packaging.version:_validate_pre@L307d2c0:mcdc",
+      "line": 307,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "(normalized := normalize_pre(letter)) in {'a', 'b', 'rc'}",
+      "decision": "isinstance(letter, str) and (normalized := normalize_pre(letter)) in {'a', 'b', 'rc'} and isinstance(number, int) and (number >= 0)",
+      "id": "packaging.version:_validate_pre@L307d2c1:mcdc",
+      "line": 307,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "isinstance(number, int)",
+      "decision": "isinstance(letter, str) and (normalized := normalize_pre(letter)) in {'a', 'b', 'rc'} and isinstance(number, int) and (number >= 0)",
+      "id": "packaging.version:_validate_pre@L307d2c2:mcdc",
+      "line": 307,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "number >= 0",
+      "decision": "isinstance(letter, str) and (normalized := normalize_pre(letter)) in {'a', 'b', 'rc'} and isinstance(number, int) and (number >= 0)",
+      "id": "packaging.version:_validate_pre@L307d2c3:mcdc",
+      "line": 307,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "value is None",
+      "decision": "value is None",
+      "id": "packaging.version:_validate_release@L288d0c0:mcdc",
+      "line": 288,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "isinstance(release, tuple)",
+      "decision": "isinstance(release, tuple) and release",
+      "id": "packaging.version:_validate_release@L290d1c0:mcdc",
+      "line": 290,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "release",
+      "decision": "isinstance(release, tuple) and release",
+      "id": "packaging.version:_validate_release@L290d1c1:mcdc",
+      "line": 290,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "isinstance(i, int)",
+      "decision": "not isinstance(i, int) or i < 0",
+      "id": "packaging.version:_validate_release@L292d2c0:mcdc",
+      "line": 292,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    },
+    {
+      "condition": "i < 0",
+      "decision": "not isinstance(i, int) or i < 0",
+      "id": "packaging.version:_validate_release@L292d2c1:mcdc",
+      "line": 292,
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    }
+  ]
+}

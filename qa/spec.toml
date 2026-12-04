@@ -1,0 +1,1466 @@
+# Release-testing spec for pgchangeling-pep440 (the Rust port), in the format of
+# pgchangeling.qa.spec. The functions are the JSON wrappers in fuzz/pep440.py, the ones
+# every shadow/ tape was recorded through: each builds packaging's Version, Specifier or
+# SpecifierSet from plain values, calls packaging 26.4 (installed from PyPI into
+# qa/work/orig by qa/run.sh) and returns plain values. Every case is recorded on the
+# original under Python 3.14.7 and replayed on the port's adapter.
+#
+# Domains and classes come from packaging 26.4's version.py (the version pattern: epoch,
+# release, pre, post, dev, local, the spellings it normalizes and the white space it
+# strips), specifiers.py (the operators, the prereleases rules of contains and filter,
+# === as a case-insensitive string match) and _ranges.py (the intervals with boundary
+# points after local labels and post-releases); patterns come from LOG.md.
+
+[package]
+name = "pgchangeling-pep440"
+version = "0.1.0"
+language = "rust"
+upstream = "packaging"
+upstream_version = "26.4"
+original_path = "fuzz"
+port_cmd = ["target/release/pgchangeling-adapter"]
+port_src = ["src/version.rs", "src/specifiers.rs", "src/ranges.rs", "src/num.rs", "src/pyws.rs", "src/adapter.rs", "src/json.rs", "src/lib.rs", "src/bin/pgchangeling-adapter.rs"]
+build = "cargo build --release --quiet --bin pgchangeling-adapter"
+readme = "README.md"
+log = "LOG.md"
+
+[not_applicable]
+state = "The ported API keeps no state: Version, Specifier and SpecifierSet are built once and never changed in the port (the original's prereleases setters are not ported), and every recorded call builds its objects anew, so there are no states or transitions to walk."
+
+[artifact]
+# The packaged crate (cargo package), unpacked and built on its own, serves the tapes.
+prepare = "cargo build --release --quiet --bin pgchangeling-adapter"
+serve = ["target/release/pgchangeling-adapter"]
+
+[security]
+audit_why = "The crate has no dependencies (its [dependencies] table is empty and Cargo.lock lists only the crate itself), so there is no dependency to audit."
+allow = [
+  { path = "*/Cargo.toml.orig", why = "cargo package always puts the manifest as written next to the normalized Cargo.toml; it holds no secret" },
+  { path = "*/Cargo.lock", why = "the lock file lists only the crate itself; it holds no secret" },
+]
+
+[depth]
+low = 5
+medium = 20
+high = 50
+
+# --- version -------------------------------------------------------------------------------
+
+[[function]]
+target = "pep440:version"
+source = "qa/work/orig/packaging/version.py"
+risk = { likelihood = 3, impact = 3 }
+patterns = ["unicode", "bigint", "regex", "locale"]
+
+  [[function.param]]
+  name = "text"
+  type = "str"
+  nominal = "1.0"
+  max_len = 40
+  boundaries = ["0", "0.0", "9223372036854775807", "9223372036854775808", "18446744073709551615", "18446744073709551616", "1.0a0", "1.0.post0", "1.0.dev0", "0!0", "1.0+0", "1.0+a", "1.0+" ]
+    [[function.param.class]]
+    name = "final releases"
+    values = ["1.0", "1.0.0", "2.3.4.5", "0", "10.20.30", "01.002"]
+    [[function.param.class]]
+    name = "with epoch"
+    values = ["1!1.0", "2!0.1a1", "0!1.0"]
+    [[function.param.class]]
+    name = "pre-releases"
+    values = ["1.0a1", "1.0b2", "1.0rc3", "1.0c1", "1.0alpha1", "1.0beta", "1.0pre2", "1.0preview3", "1.0.RC.1", "1.0-a-1"]
+    [[function.param.class]]
+    name = "post-releases"
+    values = ["1.0.post1", "1.0-1", "1.0.r2", "1.0rev3", "1.0post", "1.0_post_4"]
+    [[function.param.class]]
+    name = "dev releases"
+    values = ["1.0.dev1", "1.0dev", "1.0a1.dev2", "1.0.post1.dev3", "1.0-DEV-5"]
+    [[function.param.class]]
+    name = "local versions"
+    values = ["1.0+local", "1.0+abc.1", "1.0+AB-cd_ef", "1.0+0123", "1.0.post1+x.2"]
+    [[function.param.class]]
+    name = "leading v and white space"
+    values = ["v1.0", "V1.0", " 1.0 ", "\t1.0\n", " 1.0　"]
+    [[function.param.class]]
+    name = "invalid text"
+    valid = false
+    values = ["", "1.", ".1", "1..0", "1.0+", "1.0+a..b", "abc", "1.0.*", "1!", "1.0 a1", "​1.0", "٣1.0"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [5, 1.5, true, ["1.0"]]
+
+  [[function.rule]]
+  name = "a valid version gives its parts"
+  when = { text = "final releases" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "spellings normalize"
+  when = { text = "pre-releases" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "invalid text raises InvalidVersion"
+  when = { text = "invalid text" }
+  expect = "error:InvalidVersion"
+
+  [[function.rule]]
+  name = "a non-string raises InvalidVersion (packaging checks the type itself)"
+  when = { text = "not text" }
+  expect = "error:InvalidVersion"
+
+  [[function.errorguess]]
+  args = ["\u001c1.0\u001f"]
+  why = "U+001C to U+001F are white space to Python's str.strip and not to Rust's char::is_whitespace (LOG.md fault check)"
+
+  [[function.errorguess]]
+  args = ["﻿1.0"]
+  why = "a byte order mark is not white space"
+
+  [[function.errorguess]]
+  args = ["1.0İ"]
+  why = "dotted capital I under re.IGNORECASE"
+
+  [[function.errorguess]]
+  args = ["1.0K"]
+  why = "the Kelvin sign folds to k, which is not a pre-release letter"
+
+  [[function.errorguess]]
+  args = ["1.0ſ"]
+  why = "the long s folds to s"
+
+  [[function.errorguess]]
+  args = ["1.0.post-1"]
+  why = "a negative post number"
+
+  [[function.errorguess]]
+  args = ["1!2!3"]
+  why = "two epochs"
+
+  [[function.errorguess]]
+  args = ["1.0+a-0"]
+  why = "a local label with a dash"
+
+  [[function.errorguess]]
+  args = ["1.0+é"]
+  why = "a non-ASCII local label"
+
+  [[function.errorguess]]
+  args = ["1.0aa1"]
+  why = "a doubled pre-release letter"
+
+# --- compare and sort ----------------------------------------------------------------------
+
+[[function]]
+target = "pep440:compare"
+source = "qa/work/orig/packaging/version.py"
+risk = { likelihood = 3, impact = 3 }
+patterns = ["bigint", "unicode"]
+
+  [[function.param]]
+  name = "a"
+  type = "str"
+  nominal = "1.0"
+    [[function.param.class]]
+    name = "final"
+    values = ["1.0", "1.0.0", "1", "2.0", "1.10"]
+    [[function.param.class]]
+    name = "pre"
+    values = ["1.0a1", "1.0rc1", "1.0b2.post3"]
+    [[function.param.class]]
+    name = "post"
+    values = ["1.0.post1", "1.0.post1.dev1"]
+    [[function.param.class]]
+    name = "dev"
+    values = ["1.0.dev1", "1.0a1.dev1"]
+    [[function.param.class]]
+    name = "local"
+    values = ["1.0+a", "1.0+1", "1.0+a.1", "1.0+1.a"]
+    [[function.param.class]]
+    name = "epoch"
+    values = ["1!0.1"]
+    [[function.param.class]]
+    name = "invalid"
+    valid = false
+    values = ["x", "", 5]
+
+  [[function.param]]
+  name = "b"
+  type = "str"
+  nominal = "2.0"
+    [[function.param.class]]
+    name = "final"
+    values = ["1.0", "1.0.0.0", "0.9"]
+    [[function.param.class]]
+    name = "pre"
+    values = ["1.0a2", "1.0c1"]
+    [[function.param.class]]
+    name = "post"
+    values = ["1.0.post0", "1.0-2"]
+    [[function.param.class]]
+    name = "dev"
+    values = ["1.0.dev0", "1.0.post1.dev0"]
+    [[function.param.class]]
+    name = "local"
+    values = ["1.0+b", "1.0+10", "1.0+A"]
+    [[function.param.class]]
+    name = "epoch"
+    values = ["0!2.0"]
+    [[function.param.class]]
+    name = "invalid"
+    valid = false
+    values = ["1.0.*", "1.0+"]
+
+  [[function.rule]]
+  name = "a pre-release sorts below its final release"
+  when = { a = "pre", b = "final" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "a dev release sorts below its pre-releases"
+  when = { a = "dev", b = "pre" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "a post-release sorts above its final release"
+  when = { a = "post", b = "final" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "a local version sorts above its public version"
+  when = { a = "local", b = "final" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "local labels: numbers sort above text"
+  when = { a = "local", b = "local" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "an epoch outweighs the release"
+  when = { a = "epoch", b = "epoch" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "an invalid side raises InvalidVersion"
+  when = { a = "invalid", b = "final" }
+  expect = "error:InvalidVersion"
+
+[[function]]
+target = "pep440:sort"
+source = "qa/work/orig/packaging/version.py"
+risk = { likelihood = 2, impact = 2 }
+
+  [[function.param]]
+  name = "texts"
+  type = "list"
+  nominal = ["1.0", "1.0a1", "0.9"]
+  max_len = 6
+    [[function.param.class]]
+    name = "mixed kinds"
+    values = [["1.0.post1", "1.0", "1.0a1", "1.0.dev0", "1.0+local"], ["2!0", "1.10", "1.9", "1!1.0"]]
+    [[function.param.class]]
+    name = "equal versions"
+    values = [["1.0", "1.0.0", "v1.0", "1"], ["1.0+a", "1.0+A"]]
+    [[function.param.class]]
+    name = "empty and one"
+    values = [[], ["1.0"]]
+    [[function.param.class]]
+    name = "an invalid member"
+    valid = false
+    values = [["1.0", "x"], ["1.0", 5]]
+
+  [[function.rule]]
+  name = "a list with an invalid member raises InvalidVersion"
+  when = { texts = "an invalid member" }
+  expect = "error:InvalidVersion"
+
+  [[function.rule]]
+  name = "equal versions keep their order (sorted is stable)"
+  when = { texts = "equal versions" }
+  expect = "result"
+
+  [[function.errorguess]]
+  args = ["1.0"]
+  why = "a string is iterable: each character is parsed"
+
+  [[function.errorguess]]
+  args = [[["1.0"]]]
+  why = "a nested list"
+
+# --- specifier -----------------------------------------------------------------------------
+
+[[function]]
+target = "pep440:specifier"
+source = "qa/work/orig/packaging/specifiers.py"
+risk = { likelihood = 2, impact = 3 }
+patterns = ["unicode", "bigint", "regex", "locale"]
+
+  [[function.param]]
+  name = "spec"
+  type = "str"
+  nominal = ">=1.0"
+  max_len = 40
+    [[function.param.class]]
+    name = "comparison operators"
+    values = ["==1.0", "!=1.0", "<1.0", ">1.0", "<=1.0", ">=1.0"]
+    [[function.param.class]]
+    name = "compatible release"
+    values = ["~=1.0", "~=1.4.5", "~=2.2.post3", "~=1.0a1"]
+    [[function.param.class]]
+    name = "wildcards"
+    values = ["==1.*", "!=1.0.*", "==1!1.*"]
+    [[function.param.class]]
+    name = "arbitrary equality"
+    values = ["===foo", "===1.0", "===FOO"]
+    [[function.param.class]]
+    name = "with pre-release version"
+    values = [">=1.0a1", "==1.0.dev1", "<2.0rc1"]
+    [[function.param.class]]
+    name = "with local version"
+    values = ["==1.0+local", "!=1.0+a"]
+    [[function.param.class]]
+    name = "spaces"
+    values = ["== 1.0", " >=1.0 ", "===  foo "]
+    [[function.param.class]]
+    name = "invalid"
+    valid = false
+    values = ["", "1.0", "~=1", ">=1.0+local", "<1.0.*", "==1.0.*.*", "=>1.0", "foo", "~=1.*"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [5, ["==1.0"]]
+
+  [[function.param]]
+  name = "prereleases"
+  type = "bool"
+  optional = true
+  nominal = true
+
+  [[function.rule]]
+  name = "an operator and a version give the parts"
+  when = { spec = "comparison operators" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "invalid text raises InvalidSpecifier"
+  when = { spec = "invalid" }
+  expect = "error:InvalidSpecifier"
+
+  [[function.rule]]
+  name = "a non-string raises TypeError"
+  when = { spec = "not text" }
+  expect = "error:TypeError"
+
+  [[function.rule]]
+  name = "a pre-release version with prereleases false is kept as given"
+  when = { spec = "with pre-release version", prereleases = "false" }
+  expect = "result"
+
+  [[function.errorguess]]
+  args = ["===\u001cfoo"]
+  why = "white space inside === is part of the string, but U+001C is stripped at the ends"
+
+  [[function.errorguess]]
+  args = ["==1.0", 0]
+  why = "a falsy int for prereleases"
+
+# --- specifier_contains and specifier_filter -----------------------------------------------
+
+[[function]]
+target = "pep440:specifier_contains"
+source = "qa/work/orig/packaging/specifiers.py"
+risk = { likelihood = 3, impact = 3 }
+
+  [[function.param]]
+  name = "spec"
+  type = "str"
+  nominal = ">=1.0"
+    [[function.param.class]]
+    name = "lower bound"
+    values = [">=1.0", ">1.0", ">1.0.post1"]
+    [[function.param.class]]
+    name = "upper bound"
+    values = ["<2.0", "<=1.0", "<1.0rc1"]
+    [[function.param.class]]
+    name = "equality"
+    values = ["==1.0", "==1.0+local", "!=1.0"]
+    [[function.param.class]]
+    name = "wildcard"
+    values = ["==1.0.*", "!=1.*"]
+    [[function.param.class]]
+    name = "compatible"
+    values = ["~=1.0", "~=1.0.0a1"]
+    [[function.param.class]]
+    name = "pre-release bound"
+    values = [">=1.0a1", "<1.0.dev0"]
+    [[function.param.class]]
+    name = "arbitrary"
+    values = ["===1.0", "===foo"]
+    [[function.param.class]]
+    name = "invalid"
+    valid = false
+    values = ["=1.0"]
+
+  [[function.param]]
+  name = "item"
+  type = "any"
+  nominal = "1.5"
+    [[function.param.class]]
+    name = "final"
+    values = ["1.5", "1.0", "2.0", "0.9"]
+    [[function.param.class]]
+    name = "pre-release"
+    values = ["1.5a1", "1.0rc1", "2.0.dev1"]
+    [[function.param.class]]
+    name = "post-release"
+    values = ["1.0.post1", "1.0.post1.dev1"]
+    [[function.param.class]]
+    name = "local"
+    values = ["1.0+local", "1.0+x.1"]
+    [[function.param.class]]
+    name = "version object"
+    values = [{ Version = "1.5" }, { Version = "1.0a1" }]
+    [[function.param.class]]
+    name = "not a version"
+    values = ["foo", "", "1.0.*"]
+    [[function.param.class]]
+    name = "not text"
+    values = [5, true, ["1.0"]]
+
+  [[function.param]]
+  name = "prereleases"
+  type = "bool"
+  optional = true
+  nominal = true
+
+  [[function.param]]
+  name = "spec_prereleases"
+  type = "bool"
+  optional = true
+  keyword = true
+  nominal = true
+
+  [[function.rule]]
+  name = "a final release inside the bound is contained"
+  when = { spec = "lower bound", item = "final" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "a pre-release is left out unless asked for"
+  when = { spec = "lower bound", item = "pre-release" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "a pre-release is in when prereleases is true"
+  when = { spec = "lower bound", item = "pre-release", prereleases = "true" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "a pre-release bound lets pre-releases in"
+  when = { spec = "pre-release bound", item = "pre-release" }
+  expect = "result"
+
+  [[function.rule]]
+  name = ">V leaves out the post-releases of V"
+  when = { spec = "lower bound", item = "post-release" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "== without a local label matches every local label"
+  when = { spec = "equality", item = "local" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "an item that is not a version is not contained"
+  when = { spec = "lower bound", item = "not a version" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "=== compares strings"
+  when = { spec = "arbitrary", item = "not text" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "an invalid specifier raises InvalidSpecifier"
+  when = { spec = "invalid", item = "final" }
+  expect = "error:InvalidSpecifier"
+
+[[function]]
+target = "pep440:specifier_filter"
+source = "qa/work/orig/packaging/specifiers.py"
+risk = { likelihood = 3, impact = 3 }
+
+  [[function.param]]
+  name = "spec"
+  type = "str"
+  nominal = ">=1.0"
+    [[function.param.class]]
+    name = "bounds"
+    values = [">=1.0", "<2.0", ">1.0", "!=1.5"]
+    [[function.param.class]]
+    name = "pre-release bound"
+    values = [">=1.0a1", "==2.0.dev1"]
+    [[function.param.class]]
+    name = "wildcard and compatible"
+    values = ["==1.*", "~=1.0"]
+    [[function.param.class]]
+    name = "arbitrary"
+    values = ["===1.5"]
+
+  [[function.param]]
+  name = "items"
+  type = "list"
+  nominal = ["0.9", "1.0", "1.5a1", "1.5", "2.0"]
+  max_len = 8
+    [[function.param.class]]
+    name = "finals and pre-releases"
+    values = [["0.9", "1.0", "1.5a1", "1.5", "2.0"], ["1.0.dev0", "1.0", "1.0.post1"]]
+    [[function.param.class]]
+    name = "only pre-releases"
+    values = [["1.5a1", "1.6rc1"], ["2.0.dev1"]]
+    [[function.param.class]]
+    name = "version objects and junk"
+    values = [[{ Version = "1.5" }, "1.6", "x", 5], [{ Version = "1.5a1" }, { Version = "1.0" }]]
+    [[function.param.class]]
+    name = "empty"
+    values = [[]]
+
+  [[function.param]]
+  name = "prereleases"
+  type = "bool"
+  optional = true
+  nominal = true
+
+  [[function.param]]
+  name = "spec_prereleases"
+  type = "bool"
+  optional = true
+  keyword = true
+  nominal = false
+
+  [[function.rule]]
+  name = "only pre-releases match: they are kept when nothing else matches"
+  when = { spec = "bounds", items = "only pre-releases" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "pre-releases are dropped when a final release matches"
+  when = { spec = "bounds", items = "finals and pre-releases" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "prereleases true keeps every pre-release that matches"
+  when = { spec = "bounds", items = "finals and pre-releases", prereleases = "true" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "items that are not versions are skipped"
+  when = { spec = "bounds", items = "version objects and junk" }
+  expect = "result"
+
+# --- specifier_set and its contains and filter ---------------------------------------------
+
+[[function]]
+target = "pep440:specifier_set"
+source = "qa/work/orig/packaging/specifiers.py"
+risk = { likelihood = 2, impact = 3 }
+
+  [[function.param]]
+  name = "specs"
+  type = "any"
+  nominal = ">=1.0,<2.0"
+    [[function.param.class]]
+    name = "comma separated"
+    values = [">=1.0,<2.0", ">=1.0, !=1.5, <2", "==1.0,==1.0.0", "", " ,>=1.0, ,"]
+    [[function.param.class]]
+    name = "duplicates"
+    values = [">=1.0,>=1.0", "===a,===A", ">=1.0,>=1.0.0"]
+    [[function.param.class]]
+    name = "list of specifiers"
+    values = [[">=1.0", "<2.0"], [], ["===foo", ">=1"]]
+    [[function.param.class]]
+    name = "invalid"
+    valid = false
+    values = [">=1.0;<2.0", "1.0", ">=1.0,foo"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [5, [5]]
+
+  [[function.param]]
+  name = "prereleases"
+  type = "bool"
+  optional = true
+  nominal = true
+
+  [[function.errorguess]]
+  args = ["~=1.0,<=1.0,>=1.0.0.0"]
+  why = "str() trims three trailing zeros from a release while removing duplicates (a gap the white-box run showed)"
+
+  [[function.rule]]
+  name = "comma-separated specifiers make a set"
+  when = { specs = "comma separated" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "an invalid member raises InvalidSpecifier"
+  when = { specs = "invalid" }
+  expect = "error:InvalidSpecifier"
+
+[[function]]
+target = "pep440:specifier_set_contains"
+source = "qa/work/orig/packaging/specifiers.py"
+risk = { likelihood = 3, impact = 3 }
+
+  [[function.param]]
+  name = "specs"
+  type = "any"
+  nominal = ">=1.0,<2.0"
+    [[function.param.class]]
+    name = "a range"
+    values = [">=1.0,<2.0", ">1.0,<1.0.post1", ">=1.0a1,<1.0"]
+    [[function.param.class]]
+    name = "empty set"
+    values = ["", []]
+    [[function.param.class]]
+    name = "unsatisfiable"
+    values = [">=2.0,<1.0", "<0", "==1.0,!=1.0"]
+    [[function.param.class]]
+    name = "pre-release bound"
+    values = [">=1.0a1", "<2.0a1,>=1.0"]
+    [[function.param.class]]
+    name = "arbitrary with others"
+    values = ["===1.5,>=1.0", "===foo"]
+    [[function.param.class]]
+    name = "invalid"
+    valid = false
+    values = ["~=1"]
+
+  [[function.param]]
+  name = "item"
+  type = "any"
+  nominal = "1.5"
+    [[function.param.class]]
+    name = "final"
+    values = ["1.5", "1.0", "2.0"]
+    [[function.param.class]]
+    name = "pre-release"
+    values = ["1.5a1", "1.0rc1", "1.0.dev0"]
+    [[function.param.class]]
+    name = "post and local"
+    values = ["1.0.post1", "1.5+local"]
+    [[function.param.class]]
+    name = "version object"
+    values = [{ Version = "1.5" }]
+    [[function.param.class]]
+    name = "not a version"
+    values = ["foo", 5, true]
+
+  [[function.param]]
+  name = "prereleases"
+  type = "bool"
+  optional = true
+  nominal = true
+
+  [[function.param]]
+  name = "installed"
+  type = "bool"
+  optional = true
+  keyword = true
+  nominal = true
+
+  [[function.param]]
+  name = "set_prereleases"
+  type = "bool"
+  optional = true
+  keyword = true
+  nominal = true
+
+  [[function.errorguess]]
+  args = ["!=1.2,!=1.4,!=1.0+a", "1.0+local"]
+  why = "range_is_empty with both keys known and an exclusive lower bound (a gap the white-box run showed)"
+
+  [[function.errorguess]]
+  args = [">=1.0a1,==1.0+local,<1.0", "1.0+local"]
+  why = "range_is_empty with both keys known and both bounds inclusive (a gap the white-box run showed)"
+
+  [[function.rule]]
+  name = "a final release inside every bound is contained"
+  when = { specs = "a range", item = "final" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "a pre-release is out of a set that does not ask for it"
+  when = { specs = "a range", item = "pre-release" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "installed true lets an installed pre-release in"
+  when = { specs = "a range", item = "pre-release", installed = "true" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "the empty set contains every final release"
+  when = { specs = "empty set", item = "final" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "an unsatisfiable set contains nothing"
+  when = { specs = "unsatisfiable", item = "final" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "an invalid member raises InvalidSpecifier"
+  when = { specs = "invalid", item = "final" }
+  expect = "error:InvalidSpecifier"
+
+[[function]]
+target = "pep440:specifier_set_filter"
+source = "qa/work/orig/packaging/specifiers.py"
+risk = { likelihood = 3, impact = 3 }
+
+  [[function.param]]
+  name = "specs"
+  type = "any"
+  nominal = ">=1.0,<2.0"
+    [[function.param.class]]
+    name = "a range"
+    values = [">=1.0,<2.0", "!=1.5,>=1.0"]
+    [[function.param.class]]
+    name = "empty set"
+    values = [""]
+    [[function.param.class]]
+    name = "pre-release bound"
+    values = [">=1.0a1,<2.0"]
+    [[function.param.class]]
+    name = "arbitrary"
+    values = ["===1.5", "===1.5,>=1.0"]
+
+  [[function.param]]
+  name = "items"
+  type = "list"
+  nominal = ["0.9", "1.0", "1.5a1", "1.5", "2.0"]
+  max_len = 8
+    [[function.param.class]]
+    name = "finals and pre-releases"
+    values = [["0.9", "1.0", "1.5a1", "1.5", "2.0"]]
+    [[function.param.class]]
+    name = "only pre-releases"
+    values = [["1.5a1", "1.6rc1"]]
+    [[function.param.class]]
+    name = "version objects and junk"
+    values = [[{ Version = "1.5" }, "1.6", "x", 5, true]]
+    [[function.param.class]]
+    name = "empty"
+    values = [[]]
+
+  [[function.param]]
+  name = "prereleases"
+  type = "bool"
+  optional = true
+  nominal = true
+
+  [[function.param]]
+  name = "set_prereleases"
+  type = "bool"
+  optional = true
+  keyword = true
+  nominal = false
+
+  [[function.rule]]
+  name = "the empty set keeps final releases and drops pre-releases"
+  when = { specs = "empty set", items = "finals and pre-releases" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "only pre-releases: they are kept"
+  when = { specs = "a range", items = "only pre-releases" }
+  expect = "result"
+
+  [[function.rule]]
+  name = "items that are not versions are skipped, === keeps matching strings"
+  when = { specs = "arbitrary", items = "version objects and junk" }
+  expect = "result"
+
+# --- use cases -----------------------------------------------------------------------------
+
+[[usecase]]
+name = "pick the newest release a requirement allows"
+steps = [{ fn = "pep440:specifier_set", args = [">=1.2,<2.0,!=1.4.1"] },
+         { fn = "pep440:specifier_set_filter", args = [">=1.2,<2.0,!=1.4.1", ["1.1", "1.2", "1.4.1", "1.5rc1", "1.9.2", "2.0"]] },
+         { fn = "pep440:sort", args = [["1.2", "1.9.2"]] },
+         { fn = "pep440:version", args = ["1.9.2"] }]
+
+[[usecase]]
+name = "an installer checks an installed pre-release"
+steps = [{ fn = "pep440:version", args = ["2.0b3"] },
+         { fn = "pep440:specifier_set_contains", args = [">=1.0", "2.0b3"] },
+         { fn = "pep440:specifier_set_contains", args = [">=1.0", "2.0b3"], kwargs = { installed = true } },
+         { fn = "pep440:specifier_set_contains", args = [">=1.0", "2.0b3"], kwargs = { prereleases = true } }]
+
+[[usecase]]
+name = "normalize and order a changelog"
+steps = [{ fn = "pep440:version", args = ["v1.0-RC.1"] },
+         { fn = "pep440:version", args = ["1.0.0-post2"] },
+         { fn = "pep440:sort", args = [["1.0.0-post2", "v1.0-RC.1", "1.0", "1.0.dev3"]] },
+         { fn = "pep440:compare", args = ["1.0rc1", "1.0.post2"] }]
+
+[[usecase]]
+name = "check a compatible-release pin"
+steps = [{ fn = "pep440:specifier", args = ["~=2.2.0"] },
+         { fn = "pep440:specifier_contains", args = ["~=2.2.0", "2.2.5"] },
+         { fn = "pep440:specifier_contains", args = ["~=2.2.0", "2.3.0"] },
+         { fn = "pep440:specifier_filter", args = ["~=2.2.0", ["2.1.9", "2.2.0", "2.2.9", "2.3"]] }]
+
+[[usecase]]
+name = "local builds against an exact pin"
+steps = [{ fn = "pep440:specifier_contains", args = ["==1.0", "1.0+cpu"] },
+         { fn = "pep440:specifier_contains", args = ["==1.0+cpu", "1.0+gpu"] },
+         { fn = "pep440:specifier_set_filter", args = ["==1.0", ["1.0+cpu", "1.0+gpu", "1.0.post1"]] }]
+
+# --- defect patterns from LOG.md -----------------------------------------------------------
+
+[[pattern]]
+name = "white space Python strips and Rust does not"
+class = "unicode"
+why = "LOG.md fault check: U+001C to U+001F count as white space in Python's str.strip and not in Rust's str::trim; packaging's own tests miss it."
+cases = [{ fn = "pep440:version", args = ["\u001c1.0\u001d"] },
+         { fn = "pep440:version", args = ["\u001e1.0a1\u001f"] },
+         { fn = "pep440:specifier", args = ["\u001c>=1.0\u001f"] },
+         { fn = "pep440:specifier_set", args = ["\u001c==1.0,\u001d!=1.1\u001e"] },
+         { fn = "pep440:specifier_contains", args = [">=1.0", "\u001f1.5"] }]
+
+[[pattern]]
+name = "Unicode 17 capitals Python 3.14 does not lower"
+class = "locale"
+why = "LOG.md iteration 2: Rust 1.99 has Unicode 17.0 and lowers 28 capital letters that Python 3.14 (Unicode 16.0) leaves alone; === compares lowered text."
+cases = [{ fn = "pep440:specifier_contains", args = ["===꟎", "꟎"] },
+         { fn = "pep440:specifier_contains", args = ["===꟎", "꟏"] },
+         { fn = "pep440:specifier_contains", args = ["===a꟒b", "a꟒B"] },
+         { fn = "pep440:specifier_contains", args = ["===꟔", "ꟕ"] },
+         { fn = "pep440:specifier_contains", args = ["===\U00016ea0x", "\U00016ea0X"] },
+         { fn = "pep440:specifier_contains", args = ["===\U00016eb8", "\U00016ed3"] },
+         { fn = "pep440:specifier_set", args = ["===꟎,===꟏"] },
+         { fn = "pep440:specifier_contains", args = ["===ΣΣ", "σς"] },
+         { fn = "pep440:specifier_contains", args = ["===AΣ", "aς"] }]
+
+[[pattern]]
+name = "local labels: numbers sort after text"
+class = "regex"
+why = "LOG.md fault check: in a local label numbers sort after text; flipping it changed 136 suite calls."
+cases = [{ fn = "pep440:compare", args = ["1.0+1", "1.0+a"] },
+         { fn = "pep440:compare", args = ["1.0+a.1", "1.0+a.b"] },
+         { fn = "pep440:compare", args = ["1.0+a", "1.0+a.0"] },
+         { fn = "pep440:sort", args = [["1.0+b", "1.0+1", "1.0+a.2", "1.0+a.10", "1.0+A"]] },
+         { fn = "pep440:specifier_contains", args = ["<=1.0+5", "1.0+abc"] }]
+
+[[pattern]]
+name = ">V leaves out post-releases of V"
+class = "regex"
+why = "LOG.md fault check: >V (V final or pre-release) must not match V's post-releases."
+cases = [{ fn = "pep440:specifier_contains", args = [">1.0", "1.0.post1"] },
+         { fn = "pep440:specifier_contains", args = [">1.0a1", "1.0a1.post1"] },
+         { fn = "pep440:specifier_contains", args = [">1.0.post1", "1.0.post2"] },
+         { fn = "pep440:specifier_set_contains", args = [">1.0,<1.1", "1.0.post1"] },
+         { fn = "pep440:specifier_filter", args = [">1.0", ["1.0.post1", "1.0.1", "1.0+x"]] }]
+
+[[pattern]]
+name = "release numbers past 64 bits and past a double"
+class = "bigint"
+why = "LOG.md: packaging keeps release numbers of any size, and 37 recorded results held integers past 1.8e308 that the first replay compared as floats."
+cases = [{ fn = "pep440:version", args = ["18446744073709551616.0"] },
+         { fn = "pep440:version", args = ["1.0.post18446744073709551616"] },
+         { fn = "pep440:compare", args = ["18446744073709551616", "18446744073709551617"] },
+         { fn = "pep440:compare", args = ["1.18446744073709551616", "1.18446744073709551615"] },
+         { fn = "pep440:version", args = ["1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.1"] },
+         { fn = "pep440:specifier_contains", args = [">=99999999999999999999", "100000000000000000000"] },
+         { fn = "pep440:version", args = ["1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"] },
+         { fn = "pep440:version", args = ["11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"] },
+         { fn = "pep440:version", args = ["1.0+11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"] },
+         { fn = "pep440:compare", args = ["1.1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111", "1.11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"] }]
+
+[[pattern]]
+name = "values outside the annotated types"
+class = "history"
+why = "Release testing found the adapter refused flags that are not True, False or None, and list, dict and float items: packaging takes any value, tests flags with is None, is False and truthiness, and compares a non-version item by str() under ===."
+cases = [{ fn = "pep440:specifier_contains", args = [">=1.0", "1.5a1", 0] },
+         { fn = "pep440:specifier_contains", args = [">=1.0", "1.5a1", ""] },
+         { fn = "pep440:specifier_contains", args = [">=1.0", "1.5a1", []] },
+         { fn = "pep440:specifier_contains", args = [">=1.0", "1.5a1", 0.0] },
+         { fn = "pep440:specifier_contains", args = [">=1.0", "1.5a1", "no"] },
+         { fn = "pep440:specifier_filter", args = [">=1.0", ["1.0", "1.5a1"], 0] },
+         { fn = "pep440:specifier_filter", args = [">=1.0", ["1.5a1"]], kwargs = { spec_prereleases = 0 } },
+         { fn = "pep440:specifier_filter", args = ["===1.5a1", ["1.5a1", "1.0"], 0] },
+         { fn = "pep440:specifier_set_contains", args = [">=1.0", "1.5a1"], kwargs = { set_prereleases = 0 } },
+         { fn = "pep440:specifier_set_contains", args = [">=1.0", "1.5a1"], kwargs = { installed = 1, set_prereleases = false } },
+         { fn = "pep440:specifier_set_contains", args = [">=1.0", "1.5a1"], kwargs = { installed = 0, set_prereleases = false } },
+         { fn = "pep440:specifier_set_filter", args = [">=1.0,<2", ["1.5a1", "1.0"]], kwargs = { set_prereleases = "" } },
+         { fn = "pep440:specifier_set_filter", args = ["", ["1.5a1", "1.0"], 0] },
+         { fn = "pep440:specifier_set_filter", args = ["", ["1.5a1", "1.0"], ""] },
+         { fn = "pep440:specifier_filter", args = ["===1.5a1", ["1.5a1"], ""] },
+         { fn = "pep440:specifier_set_filter", args = ["", ["1.5a1", "1.0"], "x"] },
+         { fn = "pep440:specifier_filter", args = ["===1.5a1", ["1.5a1"], "x"] },
+         { fn = "pep440:specifier_set_filter", args = ["", ["1.5a1", "1.0"], []] },
+         { fn = "pep440:specifier_filter", args = ["===1.5a1", ["1.5a1"], []] },
+         { fn = "pep440:specifier_set_filter", args = ["", ["1.5a1", "1.0"], [1]] },
+         { fn = "pep440:specifier_filter", args = ["===1.5a1", ["1.5a1"], [1]] },
+         { fn = "pep440:specifier_set_filter", args = ["", ["1.5a1", "1.0"], {}] },
+         { fn = "pep440:specifier_filter", args = ["===1.5a1", ["1.5a1"], {}] },
+         { fn = "pep440:specifier_set_filter", args = ["", ["1.5a1", "1.0"], { a = 1 }] },
+         { fn = "pep440:specifier_filter", args = ["===1.5a1", ["1.5a1"], { a = 1 }] },
+         { fn = "pep440:specifier", args = ["==1.0", ""] },
+         { fn = "pep440:specifier", args = ["!=1.0", [1]] },
+         { fn = "pep440:specifier_set", args = [">=1.0", 2.5] },
+         { fn = "pep440:specifier_set", args = [">=1.0", { a = 1 }] },
+         { fn = "pep440:specifier_contains", args = ["===['1.0']", ["1.0"]] },
+         { fn = "pep440:specifier_contains", args = ["===[\"it's\"]", ["it's"]] },
+         { fn = "pep440:specifier_contains", args = ["===['\\t']", ["\t"]] },
+         { fn = "pep440:specifier_contains", args = ["===['\\xa0']", ["\u00a0"]] },
+         { fn = "pep440:specifier_contains", args = ["===['\\u2028']", ["\u2028"]] },
+         { fn = "pep440:specifier_contains", args = ["===['\u00e9']", ["\u00e9"]] },
+         { fn = "pep440:specifier_contains", args = ["===['\\U000e0001']", ["\U000e0001"]] },
+         { fn = "pep440:specifier_contains", args = ["===[[]]", [[]]] },
+         { fn = "pep440:specifier_contains", args = ["===[none]", [true]] },
+         { fn = "pep440:specifier_contains", args = ["===[true]", [true]] },
+         { fn = "pep440:specifier_contains", args = ["===[0]", [-0]] },
+         { fn = "pep440:specifier_contains", args = ["===1.5", 1.5] },
+         { fn = "pep440:specifier_contains", args = ["===[1e+16]", [1e16]] },
+         { fn = "pep440:specifier_contains", args = ["===[1e-05]", [0.00001]] },
+         { fn = "pep440:specifier_contains", args = ["==={}", {}] },
+         { fn = "pep440:specifier_contains", args = ["==={'a':1}", { a = 1 }] },
+         { fn = "pep440:sort", args = [{}] },
+         { fn = "pep440:sort", args = [{ "1.0" = 1, "0.9" = 2 }] },
+         { fn = "pep440:specifier_set", args = [{ ">=1.0" = 1, "<2" = 2 }] },
+         { fn = "pep440:specifier", args = [{}] },
+         { fn = "pep440:specifier_set", args = [[{}]] }]
+
+# --- white box -----------------------------------------------------------------------------
+# qa/white_original.py runs the engine's white-box runner on packaging's own functions
+# (the wrappers are only the way in); the port is measured by qa/port_coverage.sh (LLVM
+# source coverage with branches, while every tape replays through the adapter and cargo
+# test runs).
+
+[white]
+port_coverage_cmd = ["sh", "qa/port_coverage.sh", "{out}"]
+port_coverage_file = "{out}"
+port_coverage_format = "lcov"
+
+# --- mutation survivors (pgchangeling mutate over src/, driven by every tape) ------------
+# Each was looked at against the code; reasons carried over from the run in
+# shadow/verification.json were checked again at the new line numbers.
+
+[[survivor]]
+where = "src/adapter.rs:53"
+change = "'true' -> 'false'"
+class = "unreachable"
+why = "The answer for a request naming no function of fuzz/pep440.py, which no recorded call does."
+
+[[survivor]]
+where = "src/adapter.rs:94"
+change = "'false' -> 'true'"
+class = "unreachable"
+why = "truthy() is called by flag() only for values that are not null, so its null arm never runs."
+
+[[survivor]]
+where = "src/adapter.rs:131"
+change = "removed '!'"
+class = "equivalent"
+why = "A tape's numbers are written by Python's json, whose float text is repr() itself and whose ints are never -0, so the two branches give the same text."
+
+[[survivor]]
+where = "src/adapter.rs:227"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "A missing required argument becomes None, and the function raises the same TypeError (or InvalidVersion) for None that Python raises for the missing argument."
+
+[[survivor]]
+where = "src/adapter.rs:257"
+change = "'2' -> '3'"
+class = "equivalent"
+why = "A missing required argument becomes None, and the function raises the same TypeError (or InvalidVersion) for None that Python raises for the missing argument."
+
+[[survivor]]
+where = "src/adapter.rs:267"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "A missing required argument becomes None, and the function raises the same TypeError (or InvalidVersion) for None that Python raises for the missing argument."
+
+[[survivor]]
+where = "src/adapter.rs:267"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "A missing required argument becomes None, and the function raises the same TypeError (or InvalidVersion) for None that Python raises for the missing argument."
+
+[[survivor]]
+where = "src/adapter.rs:278"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "A missing required argument becomes None, and the function raises the same TypeError (or InvalidVersion) for None that Python raises for the missing argument."
+
+[[survivor]]
+where = "src/adapter.rs:301"
+change = "'2' -> '1'"
+class = "equivalent"
+why = "A missing required argument becomes None, and the function raises the same TypeError (or InvalidVersion) for None that Python raises for the missing argument."
+
+[[survivor]]
+where = "src/adapter.rs:311"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "A missing required argument becomes None, and the function raises the same TypeError (or InvalidVersion) for None that Python raises for the missing argument."
+
+[[survivor]]
+where = "src/adapter.rs:350"
+change = "'2' -> '1'"
+class = "equivalent"
+why = "A missing required argument becomes None, and the function raises the same TypeError (or InvalidVersion) for None that Python raises for the missing argument."
+
+[[survivor]]
+where = "src/json.rs:21"
+change = "'true' -> 'false'"
+class = "unreachable"
+why = "Value's == is used by tests/tapes.rs and tests/python_values.rs to compare answers, never by the adapter the replay runs."
+
+[[survivor]]
+where = "src/json.rs:22"
+change = "'==' -> '!='"
+class = "unreachable"
+why = "Value's == is used by tests/tapes.rs and tests/python_values.rs to compare answers, never by the adapter the replay runs."
+
+[[survivor]]
+where = "src/json.rs:23"
+change = "'==' -> '!='"
+class = "unreachable"
+why = "Value's == is used by tests/tapes.rs and tests/python_values.rs to compare answers, never by the adapter the replay runs."
+
+[[survivor]]
+where = "src/json.rs:24"
+change = "'==' -> '!='"
+class = "unreachable"
+why = "Value's == is used by tests/tapes.rs and tests/python_values.rs to compare answers, never by the adapter the replay runs."
+
+[[survivor]]
+where = "src/json.rs:26"
+change = "'==' -> '!='"
+class = "unreachable"
+why = "Value's == is used by tests/tapes.rs and tests/python_values.rs to compare answers, never by the adapter the replay runs."
+
+[[survivor]]
+where = "src/json.rs:27"
+change = "'&&' -> '||'"
+class = "unreachable"
+why = "Value's == is used by tests/tapes.rs and tests/python_values.rs to compare answers, never by the adapter the replay runs."
+
+[[survivor]]
+where = "src/json.rs:28"
+change = "'==' -> '!='"
+class = "unreachable"
+why = "Value's == is used by tests/tapes.rs and tests/python_values.rs to compare answers, never by the adapter the replay runs."
+
+[[survivor]]
+where = "src/json.rs:28"
+change = "'&&' -> '||'"
+class = "unreachable"
+why = "Value's == is used by tests/tapes.rs and tests/python_values.rs to compare answers, never by the adapter the replay runs."
+
+[[survivor]]
+where = "src/json.rs:28"
+change = "'==' -> '!='"
+class = "unreachable"
+why = "Value's == is used by tests/tapes.rs and tests/python_values.rs to compare answers, never by the adapter the replay runs."
+
+[[survivor]]
+where = "src/json.rs:30"
+change = "'false' -> 'true'"
+class = "unreachable"
+why = "Value's == is used by tests/tapes.rs and tests/python_values.rs to compare answers, never by the adapter the replay runs."
+
+[[survivor]]
+where = "src/json.rs:108"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "The replay tool writes a space after every comma and colon, so skipping one more character skips that space; cargo test reads the compact tapes and checks this."
+
+[[survivor]]
+where = "src/json.rs:132"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "The replay tool writes a space after every comma and colon, so skipping one more character skips that space; cargo test reads the compact tapes and checks this."
+
+[[survivor]]
+where = "src/json.rs:137"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "The replay tool writes a space after every comma and colon, so skipping one more character skips that space; cargo test reads the compact tapes and checks this."
+
+[[survivor]]
+where = "src/json.rs:224"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "Writing a space as \\u0020 gives the same JSON string."
+
+[[survivor]]
+where = "src/json.rs:285"
+change = "removed '!'"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."
+
+[[survivor]]
+where = "src/num.rs:27"
+change = "'&&' -> '||'"
+class = "unreachable"
+why = "A debug_assert!, compiled out of the release build the replay runs."
+
+[[survivor]]
+where = "src/num.rs:27"
+change = "removed '!'"
+class = "unreachable"
+why = "A debug_assert!, compiled out of the release build the replay runs."
+
+[[survivor]]
+where = "src/num.rs:56"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "The carried 1 lands one place late (0100 for 1000), and such a digit string still sorts above every shorter number and below every longer one, and is never printed."
+
+[[survivor]]
+where = "src/num.rs:118"
+change = "'4300' -> '4301'"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."
+
+[[survivor]]
+where = "src/num.rs:118"
+change = "'4300' -> '4299'"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."
+
+[[survivor]]
+where = "src/num.rs:119"
+change = "'4301' -> '4302'"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."
+
+[[survivor]]
+where = "src/num.rs:119"
+change = "'4301' -> '4300'"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."
+
+[[survivor]]
+where = "src/num.rs:125"
+change = "'<' -> '<='"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."
+
+[[survivor]]
+where = "src/num.rs:126"
+change = "'>' -> '>='"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."
+
+[[survivor]]
+where = "src/ranges.rs:29"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "The boundary after every post-release has an infinite post number, so a larger post rank changes no comparison with a real version."
+
+[[survivor]]
+where = "src/ranges.rs:31"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "The boundary's infinite post number decides every comparison before the dev rank is read."
+
+[[survivor]]
+where = "src/ranges.rs:31"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "The boundary's infinite post number decides every comparison before the dev rank is read."
+
+[[survivor]]
+where = "src/ranges.rs:94"
+change = "'false' -> 'true'"
+class = "equivalent"
+why = "An end with no point is never compared by its inclusive flag."
+
+[[survivor]]
+where = "src/ranges.rs:205"
+change = "removed '!'"
+class = "equivalent"
+why = "An interval with no lower end and an upper end at the lowest version there is (0.dev0), or a degenerate one, holds no version either way, so keeping or dropping it changes no answer."
+
+[[survivor]]
+where = "src/ranges.rs:205"
+change = "'<=' -> '<'"
+class = "equivalent"
+why = "An interval with no lower end and an upper end at the lowest version there is (0.dev0), or a degenerate one, holds no version either way, so keeping or dropping it changes no answer."
+
+[[survivor]]
+where = "src/ranges.rs:210"
+change = "removed '!'"
+class = "equivalent"
+why = "An interval with no lower end and an upper end at the lowest version there is (0.dev0), or a degenerate one, holds no version either way, so keeping or dropping it changes no answer."
+
+[[survivor]]
+where = "src/ranges.rs:212"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "A boundary's key never equals a version's key (their tails differ), so < and <= agree here."
+
+[[survivor]]
+where = "src/ranges.rs:216"
+change = "'&&' -> '||'"
+class = "equivalent"
+why = "An interval that closes on one version with one side open holds no version, so keeping it changes no membership answer."
+
+[[survivor]]
+where = "src/ranges.rs:218"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "A lower end equal to the upper end is handled on the line above first, so > and >= agree here."
+
+[[survivor]]
+where = "src/ranges.rs:297"
+change = "'true' -> 'false'"
+class = "equivalent"
+why = "The end is a boundary between real versions, so whether it is inclusive never decides a version."
+
+[[survivor]]
+where = "src/ranges.rs:313"
+change = "'false' -> 'true'"
+class = "equivalent"
+why = "The end is a boundary between real versions, so whether it is inclusive never decides a version."
+
+[[survivor]]
+where = "src/ranges.rs:324"
+change = "'<=' -> '<'"
+class = "equivalent"
+why = "No version lies below the lowest one (0.dev0), so an empty interval and one that ends there match the same nothing."
+
+[[survivor]]
+where = "src/specifiers.rs:154"
+change = "'false' -> 'true'"
+class = "unreachable"
+why = "as_option() reads False or Falsy only for a setting the adapter echoes as given instead, and the library's own reads of an autodetected value never see one."
+
+[[survivor]]
+where = "src/specifiers.rs:300"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "The grammar reads one or more release numbers, so a version with none never reaches this check."
+
+[[survivor]]
+where = "src/specifiers.rs:318"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "The grammar reads one or more release numbers, so a version with none never reaches this check."
+
+[[survivor]]
+where = "src/specifiers.rs:327"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "The grammar reads one or more release numbers, so a version with none never reaches this check."
+
+[[survivor]]
+where = "src/specifiers.rs:433"
+change = "'==' -> '!='"
+class = "unreachable"
+why = "Specifier::equals is Rust API the adapter does not call."
+
+[[survivor]]
+where = "src/specifiers.rs:744"
+change = "'true' -> 'false'"
+class = "equivalent"
+why = "It sends every item through the interval path instead of packaging's fast path, and the two agree on every input, as packaging means them to (its fast path is an optimisation)."
+
+[[survivor]]
+where = "src/specifiers.rs:762"
+change = "'||' -> '&&'"
+class = "equivalent"
+why = "This line is reached with a parsed version only when the set has === or no specifiers; there the raw item and the parsed version give the same answer, as filter parses the item again."
+
+[[survivor]]
+where = "src/version.rs:103"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "The grammar reads one or more release numbers, so a version with none never reaches this check."
+
+[[survivor]]
+where = "src/version.rs:199"
+change = "'true' -> 'false'"
+class = "equivalent"
+why = "The wildcard flag is written and never read: the specifier code reads the .* from the text."
+
+[[survivor]]
+where = "src/version.rs:279"
+change = "'||' -> '&&'"
+class = "equivalent"
+why = "packaging's fast path for digits and dots is an optimisation; the full parser gives the same answer."
+
+[[survivor]]
+where = "src/version.rs:449"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "trim_release feeds only the canonical form str() of a SpecifierSet compares to drop duplicates; trimming an all-zero release to nothing instead of one 0 does so for every such version alike, so which canonical forms are equal does not change."
+
+[[survivor]]
+where = "src/version.rs:449"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "trim_release feeds only the canonical form str() of a SpecifierSet compares to drop duplicates; trimming an all-zero release to nothing instead of one 0 does so for every such version alike, so which canonical forms are equal does not change."
+
+[[survivor]]
+where = "src/version.rs:449"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "trim_release feeds only the canonical form str() of a SpecifierSet compares to drop duplicates; trimming an all-zero release to nothing instead of one 0 does so for every such version alike, so which canonical forms are equal does not change."
+
+[[survivor]]
+where = "src/version.rs:458"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Keeping a single zero for a release of all zeros does it for every key alike, so no two keys change order."
+
+[[survivor]]
+where = "src/version.rs:463"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "-2 still sorts below every pre-release rank, as -1 did."
+
+[[survivor]]
+where = "src/version.rs:464"
+change = "'3' -> '4'"
+class = "equivalent"
+why = "4 still sorts above every pre-release rank, as 3 did."
+
+[[survivor]]
+where = "src/version.rs:590"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Keeping a single zero for a release of all zeros does it for every key alike, so no two keys change order."
+
+[[survivor]]
+where = "src/version.rs:594"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "-2 still sorts below every pre-release rank, as -1 did."
+
+[[survivor]]
+where = "src/version.rs:595"
+change = "'3' -> '4'"
+class = "equivalent"
+why = "4 still sorts above every pre-release rank, as 3 did."
+
+[[survivor]]
+where = "src/version.rs:614"
+change = "'==' -> '!='"
+class = "unreachable"
+why = "Version's == is Rust API; the paths the adapter takes compare with cmp."
+
+[[survivor]]
+where = "src/version.rs:681"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "Tail::Ext is built only for a version without a local label that ends an interval just past it, and no specifier makes such an end (those ends are boundaries, or local versions, which get LocalExt), so the ranks of None, Ext and Local are never compared with Ext."
+
+[[survivor]]
+where = "src/version.rs:682"
+change = "'1' -> '2'"
+class = "unreachable"
+why = "Tail::Ext is built only for a version without a local label that ends an interval just past it, and no specifier makes such an end (those ends are boundaries, or local versions, which get LocalExt), so the ranks of None, Ext and Local are never compared with Ext."
+
+[[survivor]]
+where = "src/version.rs:682"
+change = "'1' -> '0'"
+class = "unreachable"
+why = "Tail::Ext is built only for a version without a local label that ends an interval just past it, and no specifier makes such an end (those ends are boundaries, or local versions, which get LocalExt), so the ranks of None, Ext and Local are never compared with Ext."
+
+[[survivor]]
+where = "src/version.rs:683"
+change = "'2' -> '1'"
+class = "unreachable"
+why = "Tail::Ext is built only for a version without a local label that ends an interval just past it, and no specifier makes such an end (those ends are boundaries, or local versions, which get LocalExt), so the ranks of None, Ext and Local are never compared with Ext."
+
+[[survivor]]
+where = "src/version.rs:684"
+change = "'3' -> '4'"
+class = "equivalent"
+why = "4 still sorts after every other tail, as 3 did."
+
+[[survivor]]
+where = "src/version.rs:751"
+change = "'4301' -> '4302'"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."
+
+[[survivor]]
+where = "src/version.rs:751"
+change = "'4301' -> '4300'"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."
+
+[[survivor]]
+where = "src/version.rs:755"
+change = "'4301' -> '4302'"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."
+
+[[survivor]]
+where = "src/version.rs:755"
+change = "'4301' -> '4300'"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."
+
+[[survivor]]
+where = "src/version.rs:778"
+change = "'2' -> '3'"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."
+
+[[survivor]]
+where = "src/version.rs:778"
+change = "'2' -> '1'"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."
+
+[[survivor]]
+where = "src/version.rs:782"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."
+
+[[survivor]]
+where = "src/version.rs:780"
+change = "'<' -> '<='"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."
+
+[[survivor]]
+where = "src/version.rs:780"
+change = "'1' -> '2'"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."
+
+[[survivor]]
+where = "src/version.rs:780"
+change = "'1' -> '0'"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."
+
+[[survivor]]
+where = "src/version.rs:780"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."
+
+[[survivor]]
+where = "src/version.rs:783"
+change = "'1' -> '2'"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."
+
+[[survivor]]
+where = "src/version.rs:783"
+change = "'1' -> '0'"
+class = "unreachable"
+why = "Inside the #[cfg(test)] module of the source file: not part of the adapter the replay runs; cargo test runs it."

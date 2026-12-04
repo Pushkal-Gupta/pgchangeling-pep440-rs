@@ -1,0 +1,786 @@
+{
+  "original": {
+    "hit": 637,
+    "tool": "coverage.py 7.18.0 --branch",
+    "total": 675,
+    "unreached": [
+      {
+        "id": "qa/work/orig/packaging/_ranges.py:229",
+        "line": 229,
+        "reason": "Bounds are compared only with bounds of the same kind inside _ranges, so the NotImplemented path for another type never runs.",
+        "target": "packaging._ranges:LowerBound.__gt__"
+      },
+      {
+        "id": "qa/work/orig/packaging/_ranges.py:290",
+        "line": 290,
+        "reason": "Bounds are compared only with bounds of the same kind inside _ranges, so the NotImplemented path for another type never runs.",
+        "target": "packaging._ranges:UpperBound.__lt__"
+      },
+      {
+        "id": "qa/work/orig/packaging/_ranges.py:600",
+        "line": 600,
+        "reason": "region is passed only by packaging.ranges (the public ranges module), which is not ported; every measured caller leaves it empty.",
+        "target": "packaging._ranges:filter_by_ranges"
+      },
+      {
+        "id": "qa/work/orig/packaging/specifiers.py:662",
+        "line": 662,
+        "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes.",
+        "target": "packaging.specifiers:Specifier.__eq__"
+      },
+      {
+        "id": "qa/work/orig/packaging/specifiers.py:663",
+        "line": 663,
+        "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes.",
+        "target": "packaging.specifiers:Specifier.__eq__"
+      },
+      {
+        "id": "qa/work/orig/packaging/specifiers.py:664",
+        "line": 664,
+        "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes.",
+        "target": "packaging.specifiers:Specifier.__eq__"
+      },
+      {
+        "id": "qa/work/orig/packaging/specifiers.py:665",
+        "line": 665,
+        "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes.",
+        "target": "packaging.specifiers:Specifier.__eq__"
+      },
+      {
+        "id": "qa/work/orig/packaging/specifiers.py:667",
+        "line": 667,
+        "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes.",
+        "target": "packaging.specifiers:Specifier.__eq__"
+      },
+      {
+        "id": "qa/work/orig/packaging/specifiers.py:670",
+        "line": 670,
+        "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes.",
+        "target": "packaging.specifiers:Specifier.__eq__"
+      },
+      {
+        "id": "qa/work/orig/packaging/specifiers.py:672",
+        "line": 672,
+        "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes.",
+        "target": "packaging.specifiers:Specifier.__eq__"
+      },
+      {
+        "id": "qa/work/orig/packaging/specifiers.py:619",
+        "line": 619,
+        "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs.",
+        "target": "packaging.specifiers:Specifier._canonical_spec"
+      },
+      {
+        "id": "qa/work/orig/packaging/specifiers.py:490",
+        "line": 490,
+        "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs.",
+        "target": "packaging.specifiers:Specifier._to_ranges"
+      },
+      {
+        "id": "qa/work/orig/packaging/specifiers.py:1163",
+        "line": 1163,
+        "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs.",
+        "target": "packaging.specifiers:SpecifierSet._get_ranges"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:709",
+        "line": 709,
+        "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+        "target": "packaging.version:Version.__eq__"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:763",
+        "line": 763,
+        "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+        "target": "packaging.version:Version.__gt__"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:679",
+        "line": 679,
+        "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+        "target": "packaging.version:Version.__le__"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:680",
+        "line": 680,
+        "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+        "target": "packaging.version:Version.__le__"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:682",
+        "line": 682,
+        "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+        "target": "packaging.version:Version.__le__"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:655",
+        "line": 655,
+        "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+        "target": "packaging.version:Version.__lt__"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:790",
+        "line": 790,
+        "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+        "target": "packaging.version:Version.__ne__"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:583",
+        "line": 583,
+        "reason": "Unreachable through the recorded API: packaging's range code calls __replace__ only to change a part (the next dev, post or pre number, a shorter release, a dropped local label), so the no-change return and the validators' other outcomes never run.",
+        "target": "packaging.version:Version.__replace__"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:329",
+        "line": 329,
+        "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+        "target": "packaging.version:_validate_dev"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:332",
+        "line": 332,
+        "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+        "target": "packaging.version:_validate_dev"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:333",
+        "line": 333,
+        "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+        "target": "packaging.version:_validate_dev"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:283",
+        "line": 283,
+        "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+        "target": "packaging.version:_validate_epoch"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:284",
+        "line": 284,
+        "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+        "target": "packaging.version:_validate_epoch"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:339",
+        "line": 339,
+        "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+        "target": "packaging.version:_validate_local"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:340",
+        "line": 340,
+        "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+        "target": "packaging.version:_validate_local"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:341",
+        "line": 341,
+        "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+        "target": "packaging.version:_validate_local"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:342",
+        "line": 342,
+        "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+        "target": "packaging.version:_validate_local"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:323",
+        "line": 323,
+        "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+        "target": "packaging.version:_validate_post"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:324",
+        "line": 324,
+        "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+        "target": "packaging.version:_validate_post"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:302",
+        "line": 302,
+        "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+        "target": "packaging.version:_validate_pre"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:314",
+        "line": 314,
+        "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+        "target": "packaging.version:_validate_pre"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:315",
+        "line": 315,
+        "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+        "target": "packaging.version:_validate_pre"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:293",
+        "line": 293,
+        "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+        "target": "packaging.version:_validate_release"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:296",
+        "line": 296,
+        "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+        "target": "packaging.version:_validate_release"
+      },
+      {
+        "id": "qa/work/orig/packaging/version.py:297",
+        "line": 297,
+        "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+        "target": "packaging.version:_validate_release"
+      }
+    ]
+  },
+  "port": {
+    "available": true,
+    "branches_hit": 376,
+    "branches_total": 404,
+    "command": "sh qa/port_coverage.sh /var/folders/0l/wwk_fn355wgcr9rycj56m_5c0000gn/T/tmpb7c0oj35/cov",
+    "hit": 1753,
+    "tool": "lcov",
+    "total": 1887,
+    "unit": "lines",
+    "unreached": [
+      {
+        "file": "src/adapter.rs",
+        "line": 31
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 40
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 44
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 48
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 53
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 94
+      },
+      {
+        "file": "src/adapter.rs",
+        "line": 359
+      },
+      {
+        "file": "src/bin/pgchangeling-adapter.rs",
+        "line": 12
+      },
+      {
+        "file": "src/bin/pgchangeling-adapter.rs",
+        "line": 19
+      },
+      {
+        "file": "src/json.rs",
+        "line": 30
+      },
+      {
+        "file": "src/json.rs",
+        "line": 41
+      },
+      {
+        "file": "src/json.rs",
+        "line": 49
+      },
+      {
+        "file": "src/json.rs",
+        "line": 63
+      },
+      {
+        "file": "src/json.rs",
+        "line": 85
+      },
+      {
+        "file": "src/json.rs",
+        "line": 113
+      },
+      {
+        "file": "src/json.rs",
+        "line": 130
+      },
+      {
+        "file": "src/json.rs",
+        "line": 142
+      },
+      {
+        "file": "src/json.rs",
+        "line": 158
+      },
+      {
+        "file": "src/json.rs",
+        "line": 191
+      },
+      {
+        "file": "src/json.rs",
+        "line": 192
+      },
+      {
+        "file": "src/json.rs",
+        "line": 208
+      },
+      {
+        "file": "src/json.rs",
+        "line": 211
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 78
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 84
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 85
+      },
+      {
+        "file": "src/lib.rs",
+        "line": 86
+      },
+      {
+        "file": "src/num.rs",
+        "line": 78
+      },
+      {
+        "file": "src/num.rs",
+        "line": 79
+      },
+      {
+        "file": "src/num.rs",
+        "line": 80
+      },
+      {
+        "file": "src/num.rs",
+        "line": 84
+      },
+      {
+        "file": "src/num.rs",
+        "line": 85
+      },
+      {
+        "file": "src/num.rs",
+        "line": 86
+      },
+      {
+        "file": "src/pyrepr.rs",
+        "line": 221
+      },
+      {
+        "file": "src/pyrepr.rs",
+        "line": 222
+      },
+      {
+        "file": "src/pyrepr.rs",
+        "line": 223
+      },
+      {
+        "file": "src/pyrepr.rs",
+        "line": 225
+      },
+      {
+        "file": "src/pyrepr.rs",
+        "line": 226
+      },
+      {
+        "file": "src/pyrepr.rs",
+        "line": 228
+      },
+      {
+        "file": "src/pyrepr.rs",
+        "line": 229
+      },
+      {
+        "file": "src/pyrepr.rs",
+        "line": 250
+      },
+      {
+        "file": "src/pyrepr.rs",
+        "line": 253
+      },
+      {
+        "file": "src/pyrepr.rs",
+        "line": 263
+      },
+      {
+        "file": "src/pyrepr.rs",
+        "line": 267
+      },
+      {
+        "file": "src/pyrepr.rs",
+        "line": 275
+      },
+      {
+        "file": "src/pyrepr.rs",
+        "line": 290
+      },
+      {
+        "file": "src/pyrepr.rs",
+        "line": 299
+      },
+      {
+        "file": "src/ranges.rs",
+        "line": 118
+      },
+      {
+        "file": "src/ranges.rs",
+        "line": 120
+      },
+      {
+        "file": "src/ranges.rs",
+        "line": 151
+      },
+      {
+        "file": "src/ranges.rs",
+        "line": 152
+      },
+      {
+        "file": "src/ranges.rs",
+        "line": 153
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 40
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 41
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 42
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 52
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 53
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 54
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 58
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 59
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 60
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 127
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 128
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 389
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 390
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 391
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 432
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 433
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 434
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 438
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 455
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 456
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 457
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 482
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 483
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 484
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 485
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 486
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 487
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 488
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 525
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 526
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 527
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 601
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 602
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 603
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 604
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 605
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 606
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 607
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 608
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 609
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 610
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 614
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 615
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 616
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 631
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 632
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 633
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 641
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 642
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 643
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 713
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 714
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 715
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 716
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 717
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 718
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 719
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 720
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 769
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 770
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 771
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 772
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 773
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 774
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 775
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 818
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 819
+      },
+      {
+        "file": "src/specifiers.rs",
+        "line": 820
+      },
+      {
+        "file": "src/version.rs",
+        "line": 388
+      },
+      {
+        "file": "src/version.rs",
+        "line": 389
+      },
+      {
+        "file": "src/version.rs",
+        "line": 390
+      },
+      {
+        "file": "src/version.rs",
+        "line": 527
+      },
+      {
+        "file": "src/version.rs",
+        "line": 528
+      },
+      {
+        "file": "src/version.rs",
+        "line": 529
+      },
+      {
+        "file": "src/version.rs",
+        "line": 633
+      },
+      {
+        "file": "src/version.rs",
+        "line": 634
+      },
+      {
+        "file": "src/version.rs",
+        "line": 635
+      },
+      {
+        "file": "src/version.rs",
+        "line": 682
+      },
+      {
+        "file": "src/version.rs",
+        "line": 702
+      },
+      {
+        "file": "src/version.rs",
+        "line": 703
+      },
+      {
+        "file": "src/version.rs",
+        "line": 704
+      },
+      {
+        "file": "src/version.rs",
+        "line": 782
+      },
+      {
+        "file": "src/version.rs",
+        "line": 783
+      }
+    ],
+    "why_not": ""
+  }
+}

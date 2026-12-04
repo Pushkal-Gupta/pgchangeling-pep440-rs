@@ -1,0 +1,5138 @@
+{
+  "decisions": [
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging._ranges:BoundaryVersion.__eq__@L126d0",
+      "line": 126,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(other, BoundaryVersion)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging._ranges:BoundaryVersion.__init__@L97d0",
+      "line": 97,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "kind is BoundaryKind.AFTER_POSTS"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging._ranges:BoundaryVersion.successor@L111d0",
+      "line": 111,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._cached_successor is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging._ranges:BoundaryVersion.successor@L114d1",
+      "line": 114,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self.kind is BoundaryKind.AFTER_LOCALS"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging._ranges:BoundaryVersion.successor@L116d2",
+      "line": 116,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self.version.pre is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging._ranges:IntervalIndex.contains@L363d0",
+      "line": 363,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not intervals"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 1,
+      "id": "packaging._ranges:IntervalIndex.contains@L366d1",
+      "line": 366,
+      "missing": [
+        "FF"
+      ],
+      "required": true,
+      "seen": [
+        "FT",
+        "T-"
+      ],
+      "text": "version._key_cache or version._key"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging._ranges:IntervalIndex.contains@L369d2",
+      "line": 369,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "not edges"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging._ranges:IntervalIndex.contains@L371d3",
+      "line": 371,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "key < upper.filter_key()"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 4,
+      "id": "packaging._ranges:IntervalIndex.contains@L378d4",
+      "line": 378,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "probes < size"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging._ranges:LowerBound.__gt__@L228d0",
+      "line": 228,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "not isinstance(other, LowerBound)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging._ranges:LowerBound.__gt__@L230d1",
+      "line": 230,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self.version is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging._ranges:LowerBound.__gt__@L232d2",
+      "line": 232,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "other.version is None"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 3,
+      "id": "packaging._ranges:LowerBound.__gt__@L237d3",
+      "line": 237,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "text": "self_key is None or other_key is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 4,
+      "id": "packaging._ranges:LowerBound.__gt__@L238d4",
+      "line": 238,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self.version != other.version"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 5,
+      "id": "packaging._ranges:LowerBound.__gt__@L240d5",
+      "line": 240,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self_key != other_key"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 6,
+      "id": "packaging._ranges:LowerBound.__gt__@L243d6",
+      "line": 243,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "other.inclusive and (not self.inclusive)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging._ranges:UpperBound.__lt__@L289d0",
+      "line": 289,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "not isinstance(other, UpperBound)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging._ranges:UpperBound.__lt__@L292d1",
+      "line": 292,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self.version is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging._ranges:UpperBound.__lt__@L294d2",
+      "line": 294,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "other.version is None"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 3,
+      "id": "packaging._ranges:UpperBound.__lt__@L300d3",
+      "line": 300,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "text": "self_key is None or other_key is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 4,
+      "id": "packaging._ranges:UpperBound.__lt__@L301d4",
+      "line": 301,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self.version != other.version"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 5,
+      "id": "packaging._ranges:UpperBound.__lt__@L303d5",
+      "line": 303,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self_key != other_key"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 6,
+      "id": "packaging._ranges:UpperBound.__lt__@L307d6",
+      "line": 307,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "text": "not self.inclusive and other.inclusive"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 0,
+      "id": "packaging._ranges:_Bound.__init__@L155d0",
+      "line": 155,
+      "missing": [
+        "F-"
+      ],
+      "required": true,
+      "seen": [
+        "TF",
+        "TT"
+      ],
+      "text": "version is not None and inclusive"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging._ranges:_Bound.filter_key@L162d0",
+      "line": 162,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "key is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging._ranges:_Bound.filter_key@L166d1",
+      "line": 166,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "version is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging._ranges:_Bound.filter_key@L168d2",
+      "line": 168,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(self, LowerBound)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging._ranges:_Bound.filter_key@L170d3",
+      "line": 170,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(version, BoundaryVersion)"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 4,
+      "id": "packaging._ranges:_Bound.filter_key@L173d4",
+      "line": 173,
+      "missing": [
+        "FF"
+      ],
+      "required": true,
+      "seen": [
+        "FT",
+        "T-"
+      ],
+      "text": "version._key_cache or version._key"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 5,
+      "id": "packaging._ranges:_Bound.filter_key@L176d5",
+      "line": 176,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(self, LowerBound)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 6,
+      "id": "packaging._ranges:_Bound.filter_key@L181d6",
+      "line": 181,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "after_version"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging._ranges:bounds_for_spec@L754d0",
+      "line": 754,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "version_str.endswith('.*')"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging._ranges:coerce_version@L429d0",
+      "line": 429,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not isinstance(version, Version)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging._ranges:filter_by_ranges@L549d0",
+      "line": 549,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(ranges, tuple)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging._ranges:filter_by_ranges@L554d1",
+      "line": 554,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "lower.version is not None"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 2,
+      "id": "packaging._ranges:filter_by_ranges@L553d2",
+      "line": 553,
+      "missing": [
+        "FF",
+        "T-"
+      ],
+      "required": true,
+      "seen": [
+        "FT"
+      ],
+      "text": "lower._filter_key or lower.filter_key()"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging._ranges:filter_by_ranges@L559d3",
+      "line": 559,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "upper.version is not None"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 4,
+      "id": "packaging._ranges:filter_by_ranges@L558d4",
+      "line": 558,
+      "missing": [
+        "FF",
+        "T-"
+      ],
+      "required": true,
+      "seen": [
+        "FT"
+      ],
+      "text": "upper._filter_key or upper.filter_key()"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 5,
+      "id": "packaging._ranges:filter_by_ranges@L566d5",
+      "line": 566,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "prereleases is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 6,
+      "id": "packaging._ranges:filter_by_ranges@L571d6",
+      "line": 571,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "key is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 7,
+      "id": "packaging._ranges:filter_by_ranges@L572d7",
+      "line": 572,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not isinstance(parsed, Version)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 8,
+      "id": "packaging._ranges:filter_by_ranges@L574d8",
+      "line": 574,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "parsed is None"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 9,
+      "id": "packaging._ranges:filter_by_ranges@L576d9",
+      "line": 576,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "prereleases is False and parsed.is_prerelease"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 10,
+      "id": "packaging._ranges:filter_by_ranges@L579d10",
+      "line": 579,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "indexed is None"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 11,
+      "id": "packaging._ranges:filter_by_ranges@L580d11",
+      "line": 580,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "floor is not None and (parsed._key_cache or parsed._key) < floor"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 12,
+      "id": "packaging._ranges:filter_by_ranges@L580d12",
+      "line": 580,
+      "missing": [
+        "FF",
+        "T-"
+      ],
+      "required": true,
+      "seen": [
+        "FT"
+      ],
+      "text": "parsed._key_cache or parsed._key"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 13,
+      "id": "packaging._ranges:filter_by_ranges@L582d13",
+      "line": 582,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "ceiling is not None and (parsed._key_cache or parsed._key) >= ceiling"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 14,
+      "id": "packaging._ranges:filter_by_ranges@L582d14",
+      "line": 582,
+      "missing": [
+        "FF"
+      ],
+      "required": true,
+      "seen": [
+        "FT",
+        "T-"
+      ],
+      "text": "parsed._key_cache or parsed._key"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 15,
+      "id": "packaging._ranges:filter_by_ranges@L584d15",
+      "line": 584,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "edges"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 16,
+      "id": "packaging._ranges:filter_by_ranges@L586d16",
+      "line": 586,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "bisect_right(edges, parsed._key_cache or parsed._key) % 2 == 0"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 17,
+      "id": "packaging._ranges:filter_by_ranges@L586d17",
+      "line": 586,
+      "missing": [
+        "FF",
+        "T-"
+      ],
+      "required": true,
+      "seen": [
+        "FT"
+      ],
+      "text": "parsed._key_cache or parsed._key"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 18,
+      "id": "packaging._ranges:filter_by_ranges@L591d18",
+      "line": 591,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not matches"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 19,
+      "id": "packaging._ranges:filter_by_ranges@L594d19",
+      "line": 594,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "prereleases is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 20,
+      "id": "packaging._ranges:filter_by_ranges@L596d20",
+      "line": 596,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not parsed.is_prerelease"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 21,
+      "id": "packaging._ranges:filter_by_ranges@L599d21",
+      "line": 599,
+      "missing": [
+        "TF",
+        "TT"
+      ],
+      "required": true,
+      "seen": [
+        "F-"
+      ],
+      "text": "region and matches_bounds_only(region, parsed)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 22,
+      "id": "packaging._ranges:filter_by_ranges@L601d22",
+      "line": 601,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not found_final"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 23,
+      "id": "packaging._ranges:filter_by_ranges@L604d23",
+      "line": 604,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "prereleases is None and (not found_final)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging._ranges:first_version_after_locals@L439d0",
+      "line": 439,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "version.dev is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging._ranges:first_version_after_locals@L442d1",
+      "line": 442,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "version.post is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging._ranges:index_intervals@L401d0",
+      "line": 401,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "len(bounds) == 1"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 0,
+      "id": "packaging._ranges:intersect_ranges@L494d0",
+      "line": 494,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "left_index < len(left) and right_index < len(right)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging._ranges:intersect_ranges@L501d1",
+      "line": 501,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "right_upper < left_upper"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging._ranges:intersect_ranges@L508d2",
+      "line": 508,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not range_is_empty(lower, upper)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging._ranges:intersect_specifier_bounds@L766d0",
+      "line": 766,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not result"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging._ranges:matches_bounds_only@L780d0",
+      "line": 780,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(ranges, IntervalIndex)"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 1,
+      "id": "packaging._ranges:matches_bounds_only@L783d1",
+      "line": 783,
+      "missing": [
+        "FF"
+      ],
+      "required": true,
+      "seen": [
+        "FT",
+        "T-"
+      ],
+      "text": "version._key_cache or version._key"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging._ranges:matches_bounds_only@L785d2",
+      "line": 785,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "key < (lower._filter_key or lower.filter_key())"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 3,
+      "id": "packaging._ranges:matches_bounds_only@L785d3",
+      "line": 785,
+      "missing": [
+        "FF"
+      ],
+      "required": true,
+      "seen": [
+        "FT",
+        "T-"
+      ],
+      "text": "lower._filter_key or lower.filter_key()"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 4,
+      "id": "packaging._ranges:matches_bounds_only@L787d4",
+      "line": 787,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "key < (upper._filter_key or upper.filter_key())"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 5,
+      "id": "packaging._ranges:matches_bounds_only@L787d5",
+      "line": 787,
+      "missing": [
+        "FF"
+      ],
+      "required": true,
+      "seen": [
+        "FT",
+        "T-"
+      ],
+      "text": "upper._filter_key or upper.filter_key()"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging._ranges:range_is_empty@L454d0",
+      "line": 454,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "upper_version is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging._ranges:range_is_empty@L458d1",
+      "line": 458,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "lower_version is None"
+    },
+    {
+      "combinations": [
+        "FF-",
+        "FTF",
+        "FTT",
+        "T--"
+      ],
+      "conditions": 3,
+      "decision": 2,
+      "id": "packaging._ranges:range_is_empty@L462d2",
+      "line": 462,
+      "missing": [
+        "FF-"
+      ],
+      "required": true,
+      "seen": [
+        "FTF",
+        "FTT",
+        "T--"
+      ],
+      "text": "not upper.inclusive and isinstance(upper_version, Version) and (upper_version <= MIN_VERSION)"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 3,
+      "id": "packaging._ranges:range_is_empty@L469d3",
+      "line": 469,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "lower_key is not None and upper_key is not None"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 4,
+      "id": "packaging._ranges:range_is_empty@L470d4",
+      "line": 470,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "lower.inclusive and upper.inclusive"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 5,
+      "id": "packaging._ranges:range_is_empty@L474d5",
+      "line": 474,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(lower_version, BoundaryVersion)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 6,
+      "id": "packaging._ranges:range_is_empty@L476d6",
+      "line": 476,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "successor is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 7,
+      "id": "packaging._ranges:range_is_empty@L477d7",
+      "line": 477,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "upper_version == successor"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 8,
+      "id": "packaging._ranges:range_is_empty@L481d8",
+      "line": 481,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "lower_version == upper_version"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 9,
+      "id": "packaging._ranges:range_is_empty@L482d9",
+      "line": 482,
+      "missing": [
+        "F-",
+        "TT"
+      ],
+      "required": true,
+      "seen": [
+        "TF"
+      ],
+      "text": "lower.inclusive and upper.inclusive"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging._ranges:resolve_prereleases@L800d0",
+      "line": 800,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "configured is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging._ranges:resolve_prereleases@L803d1",
+      "line": 803,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "autodetected"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging._ranges:standard_ranges@L681d0",
+      "line": 681,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "op == '>='"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging._ranges:standard_ranges@L684d1",
+      "line": 684,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "op == '<='"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging._ranges:standard_ranges@L692d2",
+      "line": 692,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "op == '>'"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging._ranges:standard_ranges@L693d3",
+      "line": 693,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "version.dev is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 4,
+      "id": "packaging._ranges:standard_ranges@L698d4",
+      "line": 698,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "version.post is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 5,
+      "id": "packaging._ranges:standard_ranges@L711d5",
+      "line": 711,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "op == '<'"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 6,
+      "id": "packaging._ranges:standard_ranges@L715d6",
+      "line": 715,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "version.is_prerelease"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 7,
+      "id": "packaging._ranges:standard_ranges@L717d7",
+      "line": 717,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "bound <= MIN_VERSION"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 8,
+      "id": "packaging._ranges:standard_ranges@L721d8",
+      "line": 721,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "op == '~='"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 9,
+      "id": "packaging._ranges:standard_ranges@L729d9",
+      "line": 729,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "has_local"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 10,
+      "id": "packaging._ranges:standard_ranges@L732d10",
+      "line": 732,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "op == '=='"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 11,
+      "id": "packaging._ranges:standard_ranges@L735d11",
+      "line": 735,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "op == '!='"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging._ranges:wildcard_ranges@L665d0",
+      "line": 665,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "op == '=='"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.specifiers:Specifier.__eq__@L661d0",
+      "line": 661,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "isinstance(other, str)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.specifiers:Specifier.__eq__@L666d1",
+      "line": 666,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "not isinstance(other, self.__class__)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.specifiers:Specifier.__eq__@L669d2",
+      "line": 669,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "(canonical := self._canonical_spec_cache) is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging.specifiers:Specifier.__eq__@L671d3",
+      "line": 671,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "(other_canonical := other._canonical_spec_cache) is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.specifiers:Specifier.__hash__@L638d0",
+      "line": 638,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "(canonical := self._canonical_spec_cache) is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.specifiers:Specifier.__init__@L387d0",
+      "line": 387,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not self._regex.fullmatch(spec)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.specifiers:Specifier.__init__@L391d1",
+      "line": 391,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "spec.startswith('===')"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.specifiers:Specifier.__init__@L393d2",
+      "line": 393,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "spec.startswith(('~=', '==', '!=', '<=', '>='))"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.specifiers:Specifier._canonical_spec@L618d0",
+      "line": 618,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "cached is not None"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 1,
+      "id": "packaging.specifiers:Specifier._canonical_spec@L622d1",
+      "line": 622,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "text": "operator == '===' or version.endswith('.*')"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.specifiers:Specifier._canonical_spec@L627d2",
+      "line": 627,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "operator == '~='"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging.specifiers:Specifier._canonical_spec@L631d3",
+      "line": 631,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "canonical == version"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.specifiers:Specifier._get_spec_version@L454d0",
+      "line": 454,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "(cached := self._spec_version) is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.specifiers:Specifier._get_spec_version@L458d1",
+      "line": 458,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "operator != '==='"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.specifiers:Specifier._require_spec_version@L470d0",
+      "line": 470,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "spec_version is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.specifiers:Specifier._to_intervals@L476d0",
+      "line": 476,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "ranges is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.specifiers:Specifier._to_intervals@L480d1",
+      "line": 480,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "op == '==='"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.specifiers:Specifier._to_intervals@L484d2",
+      "line": 484,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "isinstance(ranges, IntervalIndex)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.specifiers:Specifier._to_ranges@L489d0",
+      "line": 489,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "isinstance(ranges, IntervalIndex)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.specifiers:Specifier._to_ranges@L492d1",
+      "line": 492,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "ranges is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.specifiers:Specifier.contains@L730d0",
+      "line": 730,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._spec[0] == '==='"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.specifiers:Specifier.contains@L734d1",
+      "line": 734,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "parsed is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.specifiers:Specifier.contains@L738d2",
+      "line": 738,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "prereleases is None"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 3,
+      "id": "packaging.specifiers:Specifier.contains@L741d3",
+      "line": 741,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "prereleases is False and parsed.is_prerelease"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 4,
+      "id": "packaging.specifiers:Specifier.contains@L747d4",
+      "line": 747,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "match is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.specifiers:Specifier.filter@L808d0",
+      "line": 808,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "prereleases is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.specifiers:Specifier.filter@L811d1",
+      "line": 811,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self.operator == '==='"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.specifiers:Specifier.filter@L816d2",
+      "line": 816,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "str(item if key is None else key(item)).lower() == spec_lower"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging.specifiers:Specifier.filter@L816d3",
+      "line": 816,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "key is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.specifiers:Specifier.prereleases@L500d0",
+      "line": 500,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._prereleases is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.specifiers:Specifier.prereleases@L506d1",
+      "line": 506,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "operator == '!='"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 2,
+      "id": "packaging.specifiers:Specifier.prereleases@L511d2",
+      "line": 511,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "operator == '==' and version_str.endswith('.*')"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging.specifiers:Specifier.prereleases@L517d3",
+      "line": 517,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "version is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.specifiers:SpecifierSet.__init__@L900d0",
+      "line": 900,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(specifiers, str)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.specifiers:SpecifierSet.__init__@L903d1",
+      "line": 903,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "s.strip()"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.specifiers:SpecifierSet.__init__@L911d2",
+      "line": 911,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "isinstance(s, Specifier)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.specifiers:SpecifierSet._canonical_specs@L954d0",
+      "line": 954,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not self._canonicalized"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.specifiers:SpecifierSet._get_ranges@L1162d0",
+      "line": 1162,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "self._ranges is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.specifiers:SpecifierSet._get_ranges@L1165d1",
+      "line": 1165,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "len(self._specs) == 1"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1387d0",
+      "line": 1387,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(item, Version)"
+    },
+    {
+      "combinations": [
+        "F--",
+        "TF-",
+        "TTF",
+        "TTT"
+      ],
+      "conditions": 3,
+      "decision": 1,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1389d1",
+      "line": 1389,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F--",
+        "TF-",
+        "TTF",
+        "TTT"
+      ],
+      "text": "installed and version is not None and version.is_prerelease"
+    },
+    {
+      "combinations": [
+        "FF-",
+        "FTF",
+        "FTT",
+        "T--"
+      ],
+      "conditions": 3,
+      "decision": 2,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1394d2",
+      "line": 1394,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "FF-",
+        "FTF",
+        "FTT",
+        "T--"
+      ],
+      "text": "version is None or (self._has_arbitrary and (not isinstance(item, Version)))"
+    },
+    {
+      "combinations": [
+        "F--",
+        "TFF",
+        "TFT",
+        "TT-"
+      ],
+      "conditions": 3,
+      "decision": 3,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1400d3",
+      "line": 1400,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F--",
+        "TFF",
+        "TFT",
+        "TT-"
+      ],
+      "text": "version is not None and (not self._has_arbitrary) and self._specs"
+    },
+    {
+      "combinations": [],
+      "conditions": 5,
+      "decision": 4,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1401d4",
+      "line": 1401,
+      "missing": [],
+      "required": false,
+      "seen": [
+        "FF---",
+        "FTFF-",
+        "FTFTF",
+        "FTFTT",
+        "FTT--",
+        "T-FF-",
+        "T-FTF",
+        "T-FTT",
+        "T-T--"
+      ],
+      "text": "(version._pre is not None or version._dev is not None) and (prereleases is False or (prereleases is None and self._prereleases is False))"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 5,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1408d5",
+      "line": 1408,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "bounds is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 6,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1415d6",
+      "line": 1415,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "match is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 7,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1417d7",
+      "line": 1417,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not match"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 0,
+      "id": "packaging.specifiers:SpecifierSet.filter@L1504d0",
+      "line": 1504,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "prereleases is None and self.prereleases is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.specifiers:SpecifierSet.filter@L1507d1",
+      "line": 1507,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._specs"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.specifiers:SpecifierSet.filter@L1508d2",
+      "line": 1508,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._has_arbitrary"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging.specifiers:SpecifierSet.filter@L1514d3",
+      "line": 1514,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "all((s.contains(item if key is None else key(item), prereleases=True) for s in specs))"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 4,
+      "id": "packaging.specifiers:SpecifierSet.filter@L1515d4",
+      "line": 1515,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "key is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 5,
+      "id": "packaging.specifiers:SpecifierSet.filter@L1522d5",
+      "line": 1522,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "ranges is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.specifiers:SpecifierSet.prereleases@L963d0",
+      "line": 963,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._prereleases is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.specifiers:SpecifierSet.prereleases@L969d1",
+      "line": 969,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not self._specs"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.specifiers:SpecifierSet.prereleases@L974d2",
+      "line": 974,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "any((s.prereleases for s in self._specs))"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.specifiers:_apply_prereleases_filter@L833d0",
+      "line": 833,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "prereleases is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.specifiers:_apply_prereleases_filter@L835d1",
+      "line": 835,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "prereleases"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 2,
+      "id": "packaging.specifiers:_apply_prereleases_filter@L840d2",
+      "line": 840,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "text": "(parsed := coerce_version(item if key is None else key(item))) is None or not parsed.is_prerelease"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging.specifiers:_apply_prereleases_filter@L840d3",
+      "line": 840,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "key is None"
+    },
+    {
+      "combinations": [
+        "FFF",
+        "FFT",
+        "FT-",
+        "T--"
+      ],
+      "conditions": 3,
+      "decision": 0,
+      "id": "packaging.specifiers:_fast_match@L101d0",
+      "line": 101,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "FFF",
+        "FFT",
+        "FT-",
+        "T--"
+      ],
+      "text": "parsed._local is not None or op_str in {'~=', '==='} or ver_str.endswith('.*')"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 1,
+      "id": "packaging.specifiers:_fast_match@L104d1",
+      "line": 104,
+      "missing": [
+        "FF"
+      ],
+      "required": true,
+      "seen": [
+        "FT",
+        "T-"
+      ],
+      "text": "specifier._spec_version or specifier._require_spec_version()"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 2,
+      "id": "packaging.specifiers:_fast_match@L106d2",
+      "line": 106,
+      "missing": [
+        "FF"
+      ],
+      "required": true,
+      "seen": [
+        "FT",
+        "T-"
+      ],
+      "text": "parsed._key_cache or parsed._key"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 3,
+      "id": "packaging.specifiers:_fast_match@L107d3",
+      "line": 107,
+      "missing": [
+        "FF"
+      ],
+      "required": true,
+      "seen": [
+        "FT",
+        "T-"
+      ],
+      "text": "spec_v._key_cache or spec_v._key"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 4,
+      "id": "packaging.specifiers:_fast_match@L109d4",
+      "line": 109,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "op_str == '>='"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 5,
+      "id": "packaging.specifiers:_fast_match@L111d5",
+      "line": 111,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "op_str == '<='"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 6,
+      "id": "packaging.specifiers:_fast_match@L113d6",
+      "line": 113,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "op_str == '=='"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 7,
+      "id": "packaging.specifiers:_fast_match@L115d7",
+      "line": 115,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "op_str == '!='"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 8,
+      "id": "packaging.specifiers:_fast_match@L121d8",
+      "line": 121,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "text": "key[0] != spec_key[0] or key[1] != spec_key[1]"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 9,
+      "id": "packaging.specifiers:_fast_match@L122d9",
+      "line": 122,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "op_str == '<'"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 10,
+      "id": "packaging.specifiers:_fast_match@L124d10",
+      "line": 124,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "op_str == '<'"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 11,
+      "id": "packaging.specifiers:_fast_match@L127d11",
+      "line": 127,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "text": "spec_v._pre is not None or spec_v._dev is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 12,
+      "id": "packaging.specifiers:_fast_match@L129d12",
+      "line": 129,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "spec_v._post is None"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 13,
+      "id": "packaging.specifiers:_fast_match@L133d13",
+      "line": 133,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "text": "spec_v._dev is not None or spec_v._post is not None"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 14,
+      "id": "packaging.specifiers:_fast_match@L135d14",
+      "line": 135,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "key > spec_key and parsed._pre != spec_v._pre"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.specifiers:_pep440_filter_prereleases@L1542d0",
+      "line": 1542,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "key is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.specifiers:_pep440_filter_prereleases@L1544d1",
+      "line": 1544,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "parsed is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.specifiers:_pep440_filter_prereleases@L1548d2",
+      "line": 1548,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "found_final"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging.specifiers:_pep440_filter_prereleases@L1555d3",
+      "line": 1555,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not parsed.is_prerelease"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 4,
+      "id": "packaging.specifiers:_pep440_filter_prereleases@L1557d4",
+      "line": 1557,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not found_final"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 5,
+      "id": "packaging.specifiers:_pep440_filter_prereleases@L1564d5",
+      "line": 1564,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not found_final"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 6,
+      "id": "packaging.specifiers:_pep440_filter_prereleases@L1568d6",
+      "line": 1568,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not found_final"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:Version.__eq__@L685d0",
+      "line": 685,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(other, Version)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.version:Version.__eq__@L686d1",
+      "line": 686,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._key_cache is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.version:Version.__eq__@L695d2",
+      "line": 695,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "other._key_cache is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging.version:Version.__eq__@L706d3",
+      "line": 706,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "not isinstance(other, _BaseVersion)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:Version.__gt__@L739d0",
+      "line": 739,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(other, Version)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.version:Version.__gt__@L740d1",
+      "line": 740,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._key_cache is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.version:Version.__gt__@L749d2",
+      "line": 749,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "other._key_cache is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging.version:Version.__gt__@L760d3",
+      "line": 760,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "not isinstance(other, _BaseVersion)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:Version.__init__@L438d0",
+      "line": 438,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "is_simple"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.version:Version.__init__@L447d1",
+      "line": 447,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "'' in version.split('.')"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.version:Version.__init__@L465d2",
+      "line": 465,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not match"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging.version:Version.__init__@L467d3",
+      "line": 467,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "match.group('epoch')"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 4,
+      "id": "packaging.version:Version.__init__@L473d4",
+      "line": 473,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "text": "match.group('post_n1') or match.group('post_n2')"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:Version.__le__@L658d0",
+      "line": 658,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "isinstance(other, Version)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.version:Version.__le__@L659d1",
+      "line": 659,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._key_cache is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.version:Version.__le__@L668d2",
+      "line": 668,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "other._key_cache is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging.version:Version.__le__@L679d3",
+      "line": 679,
+      "missing": [
+        "F",
+        "T"
+      ],
+      "required": true,
+      "seen": [],
+      "text": "not isinstance(other, _BaseVersion)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:Version.__lt__@L631d0",
+      "line": 631,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(other, Version)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.version:Version.__lt__@L632d1",
+      "line": 632,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._key_cache is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.version:Version.__lt__@L641d2",
+      "line": 641,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "other._key_cache is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging.version:Version.__lt__@L652d3",
+      "line": 652,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "not isinstance(other, _BaseVersion)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:Version.__ne__@L766d0",
+      "line": 766,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(other, Version)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.version:Version.__ne__@L767d1",
+      "line": 767,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._key_cache is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.version:Version.__ne__@L776d2",
+      "line": 776,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "other._key_cache is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging.version:Version.__ne__@L787d3",
+      "line": 787,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "not isinstance(other, _BaseVersion)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:Version.__replace__@L568d0",
+      "line": 568,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "epoch is _UNSET"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.version:Version.__replace__@L569d1",
+      "line": 569,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "release is _UNSET"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.version:Version.__replace__@L570d2",
+      "line": 570,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "pre is _UNSET"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging.version:Version.__replace__@L571d3",
+      "line": 571,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "post is _UNSET"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 4,
+      "id": "packaging.version:Version.__replace__@L572d4",
+      "line": 572,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "dev is _UNSET"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 5,
+      "id": "packaging.version:Version.__replace__@L573d5",
+      "line": 573,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "local is _UNSET"
+    },
+    {
+      "combinations": [],
+      "conditions": 6,
+      "decision": 6,
+      "id": "packaging.version:Version.__replace__@L576d6",
+      "line": 576,
+      "missing": [],
+      "required": false,
+      "seen": [
+        "TF----",
+        "TTF---",
+        "TTTF--",
+        "TTTTF-"
+      ],
+      "text": "_epoch == self._epoch and _release == self._release and (_pre == self._pre) and (_post == self._post) and (_dev == self._dev) and (_local == self._local)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:Version.__str__@L895d0",
+      "line": 895,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._epoch"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.version:Version.__str__@L899d1",
+      "line": 899,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._pre is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.version:Version.__str__@L903d2",
+      "line": 903,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._post"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging.version:Version.__str__@L907d3",
+      "line": 907,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._dev"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 4,
+      "id": "packaging.version:Version.__str__@L911d4",
+      "line": 911,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._local"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:Version._key@L599d0",
+      "line": 599,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._key_cache is None"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 0,
+      "id": "packaging.version:Version._trim_release@L1124d0",
+      "line": 1124,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "i > 1 and release[i - 1] == 0"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.version:Version._trim_release@L1126d1",
+      "line": 1126,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "i == len(release)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:Version.base_version@L1034d0",
+      "line": 1034,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._epoch"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:Version.dev@L983d0",
+      "line": 983,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._dev"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:Version.from_parts@L512d0",
+      "line": 512,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "pre is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.version:Version.from_parts@L513d1",
+      "line": 513,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "post is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.version:Version.from_parts@L514d2",
+      "line": 514,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "dev is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "packaging.version:Version.from_parts@L515d3",
+      "line": 515,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "local is not None"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 0,
+      "id": "packaging.version:Version.is_prerelease@L1051d0",
+      "line": 1051,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "text": "self._dev is not None or self._pre is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:Version.local@L994d0",
+      "line": 994,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._local"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:Version.major@L1084d0",
+      "line": 1084,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "len(self.release) >= 1"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:Version.micro@L1110d0",
+      "line": 1110,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "len(self.release) >= 3"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:Version.minor@L1097d0",
+      "line": 1097,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "len(self.release) >= 2"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:Version.post@L972d0",
+      "line": 972,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "self._post"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 0,
+      "id": "packaging.version:_cmpkey@L1239d0",
+      "line": 1239,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "i and release[i - 1] == 0"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.version:_cmpkey@L1241d1",
+      "line": 1241,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "i == len_release"
+    },
+    {
+      "combinations": [
+        "F---",
+        "TF--",
+        "TTF-",
+        "TTTF",
+        "TTTT"
+      ],
+      "conditions": 4,
+      "decision": 2,
+      "id": "packaging.version:_cmpkey@L1244d2",
+      "line": 1244,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F---",
+        "TF--",
+        "TTF-",
+        "TTTF",
+        "TTTT"
+      ],
+      "text": "pre is None and post is None and (dev is None) and (local is None)"
+    },
+    {
+      "combinations": [
+        "F--",
+        "TF-",
+        "TTF",
+        "TTT"
+      ],
+      "conditions": 3,
+      "decision": 3,
+      "id": "packaging.version:_cmpkey@L1247d3",
+      "line": 1247,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F--",
+        "TF-",
+        "TTF",
+        "TTT"
+      ],
+      "text": "pre is None and post is None and (dev is not None)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 4,
+      "id": "packaging.version:_cmpkey@L1250d4",
+      "line": 1250,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "pre is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 5,
+      "id": "packaging.version:_cmpkey@L1255d5",
+      "line": 1255,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "post is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 6,
+      "id": "packaging.version:_cmpkey@L1256d6",
+      "line": 1256,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "post is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 7,
+      "id": "packaging.version:_cmpkey@L1258d7",
+      "line": 1258,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "dev is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 8,
+      "id": "packaging.version:_cmpkey@L1259d8",
+      "line": 1259,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "dev is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 9,
+      "id": "packaging.version:_cmpkey@L1263d9",
+      "line": 1263,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "local is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 10,
+      "id": "packaging.version:_cmpkey@L1267d10",
+      "line": 1267,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(seg, int)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:_parse_letter_version@L1144d0",
+      "line": 1144,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "letter"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 1,
+      "id": "packaging.version:_parse_letter_version@L1155d1",
+      "line": 1155,
+      "missing": [
+        "FT"
+      ],
+      "required": true,
+      "seen": [
+        "FF",
+        "T-"
+      ],
+      "text": "number or 0"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "packaging.version:_parse_letter_version@L1157d2",
+      "line": 1157,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "number"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:_parse_local_version@L1173d0",
+      "line": 1173,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "local is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "packaging.version:_parse_local_version@L1175d1",
+      "line": 1175,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not part.isdigit()"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:_validate_dev@L328d0",
+      "line": 328,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "value is None"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 1,
+      "id": "packaging.version:_validate_dev@L330d1",
+      "line": 330,
+      "missing": [
+        "F-",
+        "TF"
+      ],
+      "required": true,
+      "seen": [
+        "TT"
+      ],
+      "text": "isinstance(value, int) and value >= 0"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 0,
+      "id": "packaging.version:_validate_epoch@L280d0",
+      "line": 280,
+      "missing": [
+        "FT"
+      ],
+      "required": true,
+      "seen": [
+        "FF",
+        "T-"
+      ],
+      "text": "value or 0"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 1,
+      "id": "packaging.version:_validate_epoch@L281d1",
+      "line": 281,
+      "missing": [
+        "F-",
+        "TF"
+      ],
+      "required": true,
+      "seen": [
+        "TT"
+      ],
+      "text": "isinstance(epoch, int) and epoch >= 0"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:_validate_local@L337d0",
+      "line": 337,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "value is None"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 1,
+      "id": "packaging.version:_validate_local@L339d1",
+      "line": 339,
+      "missing": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "required": true,
+      "seen": [],
+      "text": "isinstance(value, str) and _LOCAL_PATTERN.fullmatch(value)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:_validate_post@L319d0",
+      "line": 319,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "value is None"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 1,
+      "id": "packaging.version:_validate_post@L321d1",
+      "line": 321,
+      "missing": [
+        "F-",
+        "TF"
+      ],
+      "required": true,
+      "seen": [
+        "TT"
+      ],
+      "text": "isinstance(value, int) and value >= 0"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:_validate_pre@L301d0",
+      "line": 301,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "value is None"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 1,
+      "id": "packaging.version:_validate_pre@L303d1",
+      "line": 303,
+      "missing": [
+        "F-",
+        "TF"
+      ],
+      "required": true,
+      "seen": [
+        "TT"
+      ],
+      "text": "isinstance(value, tuple) and len(value) == 2"
+    },
+    {
+      "combinations": [
+        "F---",
+        "TF--",
+        "TTF-",
+        "TTTF",
+        "TTTT"
+      ],
+      "conditions": 4,
+      "decision": 2,
+      "id": "packaging.version:_validate_pre@L307d2",
+      "line": 307,
+      "missing": [
+        "F---",
+        "TF--",
+        "TTF-",
+        "TTTF"
+      ],
+      "required": true,
+      "seen": [
+        "TTTT"
+      ],
+      "text": "isinstance(letter, str) and (normalized := normalize_pre(letter)) in {'a', 'b', 'rc'} and isinstance(number, int) and (number >= 0)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "packaging.version:_validate_release@L288d0",
+      "line": 288,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "value is None"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 1,
+      "id": "packaging.version:_validate_release@L290d1",
+      "line": 290,
+      "missing": [
+        "F-",
+        "TF"
+      ],
+      "required": true,
+      "seen": [
+        "TT"
+      ],
+      "text": "isinstance(release, tuple) and release"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 2,
+      "id": "packaging.version:_validate_release@L292d2",
+      "line": 292,
+      "missing": [
+        "F-",
+        "TT"
+      ],
+      "required": true,
+      "seen": [
+        "TF"
+      ],
+      "text": "not isinstance(i, int) or i < 0"
+    }
+  ],
+  "unreached": [
+    {
+      "decision": "version._key_cache or version._key",
+      "id": "packaging._ranges:IntervalIndex.contains@L366d1:FF",
+      "reason": "filter_by_ranges asks an IntervalIndex's contains() only while its edge table is empty, then searches the table itself, and each call builds a new index; so contains() never starts with the table built, and a version's key is a non-empty tuple.",
+      "vector": "FF"
+    },
+    {
+      "decision": "not edges",
+      "id": "packaging._ranges:IntervalIndex.contains@L369d2:T",
+      "reason": "filter_by_ranges asks an IntervalIndex's contains() only while its edge table is empty, then searches the table itself, and each call builds a new index; so contains() never starts with the table built, and a version's key is a non-empty tuple.",
+      "vector": "T"
+    },
+    {
+      "decision": "not isinstance(other, LowerBound)",
+      "id": "packaging._ranges:LowerBound.__gt__@L228d0:F",
+      "reason": "Bounds are compared only with bounds of the same kind inside _ranges, so the NotImplemented path for another type never runs.",
+      "vector": "F"
+    },
+    {
+      "decision": "not isinstance(other, UpperBound)",
+      "id": "packaging._ranges:UpperBound.__lt__@L289d0:F",
+      "reason": "Bounds are compared only with bounds of the same kind inside _ranges, so the NotImplemented path for another type never runs.",
+      "vector": "F"
+    },
+    {
+      "decision": "version is not None and inclusive",
+      "id": "packaging._ranges:_Bound.__init__@L155d0:F-",
+      "reason": "Only NEG_INF and POS_INF have no version, and packaging builds them once when packaging._ranges is imported, before any call.",
+      "vector": "F-"
+    },
+    {
+      "decision": "version._key_cache or version._key",
+      "id": "packaging._ranges:_Bound.filter_key@L173d4:FF",
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew.",
+      "vector": "FF"
+    },
+    {
+      "decision": "lower._filter_key or lower.filter_key()",
+      "id": "packaging._ranges:filter_by_ranges@L553d2:FF",
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew.",
+      "vector": "FF"
+    },
+    {
+      "decision": "lower._filter_key or lower.filter_key()",
+      "id": "packaging._ranges:filter_by_ranges@L553d2:T-",
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew.",
+      "vector": "T-"
+    },
+    {
+      "decision": "upper._filter_key or upper.filter_key()",
+      "id": "packaging._ranges:filter_by_ranges@L558d4:FF",
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew.",
+      "vector": "FF"
+    },
+    {
+      "decision": "upper._filter_key or upper.filter_key()",
+      "id": "packaging._ranges:filter_by_ranges@L558d4:T-",
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew.",
+      "vector": "T-"
+    },
+    {
+      "decision": "key is None",
+      "id": "packaging._ranges:filter_by_ranges@L571d6:F",
+      "reason": "The recorded API never passes key= to filter, so key is always None.",
+      "vector": "F"
+    },
+    {
+      "decision": "parsed._key_cache or parsed._key",
+      "id": "packaging._ranges:filter_by_ranges@L580d12:FF",
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew.",
+      "vector": "FF"
+    },
+    {
+      "decision": "parsed._key_cache or parsed._key",
+      "id": "packaging._ranges:filter_by_ranges@L580d12:T-",
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew.",
+      "vector": "T-"
+    },
+    {
+      "decision": "parsed._key_cache or parsed._key",
+      "id": "packaging._ranges:filter_by_ranges@L582d14:FF",
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew.",
+      "vector": "FF"
+    },
+    {
+      "decision": "parsed._key_cache or parsed._key",
+      "id": "packaging._ranges:filter_by_ranges@L586d17:FF",
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew.",
+      "vector": "FF"
+    },
+    {
+      "decision": "parsed._key_cache or parsed._key",
+      "id": "packaging._ranges:filter_by_ranges@L586d17:T-",
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew.",
+      "vector": "T-"
+    },
+    {
+      "decision": "region and matches_bounds_only(region, parsed)",
+      "id": "packaging._ranges:filter_by_ranges@L599d21:TF",
+      "reason": "region is passed only by packaging.ranges (the public ranges module), which is not ported; every measured caller leaves it empty.",
+      "vector": "TF"
+    },
+    {
+      "decision": "region and matches_bounds_only(region, parsed)",
+      "id": "packaging._ranges:filter_by_ranges@L599d21:TT",
+      "reason": "region is passed only by packaging.ranges (the public ranges module), which is not ported; every measured caller leaves it empty.",
+      "vector": "TT"
+    },
+    {
+      "decision": "version._key_cache or version._key",
+      "id": "packaging._ranges:matches_bounds_only@L783d1:FF",
+      "reason": "index_intervals keeps a plain tuple only for exactly one interval (any other count becomes an IntervalIndex, answered at the top), so the loop runs once, and the cached-key reads see keys that are non-empty tuples or not yet filled.",
+      "vector": "FF"
+    },
+    {
+      "decision": "lower._filter_key or lower.filter_key()",
+      "id": "packaging._ranges:matches_bounds_only@L785d3:FF",
+      "reason": "index_intervals keeps a plain tuple only for exactly one interval (any other count becomes an IntervalIndex, answered at the top), so the loop runs once, and the cached-key reads see keys that are non-empty tuples or not yet filled.",
+      "vector": "FF"
+    },
+    {
+      "decision": "upper._filter_key or upper.filter_key()",
+      "id": "packaging._ranges:matches_bounds_only@L787d5:FF",
+      "reason": "index_intervals keeps a plain tuple only for exactly one interval (any other count becomes an IntervalIndex, answered at the top), so the loop runs once, and the cached-key reads see keys that are non-empty tuples or not yet filled.",
+      "vector": "FF"
+    },
+    {
+      "decision": "not upper.inclusive and isinstance(upper_version, Version) and (upper_version <= MIN_VERSION)",
+      "id": "packaging._ranges:range_is_empty@L462d2:FF-",
+      "reason": "With no lower bound the upper bound is exclusive only for '<V' or '!=V', whose upper version is the Version V itself, never a boundary, so isinstance is never false here.",
+      "vector": "FF-"
+    },
+    {
+      "decision": "lower.inclusive and upper.inclusive",
+      "id": "packaging._ranges:range_is_empty@L482d9:F-",
+      "reason": "Both keys are cached here only when both versions were compared earlier in the same call; in the recorded calls that happened only for an inclusive lower bound with an exclusive upper one. Two calls added to reach the other combinations did not: the probe of about 30,000 generated set and item pairs that suggested them had computed the keys itself.",
+      "vector": "F-"
+    },
+    {
+      "decision": "lower.inclusive and upper.inclusive",
+      "id": "packaging._ranges:range_is_empty@L482d9:TT",
+      "reason": "Both keys are cached here only when both versions were compared earlier in the same call; in the recorded calls that happened only for an inclusive lower bound with an exclusive upper one. Two calls added to reach the other combinations did not: the probe of about 30,000 generated set and item pairs that suggested them had computed the keys itself.",
+      "vector": "TT"
+    },
+    {
+      "decision": "op == '!='",
+      "id": "packaging._ranges:standard_ranges@L735d11:F",
+      "reason": "The final raise is packaging's own '# pragma: no cover': the operators reaching standard_ranges are exactly the ones handled above it.",
+      "vector": "F"
+    },
+    {
+      "decision": "isinstance(other, str)",
+      "id": "packaging.specifiers:Specifier.__eq__@L661d0:T",
+      "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes.",
+      "vector": "T"
+    },
+    {
+      "decision": "not isinstance(other, self.__class__)",
+      "id": "packaging.specifiers:Specifier.__eq__@L666d1:F",
+      "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes.",
+      "vector": "F"
+    },
+    {
+      "decision": "(canonical := self._canonical_spec_cache) is None",
+      "id": "packaging.specifiers:Specifier.__eq__@L669d2:T",
+      "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes.",
+      "vector": "T"
+    },
+    {
+      "decision": "(other_canonical := other._canonical_spec_cache) is None",
+      "id": "packaging.specifiers:Specifier.__eq__@L671d3:T",
+      "reason": "Only SpecifierSet's de-duplication compares specifiers, two Specifier objects whose hashes (and so canonical caches) are already filled; comparing with a string or another type, and the cold-cache reads, serve direct comparisons, which the recorded API never makes.",
+      "vector": "T"
+    },
+    {
+      "decision": "(canonical := self._canonical_spec_cache) is None",
+      "id": "packaging.specifiers:Specifier.__hash__@L638d0:F",
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs.",
+      "vector": "F"
+    },
+    {
+      "decision": "cached is not None",
+      "id": "packaging.specifiers:Specifier._canonical_spec@L618d0:T",
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs.",
+      "vector": "T"
+    },
+    {
+      "decision": "spec_version is not None",
+      "id": "packaging.specifiers:Specifier._require_spec_version@L470d0:F",
+      "reason": "No specifier text reaches the failed assertion: for every operator but ===, text the specifier pattern accepts also parses as a Version, or has a number over Python's 4,300-digit limit, where Version() raises ValueError first. Probing every operator with ASCII, Arabic-Indic and fullwidth digits and over-long numbers on the original raised no AssertionError.",
+      "vector": "F"
+    },
+    {
+      "decision": "ranges is None",
+      "id": "packaging.specifiers:Specifier._to_intervals@L476d0:F",
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs.",
+      "vector": "F"
+    },
+    {
+      "decision": "op == '==='",
+      "id": "packaging.specifiers:Specifier._to_intervals@L480d1:T",
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs.",
+      "vector": "T"
+    },
+    {
+      "decision": "isinstance(ranges, IntervalIndex)",
+      "id": "packaging.specifiers:Specifier._to_intervals@L484d2:T",
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs.",
+      "vector": "T"
+    },
+    {
+      "decision": "isinstance(ranges, IntervalIndex)",
+      "id": "packaging.specifiers:Specifier._to_ranges@L489d0:T",
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs.",
+      "vector": "T"
+    },
+    {
+      "decision": "key is None",
+      "id": "packaging.specifiers:Specifier.filter@L816d3:F",
+      "reason": "The recorded API never passes key= to filter, so key is always None.",
+      "vector": "F"
+    },
+    {
+      "decision": "isinstance(s, Specifier)",
+      "id": "packaging.specifiers:SpecifierSet.__init__@L911d2:T",
+      "reason": "JSON carries no Specifier objects, so the wrappers always pass text, never a Specifier.",
+      "vector": "T"
+    },
+    {
+      "decision": "self._ranges is not None",
+      "id": "packaging.specifiers:SpecifierSet._get_ranges@L1162d0:T",
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs.",
+      "vector": "T"
+    },
+    {
+      "decision": "bounds is None",
+      "id": "packaging.specifiers:SpecifierSet.contains@L1408d5:F",
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs.",
+      "vector": "F"
+    },
+    {
+      "decision": "key is None",
+      "id": "packaging.specifiers:SpecifierSet.filter@L1515d4:F",
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs.",
+      "vector": "F"
+    },
+    {
+      "decision": "ranges is None",
+      "id": "packaging.specifiers:SpecifierSet.filter@L1522d5:F",
+      "reason": "Each recorded call builds its Specifier, SpecifierSet and Version objects anew and asks each one once, and every caller reads this cache itself before calling, so the warm-cache side never runs.",
+      "vector": "F"
+    },
+    {
+      "decision": "key is None",
+      "id": "packaging.specifiers:_apply_prereleases_filter@L840d3:F",
+      "reason": "The recorded API never passes key= to filter, so key is always None.",
+      "vector": "F"
+    },
+    {
+      "decision": "specifier._spec_version or specifier._require_spec_version()",
+      "id": "packaging.specifiers:_fast_match@L104d1:FF",
+      "reason": "_require_spec_version returns a Version (always true) or raises, so the decision is never false through its second condition.",
+      "vector": "FF"
+    },
+    {
+      "decision": "parsed._key_cache or parsed._key",
+      "id": "packaging.specifiers:_fast_match@L106d2:FF",
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew.",
+      "vector": "FF"
+    },
+    {
+      "decision": "spec_v._key_cache or spec_v._key",
+      "id": "packaging.specifiers:_fast_match@L107d3:FF",
+      "reason": "A Version's _key (and a bound's filter_key()) is a non-empty tuple, so it is never false, and the cache beside it is empty on the first read in a call, as every call builds its objects anew.",
+      "vector": "FF"
+    },
+    {
+      "decision": "key is None",
+      "id": "packaging.specifiers:_pep440_filter_prereleases@L1542d0:F",
+      "reason": "The recorded API never passes key= to filter, so key is always None.",
+      "vector": "F"
+    },
+    {
+      "decision": "not isinstance(other, _BaseVersion)",
+      "id": "packaging.version:Version.__eq__@L706d3:T",
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+      "vector": "T"
+    },
+    {
+      "decision": "not isinstance(other, _BaseVersion)",
+      "id": "packaging.version:Version.__gt__@L760d3:T",
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+      "vector": "T"
+    },
+    {
+      "decision": "isinstance(other, Version)",
+      "id": "packaging.version:Version.__le__@L658d0:F",
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+      "vector": "F"
+    },
+    {
+      "decision": "not isinstance(other, _BaseVersion)",
+      "id": "packaging.version:Version.__le__@L679d3:F",
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+      "vector": "F"
+    },
+    {
+      "decision": "not isinstance(other, _BaseVersion)",
+      "id": "packaging.version:Version.__le__@L679d3:T",
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+      "vector": "T"
+    },
+    {
+      "decision": "not isinstance(other, _BaseVersion)",
+      "id": "packaging.version:Version.__lt__@L652d3:T",
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+      "vector": "T"
+    },
+    {
+      "decision": "not isinstance(other, _BaseVersion)",
+      "id": "packaging.version:Version.__ne__@L787d3:T",
+      "reason": "packaging compares a Version only with another Version on these paths, so the paths for other _BaseVersion types and foreign types never run.",
+      "vector": "T"
+    },
+    {
+      "decision": "epoch is _UNSET",
+      "id": "packaging.version:Version.__replace__@L568d0:F",
+      "reason": "Unreachable through the recorded API: packaging's range code calls __replace__ only to change a part (the next dev, post or pre number, a shorter release, a dropped local label), so the no-change return and the validators' other outcomes never run.",
+      "vector": "F"
+    },
+    {
+      "decision": "pre is not None",
+      "id": "packaging.version:Version.from_parts@L512d0:T",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "T"
+    },
+    {
+      "decision": "post is not None",
+      "id": "packaging.version:Version.from_parts@L513d1:T",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "T"
+    },
+    {
+      "decision": "dev is not None",
+      "id": "packaging.version:Version.from_parts@L514d2:F",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "F"
+    },
+    {
+      "decision": "local is not None",
+      "id": "packaging.version:Version.from_parts@L515d3:T",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "T"
+    },
+    {
+      "decision": "len(self.release) >= 1",
+      "id": "packaging.version:Version.major@L1084d0:F",
+      "reason": "A Version's release always holds at least one number, so the length test is never false.",
+      "vector": "F"
+    },
+    {
+      "decision": "number or 0",
+      "id": "packaging.version:_parse_letter_version@L1155d1:FT",
+      "reason": "The second operand of 'number or 0' is the literal 0, which is never true.",
+      "vector": "FT"
+    },
+    {
+      "decision": "value is None",
+      "id": "packaging.version:_validate_dev@L328d0:T",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "T"
+    },
+    {
+      "decision": "isinstance(value, int) and value >= 0",
+      "id": "packaging.version:_validate_dev@L330d1:F-",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "F-"
+    },
+    {
+      "decision": "isinstance(value, int) and value >= 0",
+      "id": "packaging.version:_validate_dev@L330d1:TF",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "TF"
+    },
+    {
+      "decision": "value or 0",
+      "id": "packaging.version:_validate_epoch@L280d0:FT",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "FT"
+    },
+    {
+      "decision": "isinstance(epoch, int) and epoch >= 0",
+      "id": "packaging.version:_validate_epoch@L281d1:F-",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "F-"
+    },
+    {
+      "decision": "isinstance(epoch, int) and epoch >= 0",
+      "id": "packaging.version:_validate_epoch@L281d1:TF",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "TF"
+    },
+    {
+      "decision": "value is None",
+      "id": "packaging.version:_validate_local@L337d0:F",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "F"
+    },
+    {
+      "decision": "isinstance(value, str) and _LOCAL_PATTERN.fullmatch(value)",
+      "id": "packaging.version:_validate_local@L339d1:F-",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "F-"
+    },
+    {
+      "decision": "isinstance(value, str) and _LOCAL_PATTERN.fullmatch(value)",
+      "id": "packaging.version:_validate_local@L339d1:TF",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "TF"
+    },
+    {
+      "decision": "isinstance(value, str) and _LOCAL_PATTERN.fullmatch(value)",
+      "id": "packaging.version:_validate_local@L339d1:TT",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "TT"
+    },
+    {
+      "decision": "isinstance(value, int) and value >= 0",
+      "id": "packaging.version:_validate_post@L321d1:F-",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "F-"
+    },
+    {
+      "decision": "isinstance(value, int) and value >= 0",
+      "id": "packaging.version:_validate_post@L321d1:TF",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "TF"
+    },
+    {
+      "decision": "value is None",
+      "id": "packaging.version:_validate_pre@L301d0:T",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "T"
+    },
+    {
+      "decision": "isinstance(value, tuple) and len(value) == 2",
+      "id": "packaging.version:_validate_pre@L303d1:F-",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "F-"
+    },
+    {
+      "decision": "isinstance(value, tuple) and len(value) == 2",
+      "id": "packaging.version:_validate_pre@L303d1:TF",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "TF"
+    },
+    {
+      "decision": "isinstance(letter, str) and (normalized := normalize_pre(letter)) in {'a', 'b', 'rc'} and isinstance(number, int) and (number >= 0)",
+      "id": "packaging.version:_validate_pre@L307d2:F---",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "F---"
+    },
+    {
+      "decision": "isinstance(letter, str) and (normalized := normalize_pre(letter)) in {'a', 'b', 'rc'} and isinstance(number, int) and (number >= 0)",
+      "id": "packaging.version:_validate_pre@L307d2:TF--",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "TF--"
+    },
+    {
+      "decision": "isinstance(letter, str) and (normalized := normalize_pre(letter)) in {'a', 'b', 'rc'} and isinstance(number, int) and (number >= 0)",
+      "id": "packaging.version:_validate_pre@L307d2:TTF-",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "TTF-"
+    },
+    {
+      "decision": "isinstance(letter, str) and (normalized := normalize_pre(letter)) in {'a', 'b', 'rc'} and isinstance(number, int) and (number >= 0)",
+      "id": "packaging.version:_validate_pre@L307d2:TTTF",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "TTTF"
+    },
+    {
+      "decision": "value is None",
+      "id": "packaging.version:_validate_release@L288d0:T",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "T"
+    },
+    {
+      "decision": "isinstance(release, tuple) and release",
+      "id": "packaging.version:_validate_release@L290d1:F-",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "F-"
+    },
+    {
+      "decision": "isinstance(release, tuple) and release",
+      "id": "packaging.version:_validate_release@L290d1:TF",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "TF"
+    },
+    {
+      "decision": "not isinstance(i, int) or i < 0",
+      "id": "packaging.version:_validate_release@L292d2:F-",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "F-"
+    },
+    {
+      "decision": "not isinstance(i, int) or i < 0",
+      "id": "packaging.version:_validate_release@L292d2:TT",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have.",
+      "vector": "TT"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "loops": [
+    {
+      "classes": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "many": true
+      },
+      "entries": 6386,
+      "id": "packaging._ranges:filter_by_ranges@L570",
+      "infeasible": {},
+      "kind": "for",
+      "line": 570,
+      "max": 840
+    },
+    {
+      "classes": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "many": true
+      },
+      "entries": 6099,
+      "id": "packaging._ranges:intersect_ranges@L494",
+      "infeasible": {},
+      "kind": "while",
+      "line": 494,
+      "max": 65
+    },
+    {
+      "classes": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "many": true
+      },
+      "entries": 4784,
+      "id": "packaging._ranges:intersect_specifier_bounds@L764",
+      "infeasible": {},
+      "kind": "for",
+      "line": 764,
+      "max": 63
+    },
+    {
+      "classes": {
+        "0": false,
+        "1": true,
+        "2": false,
+        "many": false
+      },
+      "entries": 6784,
+      "id": "packaging._ranges:matches_bounds_only@L784",
+      "infeasible": {},
+      "kind": "for",
+      "line": 784,
+      "max": 1
+    },
+    {
+      "classes": {
+        "0": false,
+        "1": true,
+        "2": true,
+        "many": true
+      },
+      "entries": 20858,
+      "id": "packaging.specifiers:SpecifierSet.contains@L1413",
+      "infeasible": {},
+      "kind": "for",
+      "line": 1413,
+      "max": 5
+    },
+    {
+      "classes": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "many": true
+      },
+      "entries": 1963,
+      "id": "packaging.specifiers:_pep440_filter_prereleases@L1541",
+      "infeasible": {},
+      "kind": "for",
+      "line": 1541,
+      "max": 37
+    },
+    {
+      "classes": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "many": true
+      },
+      "entries": 2238,
+      "id": "packaging.version:Version._trim_release@L1124",
+      "infeasible": {},
+      "kind": "while",
+      "line": 1124,
+      "max": 3
+    },
+    {
+      "classes": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "many": true
+      },
+      "entries": 227702,
+      "id": "packaging.version:_cmpkey@L1239",
+      "infeasible": {},
+      "kind": "while",
+      "line": 1239,
+      "max": 3
+    },
+    {
+      "classes": {
+        "0": false,
+        "1": true,
+        "2": true,
+        "many": true
+      },
+      "entries": 15208,
+      "id": "packaging.version:_validate_release@L291",
+      "infeasible": {},
+      "kind": "for",
+      "line": 291,
+      "max": 7
+    }
+  ],
+  "unreached": [
+    {
+      "id": "packaging._ranges:matches_bounds_only@L784:0",
+      "iterations": "0",
+      "loop": "packaging._ranges:matches_bounds_only@L784",
+      "reason": "index_intervals keeps a plain tuple only for exactly one interval (any other count becomes an IntervalIndex, answered at the top), so the loop runs once, and the cached-key reads see keys that are non-empty tuples or not yet filled."
+    },
+    {
+      "id": "packaging._ranges:matches_bounds_only@L784:2",
+      "iterations": "2",
+      "loop": "packaging._ranges:matches_bounds_only@L784",
+      "reason": "index_intervals keeps a plain tuple only for exactly one interval (any other count becomes an IntervalIndex, answered at the top), so the loop runs once, and the cached-key reads see keys that are non-empty tuples or not yet filled."
+    },
+    {
+      "id": "packaging._ranges:matches_bounds_only@L784:many",
+      "iterations": "many",
+      "loop": "packaging._ranges:matches_bounds_only@L784",
+      "reason": "index_intervals keeps a plain tuple only for exactly one interval (any other count becomes an IntervalIndex, answered at the top), so the loop runs once, and the cached-key reads see keys that are non-empty tuples or not yet filled."
+    },
+    {
+      "id": "packaging.specifiers:SpecifierSet.contains@L1413:0",
+      "iterations": "0",
+      "loop": "packaging.specifiers:SpecifierSet.contains@L1413",
+      "reason": "The loop runs only when the set has specifiers (the guard above it checks self._specs), so zero iterations are infeasible."
+    },
+    {
+      "id": "packaging.version:_validate_release@L291:0",
+      "iterations": "0",
+      "loop": "packaging.version:_validate_release@L291",
+      "reason": "Unreachable through the recorded API: the _validate_ helpers run only inside Version.from_parts and Version.__replace__, which packaging's own range code calls with values it computed from a parsed version (non-negative ints, a non-empty release, local None), so the paths that reject or pass through other values serve direct callers of those two public methods, which the port does not have."
+    }
+  ]
+}
