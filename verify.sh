@@ -3,7 +3,7 @@
 #
 #   ./verify.sh          run the unit tests, replay every tape (cargo test), and check
 #                        each tape's SHA-256 and call count against verification.json
-#   ./verify.sh --full   also re-record the four tapes from packaging 26.4 in a fresh
+#   ./verify.sh --full   also re-record the five tapes from packaging 26.4 in a fresh
 #                        environment, require them to be identical byte for byte, report
 #                        packaging's branch coverage while they ran, and run the fault check
 #
@@ -48,8 +48,9 @@ git -c advice.detachedHead=false clone -q --depth 1 --branch 26.4 https://github
 "$py" fuzz/gen_random.py "$work/random-plan.jsonl" 10000 20261203
 "$py" fuzz/edge_cases.py "$work/edge-plan.jsonl"
 "$py" fuzz/gen_random.py "$work/holdout-plan.jsonl" 20000 7
+"$py" fuzz/kill_cases.py "$work/kill-plan.jsonl"
 
-for t in suite random edge holdout; do
+for t in suite random edge holdout kill; do
     "$py" fuzz/record.py "$work/$t-plan.jsonl" "$work/$t.jsonl" --coverage
     if cmp -s "$work/$t.jsonl" "shadow/$t.jsonl"; then
         echo "$t: re-recorded tape is identical to shadow/$t.jsonl"
@@ -60,6 +61,6 @@ for t in suite random edge holdout; do
 done
 
 python3 fuzz/coverage_summary.py "$work/suite.coverage.json" "$work/random.coverage.json" \
-    "$work/edge.coverage.json" "$work/holdout.coverage.json"
+    "$work/edge.coverage.json" "$work/holdout.coverage.json" "$work/kill.coverage.json"
 
 python3 fuzz/faults.py

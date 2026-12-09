@@ -43,6 +43,7 @@ pgchangeling replay shadow/suite.jsonl -- target/release/pgchangeling-adapter
 | `shadow/random.jsonl` | 10,000 of 10,000 |
 | `shadow/edge.jsonl` | 31,767 of 31,767 |
 | `shadow/holdout.jsonl` | 20,000 of 20,000 |
+| `shadow/kill.jsonl` | 48,444 of 48,444 |
 
 Every tape matches in full today, and a change must keep it that way.
 

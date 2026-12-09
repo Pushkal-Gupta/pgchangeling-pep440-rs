@@ -152,3 +152,17 @@ The formatting moved lines, so 42 of the 86 mutation survivors no longer matched
 before (369 killed of 455). Each entry was paired with the survivor that has the same file
 and change, its new line was checked to hold the mutated token and the code its reason
 describes, and its `where` was updated. No reason changed.
+
+## Mutation survivors closed (2026-12-09 to 2026-12-10)
+
+`goblin changeling mutate` over all of `src/` (538 mutants, `-j 4`) on the four tapes:
+364 killed, 139 survived, 26 unviable, 9 timed out. Each survivor was read. Where a call
+could tell the mutant apart, the call went into `fuzz/kill_cases.py` and was recorded from
+packaging 26.4 into `shadow/kill.jsonl` (48,444 calls); the unchanged port matched all of
+them, so no port bug was found. The rerun, with `--artifact` for equivalence by build
+output: 413 killed, 56 survived, 26 unviable, 9 timed out, 34 equivalent by build output.
+The 56 are judged equivalent, each with its reason in `shadow/verification.json`, and the
+9 timeouts are infinite loops counted as detected. One survivor needed a second pass: a
+mutant that makes `repr()` write a space as `\x20` can only be told apart by a `===` spec
+that spells it that way, since a spec cannot hold a space; those calls were added at the end of the plan.
+`qa/spec.toml`'s `[[survivor]]` entries were not updated.

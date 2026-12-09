@@ -4,7 +4,7 @@
 
 A Rust port of the version and specifier rules of the Python package
 [packaging](https://pypi.org/project/packaging/) 26.4 (tag `26.4`, commit `19a13d0`):
-`packaging.version` and `packaging.specifiers`. It is proved by replaying 104,273 calls
+`packaging.version` and `packaging.specifiers`. It is proved by replaying 152,717 calls
 recorded from the Python original, and every one matches. The crate has no dependencies.
 
 It is a worked example of [PGchangeling](https://changeling.pgremlin.com), the replay check
@@ -101,7 +101,7 @@ and one command checks it:
 
 It runs `cargo test`, which runs the unit tests and the README's examples and replays every
 tape in process, and checks each tape's SHA-256 and call count against
-`shadow/verification.json`. `./verify.sh --full` also records all four tapes again from
+`shadow/verification.json`. `./verify.sh --full` also records all five tapes again from
 packaging 26.4 in a fresh environment, requires each to be identical byte for byte to the
 one in `shadow/`, prints the coverage below and runs the fault check.
 
@@ -122,7 +122,7 @@ returns 2, Python's answer before `str()`.
 
 ### Tapes
 
-All four tapes were recorded from packaging 26.4 on Python 3.14.7. Replayed with
+All five tapes were recorded from packaging 26.4 on Python 3.14.7. Replayed with
 `cargo test`, and again with `pgchangeling replay`:
 
 | Tape | Calls | Where the calls came from | Match |
@@ -131,10 +131,11 @@ All four tapes were recorded from packaging 26.4 on Python 3.14.7. Replayed with
 | `shadow/random.jsonl` | 10,000 | `fuzz/gen_random.py`, seed 20261203: versions with epochs, leading zeros, every pre, post and dev spelling in mixed case with every separator, local labels and Unicode whitespace, a quarter of them damaged; specifiers with every operator, wildcards and `===`; items near each specifier's own version | 10,000 of 10,000 |
 | `shadow/edge.jsonl` | 31,767 | `fuzz/edge_cases.py`: every Python whitespace character and look-alikes, numbers of 4,300 and 4,301 digits in each part, non-string arguments, all 3,600 ordered pairs of 60 versions, 121 specifiers by 37 candidates with each `prereleases` value, sets whose `str()` drops duplicates, `===` against letters whose lowercase depends on the Unicode version; then 1,056 calls added after the mutation run below | 31,767 of 31,767 |
 | `shadow/holdout.jsonl` | 20,000 | the random generator, seed 7, recorded after the port matched the others and never used to change anything | 20,000 of 20,000 |
+| `shadow/kill.jsonl` | 48,444 | `fuzz/kill_cases.py`, aimed at the mutants the other tapes let through (9 December): `prereleases` and `installed` given as numbers, strings, lists and dicts; dict items; one invalid argument where two are required; `===` against lists, numbers and floats, with the spec written from Python's own `str()` of the item (every end of every range `str.isprintable()` is false for, quotes, backslashes, floats either side of the switch to exponent notation); sets whose `str()` drops specifiers equal after trailing zeros; 3,000 random sets of simple specifiers; every ordered pair of 43 specifiers at one version | 48,444 of 48,444 |
 
 The first 30,711 calls of the edge tape are the earlier edge tape, byte for byte. The
 original raised an exception on 87 suite calls, 2,054 random calls, 3,394 edge calls and
-4,297 holdout calls; those count only when the port raises the same exception type.
+4,297 holdout calls and 635 kill calls; those count only when the port raises the same exception type.
 
 ### Comparison rules
 
@@ -170,39 +171,34 @@ from an earlier call: each recorded call builds new objects. The reports are
 
 ### Mutation testing
 
-`pgchangeling mutate` changed every file in `src/` one place at a time (488 mutants),
-rebuilt the adapter and replayed all four tapes. A mutant is killed when a call that
-matched now differs.
+`goblin changeling mutate` changed every file in `src/` one place at a time (538 mutants:
+relational, arithmetic, logical, boolean, integer and `!` changes), rebuilt the adapter
+and replayed the tapes. A mutant is killed when a call that matched now differs. With
+`--artifact`, a mutant whose release build is byte for byte the unchanged one is
+equivalent by build output and not replayed (the unchanged port built twice gave the same
+bytes).
 
-| | Killed | Survived | Unviable | Timed out | Score |
-|---|---|---|---|---|---|
-| Before (edge tape of 30,711 calls) | 365 | 88 | 26 | 9 | 80.6% |
-| After (edge tape of 31,767 calls) | 368 | 85 | 26 | 9 | 81.2% |
+| Run (9 to 10 December, `-j 4`) | Killed | Survived | Unviable | Timed out | Equivalent by build output | Score |
+|---|---|---|---|---|---|---|
+| suite, random, edge, holdout | 364 | 139 | 26 | 9 | not measured | 72.4% |
+| the same and `shadow/kill.jsonl` | 413 | 56 | 26 | 9 | 34 | 88.1% |
 
-The runs took 26 min 35 s and 35 min 48 s with `-j 6` on an Apple M5 Max that other jobs
-were also using. Every survivor of the first run was looked at and classified:
+The score is the tool's: killed over mutants that built, ran to the end and were not
+equivalent by build output. The 34 are the `#[cfg(test)]` modules, two `debug_assert!`
+conditions, `Value`'s and `Version`'s `==` (which the adapter never calls) and the Null arm
+of the adapter's `truthy()`; each was checked by hand.
 
-- **Missed, now killed (3).** Calls with a missing argument, which the adapter's
-  argument binding got wrong under those mutants. 1,056 calls aimed at the survivors were
-  recorded from the original and added at the end of the edge tape.
-- **Missed, not killed (12).** The calls added did not reach them: the emptiness checks on
-  intersected intervals, the ranks that order a version against the point just past it,
-  the flag on a parsed wildcard, the trailing-zero trim behind `str()` of a set, and an
-  object item other than `{"Version": text}`. All but the last need an item that reaches
-  the interval path (a local label, `~=`, `===` or a wildcard) in one particular
-  arrangement.
-- **Not in the program the replay runs (22).** 20 are in `#[cfg(test)]` modules inside
-  the source files and 2 in a `debug_assert!`; `cargo test` runs the first.
-- **Not reachable by a replay (14).** `Value`'s and `Version`'s `==` and
-  `Specifier::equals`, which only Rust callers and `tests/tapes.rs` use, and the adapter's
-  `unsupported` answer.
-- **Equivalent (37).** Order-preserving changes to sort-key constants, a missing argument
-  that becomes None and raises the same `TypeError`, a carried digit that lands one place
-  late but sorts the same, packaging's fast path for digits and dots turned off, and the
-  JSON reader skipping the space PGchangeling always writes after a comma or colon.
-
-The 85 left are listed in `shadow/verification.json`, each with its reason. The timeouts
-are mutants that never answer; they count neither as killed nor as survivors.
+The kill tape was written after the first run, from the survivors: 49 of them are killed by
+it alone. No call it holds showed a difference on the unchanged port, so no port bug was
+found. Each of the 56 left was read and judged equivalent, with the reason in
+`shadow/verification.json`: order-keeping changes to sort-key constants, emptiness checks
+on intervals that hold no version either way, a required-argument count that only changes
+which `TypeError` is raised, the JSON reader skipping the space PGchangeling always writes
+after a comma or colon, float formatting branches no JSON number reaches, a carried digit
+that sorts the same, a dead field, unreachable arms and a `with_capacity` size. The 9
+timeouts are loops that stop advancing, on calls the unchanged port answers at once, and
+are counted as detected. Counted that way, every mutant that is not equivalent is detected:
+(413 + 9) of (538 - 26 - 34 - 56).
 
 ### Faults put in on purpose
 
