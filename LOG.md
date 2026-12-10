@@ -180,3 +180,68 @@ reviewed score is (413 + 9) / (538 - 26 - 34 - 52) = 422 / 426. The README check
 22 stale or missing claims (a stale `unsupported` limitation, a stale survivor count, the
 names not ported and the API line); the README was corrected. No source changed; the
 version is 0.1.2 because the README is part of the crate.
+
+## The operations no function called, and release 0.1.3 (2026-12-10 to 2026-12-11)
+
+Seventeen branches of packaging that the port implements were run by no tape, because no
+function of `fuzz/pep440.py` called them: `Version.__le__` and `__ge__` with another
+`Version` and with another type, `Version.__hash__` on a new and on a hashed version, and
+`Specifier.__eq__` with a string, with another type and with a `Specifier` whose
+canonical form is not yet cached. `fuzz/pep440.py` gained four functions for them:
+
+- `specifier_eq(spec, other)`: `Specifier(spec) == other`. `other` is a string (parsed
+  as a specifier; text that is not one is unequal), `{"Specifier": text}`,
+  `{"Version": text}` or any other value, which is unequal.
+- `version_le(a, b)` and `version_ge(a, b)`: `[Version(a) <= b, b <= Version(a)]` and the
+  same with `>=`, so each also runs with both sort keys already cached. `b` is
+  `{"Version": text}`; anything else is Python's `TypeError`.
+- `version_hash(a, b)`: never the hash, whose value differs between Python and Rust, but
+  whether hashing `Version(a)` twice gives the same value, whether the two versions are
+  equal, and, when they are, whether their hashes agree (null when they are unequal, since
+  unequal versions may share a hash).
+
+`fuzz/ops_cases.py` plans the ops tape: every ordered pair of 34 specifiers, as text and
+as a `Specifier`, and 29 operands that are not specifiers; every ordered pair of 44
+versions (epochs, pre, post and dev releases, local labels, other spellings of one
+version) through `<=` and `>=`; `hash()` over every ordered pair of 35 versions, many
+equal under another spelling or with numbers past 64 bits; arguments that are not
+versions or specifiers; and, after the first mutation run, each function with missing,
+extra and keyword arguments. Recorded from packaging 26.4 on Python 3.14.7, it holds
+7,757 calls. Before the adapter knew the functions, `cargo test --test tapes` failed on
+all 7,721 calls the tape then held (each answered `unsupported`); after, every call
+matched on its first replay, the 36 added later included. No divergence was found, so no library source changed.
+
+`./verify.sh --full` recorded the suite, random, edge, holdout and kill tapes again
+through the extended `fuzz/pep440.py` and each came back byte for byte, as did the ops
+tape. Branches run: 364 of 552 in the measured modules of the original (347 before),
+364 of 394 in ported code. Of the 30 branches of ported code still missed, each is
+unreachable through the adapter, with its reason in `shadow/verification.json`;
+`Specifier.__hash__` with a cached canonical form (`specifiers.py` 638 to 640) is the
+nearest, and needs a hash after a comparison, which no function does.
+
+The fresh-input stage (`pgchangeling fresh` with the spec in pgchangeling's
+`examples/fresh/pep440.py`, which gained the four functions) matched 4,258,006 of
+4,258,006 calls. The fault check: the ops tape catches the local-label fault (24 calls),
+and the kill tape the `>V` fault (1 call).
+
+Mutation over all of `src/` (576 mutants, `-j 6`): 447 killed and 61 survived on the
+first ops tape. Six new survivors were the new functions' required-argument count: raised
+to three it changes nothing, but lowered to one it turns a missing argument into None,
+which a call can tell apart. The 36 argument calls were added to the ops
+tape and the run repeated: 450 killed, 58 survived, 26 unviable, 9 timed out, 33
+equivalent by build output (88.6%). The ops tape kills 165, among them
+`Specifier::equals` and `Version`'s `==`, which no tape reached before. The blind review
+of the 58 agreed with every claim; the reviewed score is 459 of 463 (99.1%). An earlier
+attempt at the second run stopped on an assertion: the fault check, run at the same time,
+had changed a source file the mutation run reads, so the run was started again with the
+tree left alone.
+
+The version is 0.1.3. 0.1.2 passed the gate on 10 December but was never published or
+tagged; the crate ships `src/adapter.rs` (a public module) and the README, and both
+changed, so the crate 0.1.2 named would no longer be the tree its gate verdict was for.
+
+The release gate (`goblin changeling release-check --record`, 11 December) allowed 0.1.3:
+manifest, fresh differential (4,258,006 of 4,258,006 calls on a new seed), blind review
+(58 of 58 agree), API coverage (the report is unchanged: 39 of 64) and README check all
+pass. Its verdict is in `shadow/ledger.jsonl`; the release entry waits for
+`cargo publish`.

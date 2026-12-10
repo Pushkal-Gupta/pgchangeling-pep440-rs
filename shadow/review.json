@@ -1,8 +1,8 @@
 {
   "review": {
-    "tool": "pgchangeling review",
+    "tool": "changeling review",
     "blind": "the review saw each survivor's place and change, never its reason",
-    "source_sha256": "50e572c7cf0ab0b851e91d02c52c7b2194e47ea9ad3351ec7838a4467db399e6",
+    "source_sha256": "71565403655da4b89c473c34fbd76917a88c7d015a1ca034f23a74e7eaba555d",
     "files": [
       "src/adapter.rs",
       "src/bin/pgchangeling-adapter.rs",
@@ -21,37 +21,38 @@
     "probes": {
       "seed": 0,
       "sent": {
-        "generated": 300,
+        "generated": 5000,
         "compact": 300,
-        "utf-8": 91,
+        "utf-8": 79,
         "compact utf-8": 300,
         "keys reversed": 300
       },
       "answered": {
-        "generated": 300,
+        "generated": 5000,
         "compact": 300,
-        "utf-8": 91,
+        "utf-8": 79,
         "compact utf-8": 300,
         "keys reversed": 300
       }
     },
     "counts": {
-      "equivalent": 52,
+      "equivalent": 54,
       "out of reach": 3,
       "killed by tests": 1
     },
     "stands": {
-      "agrees": 52,
-      "refuted": 4
+      "agrees": 58
     },
     "claims": {
-      "equivalent": 56
+      "equivalent": 54,
+      "out of reach": 3,
+      "in tests": 1
     },
-    "refuted": 4,
-    "equivalence_claims": 56,
-    "equivalence_refuted": 4,
-    "refutation_rate": 0.0714,
-    "reviewed_score": 0.9904,
+    "refuted": 0,
+    "equivalence_claims": 54,
+    "equivalence_refuted": 0,
+    "refutation_rate": 0.0,
+    "reviewed_score": 0.9912,
     "reviewed_score_rule": "killed / (killed + survived - equivalent by review); out of reach and killed by tests or probe stay as not killed",
     "all_reviewed": true
   },
@@ -59,6 +60,7 @@
     {
       "where": "src/adapter.rs:53",
       "change": "'true' -> 'false'",
+      "col": 86,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -68,6 +70,7 @@
     {
       "where": "src/adapter.rs:131",
       "change": "removed '!'",
+      "col": 5,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -77,6 +80,7 @@
     {
       "where": "src/adapter.rs:227",
       "change": "'1' -> '2'",
+      "col": 37,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -86,6 +90,7 @@
     {
       "where": "src/adapter.rs:257",
       "change": "'2' -> '3'",
+      "col": 39,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -95,6 +100,7 @@
     {
       "where": "src/adapter.rs:267",
       "change": "'1' -> '2'",
+      "col": 38,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -104,6 +110,7 @@
     {
       "where": "src/adapter.rs:267",
       "change": "'1' -> '0'",
+      "col": 38,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -113,6 +120,7 @@
     {
       "where": "src/adapter.rs:278",
       "change": "'1' -> '0'",
+      "col": 52,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -122,6 +130,7 @@
     {
       "where": "src/adapter.rs:311",
       "change": "'1' -> '0'",
+      "col": 53,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -129,35 +138,69 @@
       "stands": "agrees"
     },
     {
+      "where": "src/adapter.rs:360",
+      "change": "'2' -> '3'",
+      "col": 46,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: bind() only consults `required` for a parameter index below it; with every parameter already required, a count above the number of parameters changes nothing",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/adapter.rs:383",
+      "change": "'2' -> '3'",
+      "col": 39,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: bind() only consults `required` for a parameter index below it; with every parameter already required, a count above the number of parameters changes nothing",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/adapter.rs:431",
+      "change": "'2' -> '3'",
+      "col": 31,
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: bind() only consults `required` for a parameter index below it; with every parameter already required, a count above the number of parameters changes nothing",
+      "stands": "agrees"
+    },
+    {
       "where": "src/json.rs:108",
       "change": "'1' -> '2'",
+      "col": 49,
       "verdict": "out of reach",
-      "evidence": "compact request {\"fn\":\"pep440:specifier_set_contains\",\"args\":[\"===x\",[\"a\\uab26b\"]],\"kwargs\":{}} answered {\"unsupported\": true}, unchanged port {\"result\": false}",
-      "claim": "equivalent",
-      "why": "equivalent: skips one more byte after a comma in an array; the replay writes each request with Python's json.dumps default separators, so that byte is always a space and the parse is the same (the compact tape lines cargo test reads do fail with it)",
-      "stands": "refuted"
+      "evidence": "compact request {\"fn\":\"pep440:specifier_set_contains\",\"args\":[\">1.0,<1.0.post1\",\"1.0.0\"],\"kwargs\":{\"set_prereleases\":false}} answered {\"unsupported\": true}, unchanged port {\"result\": false}",
+      "claim": "out of reach",
+      "why": "out of reach: skips one more byte after a comma in an array. A request written without that space (compact JSON) makes the mutant answer {\"unsupported\": true} or a TypeError where the unchanged port answers (blind review, 10 December), but the replay writes each request with Python's json.dumps default separators, so that byte is always a space and no replayed call sees the difference. cargo test --test tapes, which parses the compact tape lines, fails on it (measured 10 December).",
+      "stands": "agrees"
     },
     {
       "where": "src/json.rs:132",
       "change": "'1' -> '2'",
+      "col": 31,
       "verdict": "out of reach",
-      "evidence": "compact request {\"fn\":\"pep440:specifier_set_contains\",\"args\":[\"===x\",[\"a\\uab26b\"]],\"kwargs\":{}} answered {\"unsupported\": true}, unchanged port {\"result\": false}",
-      "claim": "equivalent",
-      "why": "equivalent: skips one more byte after a colon in an object; the replay writes each request with Python's json.dumps default separators, so that byte is always a space and the parse is the same (the compact tape lines cargo test reads do fail with it)",
-      "stands": "refuted"
+      "evidence": "compact request {\"fn\":\"pep440:specifier_set_contains\",\"args\":[\">1.0,<1.0.post1\",\"1.0.0\"],\"kwargs\":{\"set_prereleases\":false}} answered {\"unsupported\": true}, unchanged port {\"result\": false}",
+      "claim": "out of reach",
+      "why": "out of reach: skips one more byte after a colon in an object. A request written without that space (compact JSON) makes the mutant answer {\"unsupported\": true} or a TypeError where the unchanged port answers (blind review, 10 December), but the replay writes each request with Python's json.dumps default separators, so that byte is always a space and no replayed call sees the difference. cargo test --test tapes, which parses the compact tape lines, fails on it (measured 10 December).",
+      "stands": "agrees"
     },
     {
       "where": "src/json.rs:137",
       "change": "'1' -> '2'",
+      "col": 49,
       "verdict": "out of reach",
-      "evidence": "compact request {\"fn\":\"pep440:specifier_set_contains\",\"args\":[\"===x\",[\"a\\uab26b\"]],\"kwargs\":{}} answered {\"error\": \"TypeError\"}, unchanged port {\"result\": false}",
-      "claim": "equivalent",
-      "why": "equivalent: skips one more byte after a comma in an object; the replay writes each request with Python's json.dumps default separators, so that byte is always a space and the parse is the same (the compact tape lines cargo test reads do fail with it)",
-      "stands": "refuted"
+      "evidence": "compact request {\"fn\":\"pep440:specifier_set_contains\",\"args\":[\">1.0,<1.0.post1\",\"1.0.0\"],\"kwargs\":{\"set_prereleases\":false}} answered {\"error\": \"TypeError\"}, unchanged port {\"result\": false}",
+      "claim": "out of reach",
+      "why": "out of reach: skips one more byte after a comma in an object. A request written without that space (compact JSON) makes the mutant answer {\"unsupported\": true} or a TypeError where the unchanged port answers (blind review, 10 December), but the replay writes each request with Python's json.dumps default separators, so that byte is always a space and no replayed call sees the difference. cargo test --test tapes, which parses the compact tape lines, fails on it (measured 10 December).",
+      "stands": "agrees"
     },
     {
       "where": "src/json.rs:224",
       "change": "'<' -> '<='",
+      "col": 29,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -167,15 +210,17 @@
     {
       "where": "src/num.rs:56",
       "change": "'0' -> '1'",
+      "col": 31,
       "verdict": "killed by tests",
       "evidence": "cargo test --release --quiet --lib fails: num::tests::order_and_successor | test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s | error: test failed, to rerun pass `--lib`",
-      "claim": "equivalent",
-      "why": "equivalent: the carried 1 lands one place late (01 for 10, 0100 for 1000): a number that sorts strictly between n and n + 1, which no parsed number equals; successors are only range ends, never written out, and no version lies between those two ends either",
-      "stands": "refuted"
+      "claim": "in tests",
+      "why": "killed by the unit tests: num::tests::order_and_successor fails on it (999 + 1 must be 1000; the carried 1 lands one place late, 0100). The blind review of 10 December found no replayed call or generated probe that tells it apart: successors are only range ends, never written out, and no version lies between those two ends",
+      "stands": "agrees"
     },
     {
       "where": "src/pyrepr.rs:204",
       "change": "'0' -> '1'",
+      "col": 10,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -185,6 +230,7 @@
     {
       "where": "src/pyrepr.rs:216",
       "change": "'2' -> '3'",
+      "col": 51,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -194,6 +240,7 @@
     {
       "where": "src/pyrepr.rs:216",
       "change": "'2' -> '1'",
+      "col": 51,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -203,6 +250,7 @@
     {
       "where": "src/pyrepr.rs:233",
       "change": "'<=' -> '<'",
+      "col": 22,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -212,6 +260,7 @@
     {
       "where": "src/pyrepr.rs:253",
       "change": "'>' -> '>='",
+      "col": 21,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -221,6 +270,7 @@
     {
       "where": "src/pyrepr.rs:280",
       "change": "'<' -> '<='",
+      "col": 43,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -230,6 +280,7 @@
     {
       "where": "src/pyrepr.rs:280",
       "change": "'0' -> '1'",
+      "col": 45,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -239,6 +290,7 @@
     {
       "where": "src/ranges.rs:29",
       "change": "'1' -> '2'",
+      "col": 36,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -248,6 +300,7 @@
     {
       "where": "src/ranges.rs:31",
       "change": "'1' -> '2'",
+      "col": 35,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -257,6 +310,7 @@
     {
       "where": "src/ranges.rs:31",
       "change": "'1' -> '0'",
+      "col": 35,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -266,6 +320,7 @@
     {
       "where": "src/ranges.rs:94",
       "change": "'false' -> 'true'",
+      "col": 24,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -275,6 +330,7 @@
     {
       "where": "src/ranges.rs:205",
       "change": "removed '!'",
+      "col": 16,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -284,6 +340,7 @@
     {
       "where": "src/ranges.rs:205",
       "change": "'<=' -> '<'",
+      "col": 63,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -293,6 +350,7 @@
     {
       "where": "src/ranges.rs:210",
       "change": "removed '!'",
+      "col": 24,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -302,6 +360,7 @@
     {
       "where": "src/ranges.rs:212",
       "change": "'<' -> '<='",
+      "col": 29,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -311,6 +370,7 @@
     {
       "where": "src/ranges.rs:216",
       "change": "'&&' -> '||'",
+      "col": 34,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -320,6 +380,7 @@
     {
       "where": "src/ranges.rs:218",
       "change": "'>' -> '>='",
+      "col": 15,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -329,6 +390,7 @@
     {
       "where": "src/ranges.rs:297",
       "change": "'true' -> 'false'",
+      "col": 72,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -338,6 +400,7 @@
     {
       "where": "src/ranges.rs:313",
       "change": "'false' -> 'true'",
+      "col": 37,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -347,6 +410,7 @@
     {
       "where": "src/ranges.rs:324",
       "change": "'<=' -> '<'",
+      "col": 23,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -356,6 +420,7 @@
     {
       "where": "src/specifiers.rs:154",
       "change": "'false' -> 'true'",
+      "col": 45,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -365,6 +430,7 @@
     {
       "where": "src/specifiers.rs:300",
       "change": "'1' -> '0'",
+      "col": 30,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -374,6 +440,7 @@
     {
       "where": "src/specifiers.rs:318",
       "change": "'1' -> '0'",
+      "col": 30,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -383,6 +450,7 @@
     {
       "where": "src/specifiers.rs:327",
       "change": "'1' -> '0'",
+      "col": 30,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -390,17 +458,9 @@
       "stands": "agrees"
     },
     {
-      "where": "src/specifiers.rs:433",
-      "change": "'==' -> '!='",
-      "verdict": "equivalent",
-      "evidence": "no probe and no test told it from the unchanged port",
-      "claim": "equivalent",
-      "why": "equivalent: Specifier::equals is library API with no caller in src/ (the adapter removes duplicates through SpecifierSet::canonical, which compares canonical() directly)",
-      "stands": "agrees"
-    },
-    {
       "where": "src/specifiers.rs:744",
       "change": "'true' -> 'false'",
+      "col": 36,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -410,6 +470,7 @@
     {
       "where": "src/specifiers.rs:762",
       "change": "'||' -> '&&'",
+      "col": 44,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -419,6 +480,7 @@
     {
       "where": "src/version.rs:103",
       "change": "'1' -> '0'",
+      "col": 18,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -428,6 +490,7 @@
     {
       "where": "src/version.rs:199",
       "change": "'true' -> 'false'",
+      "col": 26,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -437,6 +500,7 @@
     {
       "where": "src/version.rs:279",
       "change": "'||' -> '&&'",
+      "col": 43,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -446,6 +510,7 @@
     {
       "where": "src/version.rs:449",
       "change": "'>' -> '>='",
+      "col": 31,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -455,6 +520,7 @@
     {
       "where": "src/version.rs:449",
       "change": "'1' -> '0'",
+      "col": 33,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -464,6 +530,7 @@
     {
       "where": "src/version.rs:458",
       "change": "'0' -> '1'",
+      "col": 21,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -473,6 +540,7 @@
     {
       "where": "src/version.rs:463",
       "change": "'1' -> '2'",
+      "col": 40,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -482,6 +550,7 @@
     {
       "where": "src/version.rs:464",
       "change": "'3' -> '4'",
+      "col": 30,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -491,6 +560,7 @@
     {
       "where": "src/version.rs:590",
       "change": "'0' -> '1'",
+      "col": 21,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -500,6 +570,7 @@
     {
       "where": "src/version.rs:594",
       "change": "'1' -> '2'",
+      "col": 40,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -509,6 +580,7 @@
     {
       "where": "src/version.rs:595",
       "change": "'3' -> '4'",
+      "col": 30,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -518,6 +590,7 @@
     {
       "where": "src/version.rs:681",
       "change": "'0' -> '1'",
+      "col": 27,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -527,6 +600,7 @@
     {
       "where": "src/version.rs:682",
       "change": "'1' -> '2'",
+      "col": 26,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -536,6 +610,7 @@
     {
       "where": "src/version.rs:682",
       "change": "'1' -> '0'",
+      "col": 26,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -545,6 +620,7 @@
     {
       "where": "src/version.rs:683",
       "change": "'2' -> '1'",
+      "col": 51,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",
@@ -554,6 +630,7 @@
     {
       "where": "src/version.rs:684",
       "change": "'3' -> '4'",
+      "col": 34,
       "verdict": "equivalent",
       "evidence": "no probe and no test told it from the unchanged port",
       "claim": "equivalent",

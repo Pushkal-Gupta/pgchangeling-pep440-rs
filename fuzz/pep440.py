@@ -6,7 +6,11 @@ it answered as plain values. The recorder wraps these functions; the port's adap
 answers the same names.
 
 An item in `contains` and `filter` is a string, a JSON number, true, false or null passed
-to packaging as is, or {"Version": "<text>"}, which becomes a Version object first.
+to packaging as is, or {"Version": "<text>"}, which becomes a Version object first. The
+other operand of `specifier_eq`, `version_le` and `version_ge` is written the same way, and
+{"Specifier": "<text>"} becomes a Specifier object. A hash is never returned: its value
+differs between Python and any other language, so `version_hash` returns only what the
+hashes say about the versions.
 """
 
 from __future__ import annotations
@@ -97,6 +101,48 @@ def specifier_set_filter(specs: Any, items: list[Any], prereleases: bool | None 
     return [_out(x) for x in ss.filter([_item(i) for i in items], prereleases=prereleases)]
 
 
+def _operand(value: Any) -> Any:
+    if isinstance(value, dict) and list(value) == ["Specifier"]:
+        return Specifier(value["Specifier"])
+    return _item(value)
+
+
+def specifier_eq(spec: Any, other: Any) -> bool:
+    """Specifier(spec) == other: a string is parsed as a specifier (False when it is not
+    one), any other object that is not a Specifier is unequal."""
+    return Specifier(spec) == _operand(other)
+
+
+def version_le(a: Any, b: Any) -> list[bool]:
+    """[Version(a) <= b, b <= Version(a)]; an operand that is not a Version is a
+    TypeError."""
+    va, vb = Version(a), _operand(b)
+    return [va <= vb, vb <= va]
+
+
+def version_ge(a: Any, b: Any) -> list[bool]:
+    """[Version(a) >= b, b >= Version(a)]; an operand that is not a Version is a
+    TypeError."""
+    va, vb = Version(a), _operand(b)
+    return [va >= vb, vb >= va]
+
+
+def version_hash(a: Any, b: Any) -> dict[str, Any]:
+    """What hash() says about Version(a) and Version(b), never the hash itself: whether
+    hashing Version(a) twice gives the same value, whether the two compare equal, and, when
+    they do, whether their hashes agree (None when they are unequal, as unequal versions
+    may share a hash). The order is fixed: a is hashed twice, then compared with b, then b
+    is hashed."""
+    va, vb = Version(a), Version(b)
+    first = hash(va)
+    again = hash(va)
+    equal = va == vb
+    other = hash(vb)
+    return {"stable": first == again, "equal": equal,
+            "hash_agrees": (first == other) if equal else None}
+
+
 FUNCTIONS = ["version", "compare", "sort", "specifier", "specifier_contains",
              "specifier_filter", "specifier_set", "specifier_set_contains",
-             "specifier_set_filter"]
+             "specifier_set_filter", "specifier_eq", "version_le", "version_ge",
+             "version_hash"]

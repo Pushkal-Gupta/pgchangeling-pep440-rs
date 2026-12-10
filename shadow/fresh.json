@@ -1,6 +1,6 @@
 {
   "spec": "pep440.py",
-  "seed": 192382794276499,
+  "seed": 169780494709309,
   "reference": {
     "python": "3.14.7",
     "implementation": "cpython",
@@ -11,11 +11,11 @@
   },
   "exact": false,
   "sweep": "default",
-  "calls": 2663125,
-  "matched": 2663125,
+  "calls": 4258006,
+  "matched": 4258006,
   "agreement": 1.0,
   "wilson95": [
-    0.999998557539252,
+    0.9999990978276322,
     1.0
   ],
   "unsupported": 0,
@@ -28,29 +28,34 @@
     "pep440:specifier_filter": 2306,
     "pep440:specifier_set": 266479,
     "pep440:specifier_set_contains": 530967,
-    "pep440:specifier_set_filter": 2306
+    "pep440:specifier_set_filter": 2306,
+    "pep440:specifier_eq": 530955,
+    "pep440:version_le": 266493,
+    "pep440:version_ge": 266493,
+    "pep440:version_hash": 530940
   },
   "sources": {
     "probe:bool-as-int": 14,
-    "probe:control": 132,
-    "probe:empty-negative": 81,
+    "probe:control": 204,
+    "probe:dict-order": 27,
+    "probe:empty-negative": 126,
     "probe:list-order": 15,
-    "probe:long": 36,
-    "probe:multi-byte": 275,
-    "probe:non-bmp": 143,
+    "probe:long": 54,
+    "probe:multi-byte": 425,
+    "probe:non-bmp": 221,
     "probe:none": 7,
-    "probe:recursion": 30,
-    "probe:regex": 561,
-    "probe:unicode-case": 220,
-    "probe:unicode-digits": 836,
-    "probe:whitespace": 726,
-    "probe:wrong-type": 129,
-    "random": 18000,
-    "sweep": 2641920
+    "probe:recursion": 42,
+    "probe:regex": 867,
+    "probe:unicode-case": 340,
+    "probe:unicode-digits": 1292,
+    "probe:whitespace": 1122,
+    "probe:wrong-type": 178,
+    "random": 26000,
+    "sweep": 4227072
   },
   "skipped": {},
   "groups": [],
   "verdict": "pass",
   "reasons": [],
-  "seconds": 206.5
+  "seconds": 114.5
 }

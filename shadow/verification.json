@@ -17,7 +17,8 @@
     "cargo test (tests/tapes.rs) replays every tape in process and compares results exactly as JSON values: strings and booleans by value, integers by their digits, lists in order, objects as maps",
     "an exception matches when the type name is the same (InvalidVersion, InvalidSpecifier, ValueError, TypeError); messages are not compared",
     "no result holds a float, so no tolerance and no NaN rule applies",
-    "a Version object given to or returned by contains and filter is written {\"Version\": str(v)}; other items are returned as given",
+    "a Version object given to or returned by contains and filter, or given as the other operand of specifier_eq, version_le and version_ge, is written {\"Version\": str(v)}, and a Specifier operand {\"Specifier\": text}; other items are returned as given",
+    "version_hash never records a hash, whose value differs between Python and Rust: it records whether hashing one version twice gives the same value, whether the two versions are equal, and, when they are, whether their hashes agree",
     "the port may answer {\"unsupported\": true} for a float, list or dict where packaging expects an item; no recorded call gets that answer",
     "pgchangeling replay (and pgchangeling mutate) at the harness commit compares two integers exactly, other numbers within math.isclose (relative 1e-9); replayed that way all four tapes match in full. The harness before commit 95919aa compared integers as floats and stopped with OverflowError on the 37 recorded results past about 1.8e308"
   ],
@@ -49,6 +50,15 @@
       "origin": "fuzz/kill_cases.py, 48,444 calls aimed at the mutants of the port the other four tapes let through (goblin changeling mutate, 9 December): prereleases and installed given as numbers, strings, lists and dicts; dict items; one invalid argument where two are required; === against lists, numbers and floats with the spec written from Python's own str() of the item (each end of every range str.isprintable() is false for, quotes, backslashes, floats on each side of repr()'s switch to exponent notation) and with escapes repr() does not use; sets whose str() drops specifiers equal after trailing zeros; 3,000 random sets of simple specifiers (seed 20261209); every ordered pair of 43 specifiers at one version. Recorded with fuzz/record.py from packaging 26.4 on Python 3.14.7 (pgchangeling 0.2.0's recorder); the unchanged port matched every call before any use. Not a holdout: it was written to kill mutants. Role edge, the nearest of the schema's roles"
     },
     {
+      "file": "shadow/ops.jsonl",
+      "role": "edge",
+      "sha256": "972b1fe7baf89687d7919b5595774253f7748fb0f513fe08f21f2285e61aafc2",
+      "calls": 7757,
+      "matched": 7757,
+      "seed": null,
+      "origin": "fuzz/ops_cases.py, 7,757 calls through the four functions fuzz/pep440.py gained on 10 December for the operations no other tape calls: Specifier == a string, a Specifier and objects that are not specifiers (every ordered pair of 34 specifiers, as text and as a Specifier, 29 operands that are not, versions of 4,301 digits); every ordered pair of 44 versions (epochs, pre, post and dev releases, local labels, other spellings of one version) through <= and >=, each in both directions, and operands that are not a Version; hash() over every ordered pair of 35 versions, many equal under another spelling, where the tape keeps only whether a hash is stable and whether equal versions hash alike, never the hash; and each function with missing, extra and keyword arguments (36 calls added after the mutation run of 10 December). Recorded with fuzz/record.py from packaging 26.4 on Python 3.14.7 (pgchangeling 0.2.0's recorder); the port answered none of these functions before it, so every call failed until the adapter gained them. Role edge, the nearest of the schema's roles"
+    },
+    {
       "file": "shadow/random.jsonl",
       "role": "random",
       "sha256": "cbe0790b3fbbc7fb0b951cc295b609b66852b7f2ce651eacca432a75c29659c9",
@@ -75,11 +85,11 @@
       "packaging.version"
     ],
     "lines": [
-      938,
+      961,
       1294
     ],
     "branches": [
-      347,
+      364,
       552
     ],
     "by_tape": {
@@ -113,6 +123,16 @@
           552
         ]
       },
+      "shadow/ops.jsonl": {
+        "lines": [
+          475,
+          1294
+        ],
+        "branches": [
+          76,
+          552
+        ]
+      },
       "shadow/random.jsonl": {
         "lines": [
           925,
@@ -135,12 +155,12 @@
       }
     },
     "missed": [
-      "pickling (__getstate__, __setstate__), __replace__, Version.from_parts and its validators, __hash__ and __repr__: not part of the ported API",
+      "pickling (__getstate__, __setstate__), __replace__, Version.from_parts and its validators, and __repr__: not part of the ported API",
       "SpecifierSet.__and__, __eq__, is_unsatisfiable, to_range, is_subset, is_superset, is_disjoint and the _ranges helpers only they use (ranges_are_disjoint, ranges_are_prerelease_only, _lowest_release_at_or_above): not ported",
       "LowerBound.__eq__, __lt__, __le__ and UpperBound.__gt__: contains and filter never call them",
       "the branches that reuse ranges cached on a Specifier or SpecifierSet from an earlier call: each recorded call builds new objects",
       "filter_by_ranges with a region: only VersionRange passes one",
-      "the comparison operators' fallback for operands that are not Version objects"
+      "the comparison operators' fallback through super() for an operand that is a _BaseVersion but not a Version: packaging defines no such class"
     ],
     "not_ported": [
       {
@@ -386,11 +406,11 @@
     ],
     "ported": {
       "branches": [
-        347,
+        364,
         394
       ],
       "of_whole": [
-        347,
+        364,
         552
       ],
       "missed": [
@@ -419,34 +439,10 @@
           "why": "a pre-release admitted by an opt-in region: Specifier.filter and SpecifierSet.filter call filter_by_ranges without a region; only packaging.ranges (VersionRange), which is not ported, passes one"
         },
         {
-          "where": "packaging/specifiers.py:661->662",
-          "function": "Specifier.__eq__",
-          "verdict": "unreachable",
-          "why": "Specifier == str: on the ported path Specifier.__eq__ is called only by dict.fromkeys in SpecifierSet(), between two Specifier objects. Reachable on the original, but not through any function the adapter answers: Specifier('==1.2.3') == '==1.2.3' takes it"
-        },
-        {
-          "where": "packaging/specifiers.py:666->667",
-          "function": "Specifier.__eq__",
-          "verdict": "unreachable",
-          "why": "Specifier == an object that is not a Specifier: dict.fromkeys in SpecifierSet() compares two Specifier objects. Reachable on the original, but not through any function the adapter answers: Specifier('==1.2.3') == 1 takes it"
-        },
-        {
-          "where": "packaging/specifiers.py:669->670",
-          "function": "Specifier.__eq__",
-          "verdict": "unreachable",
-          "why": "Specifier.__eq__ with its own canonical form not yet cached: dict.fromkeys hashes both specifiers, which fills the cache, before it compares them"
-        },
-        {
-          "where": "packaging/specifiers.py:671->672",
-          "function": "Specifier.__eq__",
-          "verdict": "unreachable",
-          "why": "Specifier.__eq__ with the other's canonical form not yet cached: dict.fromkeys hashes both specifiers, which fills the cache, before it compares them"
-        },
-        {
           "where": "packaging/specifiers.py:638->640",
           "function": "Specifier.__hash__",
           "verdict": "unreachable",
-          "why": "Specifier.__hash__ with the canonical form already cached: the cache is filled only by __hash__ and __eq__, and SpecifierSet() hashes each new Specifier once (dict.fromkeys) before any comparison; each recorded call builds new objects and asks them once (fuzz/pep440.py), so nothing is cached from an earlier call"
+          "why": "Specifier.__hash__ with the canonical form already cached: the cache is filled only by __hash__ and __eq__; SpecifierSet() hashes each new Specifier once (dict.fromkeys) before any comparison, and specifier_eq compares two new Specifier objects without hashing either; each recorded call builds new objects and asks them once (fuzz/pep440.py), so nothing is cached from an earlier call"
         },
         {
           "where": "packaging/specifiers.py:618->619",
@@ -491,48 +487,6 @@
           "why": "Version.__eq__ through super(): packaging defines no subclass of _BaseVersion other than Version, so an operand that is a _BaseVersion but not a Version needs a class written for the purpose, which JSON cannot carry"
         },
         {
-          "where": "packaging/version.py:712->713",
-          "function": "Version.__ge__",
-          "verdict": "unreachable",
-          "why": "Version.__ge__: no function on the replay path uses >= on Version objects (compare uses > and <, sort uses <, the specifier code compares keys). Reachable on the original, but not through any function the adapter answers: Version('1.0') >= Version('1.0') takes it"
-        },
-        {
-          "where": "packaging/version.py:712->733",
-          "function": "Version.__ge__",
-          "verdict": "unreachable",
-          "why": "Version.__ge__ with an operand that is not a Version: no function on the replay path uses >= on Version objects. Reachable on the original, but not through any function the adapter answers: Version('1.0') >= 1 takes it"
-        },
-        {
-          "where": "packaging/version.py:713->714",
-          "function": "Version.__ge__",
-          "verdict": "unreachable",
-          "why": "Version.__ge__: no function on the replay path uses >= on Version objects. Reachable on the original, but not through any function the adapter answers: Version('1.0') >= Version('1.0') takes it"
-        },
-        {
-          "where": "packaging/version.py:713->722",
-          "function": "Version.__ge__",
-          "verdict": "unreachable",
-          "why": "Version.__ge__ with its own key already cached: no function on the replay path uses >=. Reachable on the original, but not through any function the adapter answers: a second v >= w on the same v takes it"
-        },
-        {
-          "where": "packaging/version.py:722->723",
-          "function": "Version.__ge__",
-          "verdict": "unreachable",
-          "why": "Version.__ge__: no function on the replay path uses >= on Version objects. Reachable on the original, but not through any function the adapter answers: Version('1.0') >= Version('1.0') takes it"
-        },
-        {
-          "where": "packaging/version.py:722->731",
-          "function": "Version.__ge__",
-          "verdict": "unreachable",
-          "why": "Version.__ge__ with the other's key already cached: no function on the replay path uses >=. Reachable on the original, but not through any function the adapter answers: a second v >= w on the same w takes it"
-        },
-        {
-          "where": "packaging/version.py:733->734",
-          "function": "Version.__ge__",
-          "verdict": "unreachable",
-          "why": "Version.__ge__ returning NotImplemented: no function on the replay path uses >=. Reachable on the original, but not through any function the adapter answers: Version('1.0') >= 1 takes it"
-        },
-        {
           "where": "packaging/version.py:733->736",
           "function": "Version.__ge__",
           "verdict": "unreachable",
@@ -543,42 +497,6 @@
           "function": "Version.__gt__",
           "verdict": "unreachable",
           "why": "Version.__gt__ through super(): packaging defines no subclass of _BaseVersion other than Version, so an operand that is a _BaseVersion but not a Version needs a class written for the purpose, which JSON cannot carry"
-        },
-        {
-          "where": "packaging/version.py:613->614",
-          "function": "Version.__hash__",
-          "verdict": "unreachable",
-          "why": "Version.__hash__ with the hash cached: no function on the replay path hashes a Version (packaging does so only for a set or dict key, or a bound's own __hash__, none of which contains, filter, compare or sort use). Reachable on the original, but not through any function the adapter answers: hashing the same Version twice takes it"
-        },
-        {
-          "where": "packaging/version.py:613->616",
-          "function": "Version.__hash__",
-          "verdict": "unreachable",
-          "why": "Version.__hash__: no function on the replay path hashes a Version. Reachable on the original, but not through any function the adapter answers: hash(Version('1.0')) takes it"
-        },
-        {
-          "where": "packaging/version.py:616->617",
-          "function": "Version.__hash__",
-          "verdict": "unreachable",
-          "why": "Version.__hash__ computing the key: no function on the replay path hashes a Version. Reachable on the original, but not through any function the adapter answers: hash(Version('1.0')) on a fresh Version takes it"
-        },
-        {
-          "where": "packaging/version.py:616->625",
-          "function": "Version.__hash__",
-          "verdict": "unreachable",
-          "why": "Version.__hash__ with the key already cached: no function on the replay path hashes a Version. Reachable on the original, but not through any function the adapter answers: hash(v) after a comparison of v takes it"
-        },
-        {
-          "where": "packaging/version.py:658->679",
-          "function": "Version.__le__",
-          "verdict": "unreachable",
-          "why": "Version.__le__ with an operand that is not a Version: on the ported path <= compares Version with Version only (range_is_empty and the < specifier compare with MIN_VERSION). Reachable on the original, but not through any function the adapter answers: Version('1.0') <= 1 takes it"
-        },
-        {
-          "where": "packaging/version.py:679->680",
-          "function": "Version.__le__",
-          "verdict": "unreachable",
-          "why": "Version.__le__ returning NotImplemented: on the ported path <= compares Version with Version only. Reachable on the original, but not through any function the adapter answers: Version('1.0') <= 1 takes it"
         },
         {
           "where": "packaging/version.py:679->682",
@@ -686,9 +604,10 @@
         "suite",
         "random",
         "edge",
-        "holdout"
+        "holdout",
+        "kill"
       ],
-      "calls_failed": 177
+      "calls_failed": 178
     },
     {
       "change": "in a local label, numbers sort before text instead of after it (src/version.rs, cmp_local)",
@@ -696,9 +615,10 @@
         "suite",
         "random",
         "edge",
-        "holdout"
+        "holdout",
+        "ops"
       ],
-      "calls_failed": 202
+      "calls_failed": 226
     },
     {
       "change": "U+001C to U+001F stop counting as whitespace, as in Rust's char::is_whitespace (src/pyws.rs)",
@@ -716,23 +636,26 @@
     "replay_overhead": "cargo test replays the suite tape (42,506 calls, reading and comparing included) in 190-248 ms in process; replaying the same tape through the adapter process with the harness took 4.0 s and 8.2 s wall in two runs, uv start-up included",
     "machine": "Apple M5 Max, macOS 26.5.1; other jobs ran at the same time (load average about 30)"
   },
-  "reproduce": "./verify.sh (cargo test, which replays every tape exactly, and the tape hashes) or ./verify.sh --full (also records all four tapes again from packaging 26.4 and requires them byte for byte, the coverage and the fault check)",
-  "verified": "2026-12-10",
+  "reproduce": "./verify.sh (cargo test, which replays every tape exactly, and the tape hashes) or ./verify.sh --full (also records all six tapes again from packaging 26.4 and requires them byte for byte, the coverage and the fault check)",
+  "verified": "2026-12-11",
   "mutation": {
+    "reviewed_score": 0.9914,
+    "reviewed_score_rule": "(killed + timeouts judged detected) / (mutants - unviable - equivalent by build output - survivors judged equivalent) = (450 + 9) / (576 - 26 - 33 - 54) = 459 / 463; the other 4 survivors count as not detected: 3 out of the replay's reach (src/json.rs 108, 132 and 137, each failed by cargo test --test tapes) and 1 failed only by the unit tests (src/num.rs:56), all four relabelled after the blind review of 10 December refuted their equivalence claims; all 9 timeouts judged detected: each mutant loops forever (json.rs 76, 152, 176: the reader stops advancing over whitespace, a number or a string; ranges.rs 235, 238: intersect stops advancing; version.rs 144, 252: the scanner stops advancing in a run of digits or a local label; version.rs 459, 591: the trailing-zero trim stops advancing) on calls the unchanged port answers at once; every survivor was reviewed by hand on 10 December, and by the blind review (pgchangeling review) the same day, and its reason is in its why; the run of 11 December, with shadow/ops.jsonl and the four adapter functions it calls, has 38 more mutants, and its 3 new survivors (the required-argument count of the new functions' bind() raised above their parameter count) and all others were reviewed blind again on 11 December: 58 of 58 claims agree",
     "tool": "changeling mutate",
     "driven_by": "tape replay only",
-    "mutants": 538,
-    "killed": 413,
-    "survived": 56,
+    "mutants": 576,
+    "killed": 450,
+    "survived": 58,
     "unviable": 26,
     "timeout": 9,
-    "equivalent": 34,
-    "score": 0.8806,
+    "equivalent": 33,
+    "score": 0.8858,
     "equivalence": "by identical build output",
     "by_tape": {
       "shadow/edge.jsonl": 365,
       "shadow/holdout.jsonl": 354,
       "shadow/kill.jsonl": 343,
+      "shadow/ops.jsonl": 165,
       "shadow/random.jsonl": 346,
       "shadow/suite.jsonl": 336
     },
@@ -748,285 +671,351 @@
       {
         "where": "src/adapter.rs:53",
         "change": "'true' -> 'false'",
+        "col": 86,
         "why": "equivalent: the answer to a request naming no function of fuzz/pep440.py; the recorder records only those functions, so no tape can hold such a request"
       },
       {
         "where": "src/adapter.rs:131",
         "change": "removed '!'",
+        "col": 5,
         "why": "equivalent: swaps which branch writes a number item's text: ints then go through repr_num, which returns an int's text unchanged (and -0 as 0, as the other branch does), and floats are kept as written, which is Python's repr because the tapes are written by Python's json (float.__repr__); every recorded float shows repr_float giving back the same text"
       },
       {
         "where": "src/adapter.rs:227",
         "change": "'1' -> '2'",
+        "col": 37,
         "why": "equivalent: bind() only consults `required` for a parameter index below it; with every parameter already required, a count above the number of parameters changes nothing"
       },
       {
         "where": "src/adapter.rs:257",
         "change": "'2' -> '3'",
+        "col": 39,
         "why": "equivalent: bind() only consults `required` for a parameter index below it; with every parameter already required, a count above the number of parameters changes nothing"
       },
       {
         "where": "src/adapter.rs:267",
         "change": "'1' -> '2'",
+        "col": 38,
         "why": "equivalent: bind() only consults `required` for a parameter index below it; with every parameter already required, a count above the number of parameters changes nothing"
       },
       {
         "where": "src/adapter.rs:267",
         "change": "'1' -> '0'",
+        "col": 38,
         "why": "equivalent: a missing first argument of sort becomes None, and the port raises TypeError for None there (iterating None, or a specifier that is not a string), the same exception type Python raises for the missing argument; only the type is compared"
       },
       {
         "where": "src/adapter.rs:278",
         "change": "'1' -> '0'",
+        "col": 52,
         "why": "equivalent: a missing first argument of specifier becomes None, and the port raises TypeError for None there (iterating None, or a specifier that is not a string), the same exception type Python raises for the missing argument; only the type is compared"
       },
       {
         "where": "src/adapter.rs:311",
         "change": "'1' -> '0'",
+        "col": 53,
         "why": "equivalent: a missing first argument of specifier_set becomes None, and the port raises TypeError for None there (iterating None, or a specifier that is not a string), the same exception type Python raises for the missing argument; only the type is compared"
+      },
+      {
+        "where": "src/adapter.rs:360",
+        "change": "'2' -> '3'",
+        "col": 46,
+        "why": "equivalent: bind() only consults `required` for a parameter index below it; with every parameter already required, a count above the number of parameters changes nothing"
+      },
+      {
+        "where": "src/adapter.rs:383",
+        "change": "'2' -> '3'",
+        "col": 39,
+        "why": "equivalent: bind() only consults `required` for a parameter index below it; with every parameter already required, a count above the number of parameters changes nothing"
+      },
+      {
+        "where": "src/adapter.rs:431",
+        "change": "'2' -> '3'",
+        "col": 31,
+        "why": "equivalent: bind() only consults `required` for a parameter index below it; with every parameter already required, a count above the number of parameters changes nothing"
       },
       {
         "where": "src/json.rs:108",
         "change": "'1' -> '2'",
+        "col": 49,
         "why": "out of reach: skips one more byte after a comma in an array. A request written without that space (compact JSON) makes the mutant answer {\"unsupported\": true} or a TypeError where the unchanged port answers (blind review, 10 December), but the replay writes each request with Python's json.dumps default separators, so that byte is always a space and no replayed call sees the difference. cargo test --test tapes, which parses the compact tape lines, fails on it (measured 10 December)."
       },
       {
         "where": "src/json.rs:132",
         "change": "'1' -> '2'",
+        "col": 31,
         "why": "out of reach: skips one more byte after a colon in an object. A request written without that space (compact JSON) makes the mutant answer {\"unsupported\": true} or a TypeError where the unchanged port answers (blind review, 10 December), but the replay writes each request with Python's json.dumps default separators, so that byte is always a space and no replayed call sees the difference. cargo test --test tapes, which parses the compact tape lines, fails on it (measured 10 December)."
       },
       {
         "where": "src/json.rs:137",
         "change": "'1' -> '2'",
+        "col": 49,
         "why": "out of reach: skips one more byte after a comma in an object. A request written without that space (compact JSON) makes the mutant answer {\"unsupported\": true} or a TypeError where the unchanged port answers (blind review, 10 December), but the replay writes each request with Python's json.dumps default separators, so that byte is always a space and no replayed call sees the difference. cargo test --test tapes, which parses the compact tape lines, fails on it (measured 10 December)."
       },
       {
         "where": "src/json.rs:224",
         "change": "'<' -> '<='",
+        "col": 29,
         "why": "equivalent: writes a space as \\u0020 instead of a literal space: the same JSON string to any reader"
       },
       {
         "where": "src/num.rs:56",
         "change": "'0' -> '1'",
+        "col": 31,
         "why": "killed by the unit tests: num::tests::order_and_successor fails on it (999 + 1 must be 1000; the carried 1 lands one place late, 0100). The blind review of 10 December found no replayed call or generated probe that tells it apart: successors are only range ends, never written out, and no version lies between those two ends"
       },
       {
         "where": "src/pyrepr.rs:204",
         "change": "'0' -> '1'",
+        "col": 10,
         "why": "equivalent: partition_point gives i == 1 only for code points below 0x7f, which are ASCII and are decided before printable() is called; i is never 0 because the first range starts at 0"
       },
       {
         "where": "src/pyrepr.rs:216",
         "change": "'2' -> '3'",
+        "col": 51,
         "why": "equivalent: String::with_capacity only reserves memory; the text written is the same"
       },
       {
         "where": "src/pyrepr.rs:216",
         "change": "'2' -> '1'",
+        "col": 51,
         "why": "equivalent: String::with_capacity only reserves memory; the text written is the same"
       },
       {
         "where": "src/pyrepr.rs:233",
         "change": "'<=' -> '<'",
+        "col": 22,
         "why": "equivalent: only a character that is not printable is escaped, and U+00FF is printable, so n == 0xff never reaches this test"
       },
       {
         "where": "src/pyrepr.rs:253",
         "change": "'>' -> '>='",
+        "col": 21,
         "why": "equivalent: an infinite float: Python's json writes inf as Infinity, which is not JSON the port reads, so repr_float never gets an infinity (and the sign of 0.0 is not tested here)"
       },
       {
         "where": "src/pyrepr.rs:280",
         "change": "'<' -> '<='",
+        "col": 43,
         "why": "equivalent: the exponent branch runs only when decpt <= -4 or decpt > 16, so e = decpt - 1 is never 0 and e < 0, e <= 0 and e < 1 agree"
       },
       {
         "where": "src/pyrepr.rs:280",
         "change": "'0' -> '1'",
+        "col": 45,
         "why": "equivalent: the exponent branch runs only when decpt <= -4 or decpt > 16, so e = decpt - 1 is never 0 and e < 0, e <= 0 and e < 1 agree"
       },
       {
         "where": "src/ranges.rs:29",
         "change": "'1' -> '2'",
+        "col": 36,
         "why": "equivalent: the boundary after every post-release has post number infinity, which already sorts above every real post number; post rank 2 instead of 1 keeps every comparison with a version (rank 0 or 1) and with other boundaries (all changed alike) the same"
       },
       {
         "where": "src/ranges.rs:31",
         "change": "'1' -> '2'",
+        "col": 35,
         "why": "equivalent: the dev rank of the boundary after every post-release is compared only after a post number of infinity ties, which only another such boundary has, and it is changed alike"
       },
       {
         "where": "src/ranges.rs:31",
         "change": "'1' -> '0'",
+        "col": 35,
         "why": "equivalent: the dev rank of the boundary after every post-release is compared only after a post number of infinity ties, which only another such boundary has, and it is changed alike"
       },
       {
         "where": "src/ranges.rs:94",
         "change": "'false' -> 'true'",
+        "col": 24,
         "why": "equivalent: an unbounded end's inclusive flag is never read: cmp_lower, cmp_upper, range_is_empty and filter_key all decide an end with no point before looking at the flag"
       },
       {
         "where": "src/ranges.rs:205",
         "change": "removed '!'",
+        "col": 16,
         "why": "equivalent: with no lower end, the upper end comes from <, <=, != or a != wildcard, so it is an exclusive version or a boundary; the change only keeps an interval below 0.dev0, which holds no version, so contains and filter answer the same"
       },
       {
         "where": "src/ranges.rs:205",
         "change": "'<=' -> '<'",
+        "col": 63,
         "why": "equivalent: keeps the interval below an exclusive 0.dev0 (from !=0.dev0); no version lies below 0.dev0, so the kept interval matches nothing"
       },
       {
         "where": "src/ranges.rs:210",
         "change": "removed '!'",
+        "col": 24,
         "why": "equivalent: an inclusive upper version comes only from ==V+local, whose key has a local label and never equals a successor (which has none); for an exclusive upper the change keeps an interval between a boundary and the next version, which holds no version"
       },
       {
         "where": "src/ranges.rs:212",
         "change": "'<' -> '<='",
+        "col": 29,
         "why": "equivalent: an upper boundary's key ends after every local label and a successor is a real version, so the two keys are never equal"
       },
       {
         "where": "src/ranges.rs:216",
         "change": "'&&' -> '||'",
+        "col": 34,
         "why": "equivalent: the change keeps an interval whose two ends are the same point with one end exclusive; it holds no version, so contains and filter answer the same"
       },
       {
         "where": "src/ranges.rs:218",
         "change": "'>' -> '>='",
+        "col": 15,
         "why": "equivalent: keys are equal only for two versions or two boundaries, decided by same() just above; a version's key never equals a boundary's"
       },
       {
         "where": "src/ranges.rs:297",
         "change": "'true' -> 'false'",
+        "col": 72,
         "why": "equivalent: the upper end of <= is a boundary after every local label: filter_key ignores the flag for a boundary; range_is_empty reads it only when the lower end is the same boundary, which only != makes, exclusive, so the range is empty either way; and a cmp_upper tie with =='s equal boundary only changes which list advances first, giving the same intervals"
       },
       {
         "where": "src/ranges.rs:313",
         "change": "'false' -> 'true'",
+        "col": 37,
         "why": "equivalent: the lower boundary of > is a point between versions: filter_key ignores the flag for a boundary, and the only other reads (same() with an equal boundary, cmp_lower ties) need another boundary after every post-release as a lower end, which only > makes, alike"
       },
       {
         "where": "src/ranges.rs:324",
         "change": "'<=' -> '<'",
+        "col": 23,
         "why": "equivalent: <0.dev0 then gives the interval below 0.dev0 instead of none; no version lies below 0.dev0, so it matches nothing"
       },
       {
         "where": "src/specifiers.rs:154",
         "change": "'false' -> 'true'",
+        "col": 45,
         "why": "equivalent: as_option() of a False or falsy setting is read only by Specifier::prereleases() when a setting was given, and every caller then uses the given value: the adapter echoes the argument, and resolve_prereleases keeps any setting that is not None"
       },
       {
         "where": "src/specifiers.rs:300",
         "change": "'1' -> '0'",
+        "col": 30,
         "why": "equivalent: Scanner::version returns None before the minimum is checked when there is no release number, so a release always has at least one part and minimums 0 and 1 agree"
       },
       {
         "where": "src/specifiers.rs:318",
         "change": "'1' -> '0'",
+        "col": 30,
         "why": "equivalent: Scanner::version returns None before the minimum is checked when there is no release number, so a release always has at least one part and minimums 0 and 1 agree"
       },
       {
         "where": "src/specifiers.rs:327",
         "change": "'1' -> '0'",
+        "col": 30,
         "why": "equivalent: Scanner::version returns None before the minimum is checked when there is no release number, so a release always has at least one part and minimums 0 and 1 agree"
-      },
-      {
-        "where": "src/specifiers.rs:433",
-        "change": "'==' -> '!='",
-        "why": "equivalent: Specifier::equals is library API with no caller in src/ (the adapter removes duplicates through SpecifierSet::canonical, which compares canonical() directly)"
       },
       {
         "where": "src/specifiers.rs:744",
         "change": "'true' -> 'false'",
+        "col": 36,
         "why": "equivalent: a set whose every specifier the fast path answered true is then decided by the intersected ranges instead, which give the same answer (packaging's _fast_match is a shortcut for the same rule); 104,273 recorded calls plus 3,000 random sets of simple specifiers on the kill tape agree"
       },
       {
         "where": "src/specifiers.rs:762",
         "change": "'||' -> '&&'",
+        "col": 44,
         "why": "equivalent: reached with a parsed version only when the set has === or no specifiers: with ===, the change swaps a Version item for itself; with no specifiers (the text cannot then hold ===), the string goes to the pre-release filter, which parses it to the same version"
       },
       {
         "where": "src/version.rs:103",
         "change": "'1' -> '0'",
+        "col": 18,
         "why": "equivalent: Scanner::version returns None before the minimum is checked when there is no release number, so a release always has at least one part and minimums 0 and 1 agree"
       },
       {
         "where": "src/version.rs:199",
         "change": "'true' -> 'false'",
+        "col": 26,
         "why": "equivalent: Parts::wildcard is written here and read nowhere in src/; the range code tests the specifier text for a trailing .* instead"
       },
       {
         "where": "src/version.rs:279",
         "change": "'||' -> '&&'",
+        "col": 43,
         "why": "equivalent: turns off packaging's digits-and-dots fast path (except for the empty string, which both paths reject); the full grammar gives the same version or error for such text"
       },
       {
         "where": "src/version.rs:449",
         "change": "'>' -> '>='",
+        "col": 31,
         "why": "equivalent: an all-zero release then trims to no parts: its text loses the leading 0 (0a1 -> a1), the same for every spelling of it, and different from every other version's text, so the comparison of specifiers that removes duplicates gives the same answer"
       },
       {
         "where": "src/version.rs:449",
         "change": "'1' -> '0'",
+        "col": 33,
         "why": "equivalent: an all-zero release then trims to no parts: its text loses the leading 0 (0a1 -> a1), the same for every spelling of it, and different from every other version's text, so the comparison of specifiers that removes duplicates gives the same answer"
       },
       {
         "where": "src/version.rs:458",
         "change": "'0' -> '1'",
+        "col": 21,
         "why": "equivalent: the key keeps one 0 for an all-zero release ([0] instead of []): both sort below every release with a non-zero part and equal to each other, so every order is the same"
       },
       {
         "where": "src/version.rs:463",
         "change": "'1' -> '2'",
+        "col": 40,
         "why": "equivalent: -2 still sorts below every other pre-release rank (0, 1, 2, 3), as -1 did"
       },
       {
         "where": "src/version.rs:464",
         "change": "'3' -> '4'",
+        "col": 30,
         "why": "equivalent: 4 still sorts above every pre-release rank (-1, 0, 1, 2), as 3 did"
       },
       {
         "where": "src/version.rs:590",
         "change": "'0' -> '1'",
+        "col": 21,
         "why": "equivalent: the key keeps one 0 for an all-zero release ([0] instead of []): both sort below every release with a non-zero part and equal to each other, so every order is the same"
       },
       {
         "where": "src/version.rs:594",
         "change": "'1' -> '2'",
+        "col": 40,
         "why": "equivalent: -2 still sorts below every other pre-release rank (0, 1, 2, 3), as -1 did"
       },
       {
         "where": "src/version.rs:595",
         "change": "'3' -> '4'",
+        "col": 30,
         "why": "equivalent: 4 still sorts above every pre-release rank (-1, 0, 1, 2), as 3 did"
       },
       {
         "where": "src/version.rs:681",
         "change": "'0' -> '1'",
+        "col": 27,
         "why": "equivalent: ties a plain version with the point just past a version without a local label (Tail::Ext); that point is never built: a lower end is exclusive at a version only for !=V+local and an upper end inclusive at a version only for ==V+local, both with a local label"
       },
       {
         "where": "src/version.rs:682",
         "change": "'1' -> '2'",
+        "col": 26,
         "why": "equivalent: the rank of Tail::Ext, the point just past a version without a local label, which no specifier builds (see the 0 -> 1 change on line 681)"
       },
       {
         "where": "src/version.rs:682",
         "change": "'1' -> '0'",
+        "col": 26,
         "why": "equivalent: the rank of Tail::Ext, the point just past a version without a local label, which no specifier builds (see the 0 -> 1 change on line 681)"
       },
       {
         "where": "src/version.rs:683",
         "change": "'2' -> '1'",
+        "col": 51,
         "why": "equivalent: a local label (rank 1) still sorts above a plain version (0) and below the boundary after every local label (3); the only rank it would tie, Tail::Ext, is never built"
       },
       {
         "where": "src/version.rs:684",
         "change": "'3' -> '4'",
+        "col": 34,
         "why": "equivalent: the boundary after every local label still sorts above every other tail"
       }
-    ],
-    "reviewed_score": 0.9906,
-    "reviewed_score_rule": "(killed + timeouts judged detected) / (mutants - unviable - equivalent by build output - survivors judged equivalent) = (413 + 9) / (538 - 26 - 34 - 52) = 422 / 426; the other 4 survivors count as not detected: 3 out of the replay's reach (src/json.rs 108, 132 and 137, each failed by cargo test --test tapes) and 1 failed only by the unit tests (src/num.rs:56), all four relabelled after the blind review of 10 December refuted their equivalence claims; all 9 timeouts judged detected: each mutant loops forever (json.rs 76, 152, 176: the reader stops advancing over whitespace, a number or a string; ranges.rs 235, 238: intersect stops advancing; version.rs 144, 252: the scanner stops advancing in a run of digits or a local label; version.rs 459, 591: the trailing-zero trim stops advancing) on calls the unchanged port answers at once; every survivor was reviewed by hand on 10 December, and by the blind review (pgchangeling review) the same day, and its reason is in its why"
+    ]
   }
 }

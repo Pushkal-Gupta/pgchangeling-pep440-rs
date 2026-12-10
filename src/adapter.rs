@@ -356,6 +356,90 @@ fn call(name: &str, args: &[Value], kwargs: &[(String, Value)]) -> R<Value> {
             let chosen = set.filter_pre(&all, flag(&a[2]))?;
             Ok(picked(&raw, &chosen))
         }
+        "specifier_eq" => {
+            let a = bind(&["spec", "other"], 2, args, kwargs)?;
+            let s = Specifier::new(spec_text(&a[0])?, None)?;
+            let other = match operand(&a[1])? {
+                Operand::Spec(o) => o,
+                // Python parses a string; text that is not a specifier is unequal.
+                Operand::Str(t) => match Specifier::new(&t, None) {
+                    Ok(o) => o,
+                    Err(Error::InvalidSpecifier) => return Ok(Value::Bool(false)),
+                    Err(e) => return Err(e.into()),
+                },
+                Operand::Version(_) | Operand::Other => return Ok(Value::Bool(false)),
+            };
+            Ok(Value::Bool(s.equals(&other)?))
+        }
+        "version_le" => {
+            let (x, y) = version_pair(args, kwargs)?;
+            Ok(Value::Arr(vec![Value::Bool(x <= y), Value::Bool(y <= x)]))
+        }
+        "version_ge" => {
+            let (x, y) = version_pair(args, kwargs)?;
+            Ok(Value::Arr(vec![Value::Bool(x >= y), Value::Bool(y >= x)]))
+        }
+        "version_hash" => {
+            let a = bind(&["a", "b"], 2, args, kwargs)?;
+            let (x, y) = (version_of(&a[0])?, version_of(&a[1])?);
+            // The order of fuzz/pep440.py: x twice, then the comparison, then y.
+            let first = hash_of(&x);
+            let again = hash_of(&x);
+            let equal = x == y;
+            let other = hash_of(&y);
+            Ok(Value::Obj(vec![
+                ("stable".into(), Value::Bool(first == again)),
+                ("equal".into(), Value::Bool(equal)),
+                (
+                    "hash_agrees".into(),
+                    if equal {
+                        Value::Bool(first == other)
+                    } else {
+                        Value::Null
+                    },
+                ),
+            ]))
+        }
         _ => Err(Fail::Unsupported),
     }
+}
+
+/// The other operand of `==`, `<=` and `>=`, as `fuzz/pep440.py`'s `_operand` builds it.
+enum Operand {
+    Spec(Specifier),
+    Version(Version),
+    Str(String),
+    Other,
+}
+
+fn operand(v: &Value) -> R<Operand> {
+    match v {
+        Value::Obj(m) if m.len() == 1 && m[0].0 == "Specifier" => {
+            Ok(Operand::Spec(Specifier::new(spec_text(&m[0].1)?, None)?))
+        }
+        Value::Obj(m) if m.len() == 1 && m[0].0 == "Version" => {
+            Ok(Operand::Version(version_of(&m[0].1)?))
+        }
+        Value::Str(s) => Ok(Operand::Str(s.clone())),
+        _ => Ok(Operand::Other),
+    }
+}
+
+/// Both versions of `version_le` and `version_ge`: Python refuses `<=` and `>=` between a
+/// Version and anything else with a `TypeError`.
+fn version_pair(args: &[Value], kwargs: &[(String, Value)]) -> R<(Version, Version)> {
+    let a = bind(&["a", "b"], 2, args, kwargs)?;
+    let x = version_of(&a[0])?;
+    match operand(&a[1])? {
+        Operand::Version(y) => Ok((x, y)),
+        _ => Err(Error::TypeError.into()),
+    }
+}
+
+/// A hash of the version; only compared with other hashes, never returned.
+fn hash_of(v: &Version) -> u64 {
+    use std::hash::{DefaultHasher, Hash, Hasher};
+    let mut h = DefaultHasher::new();
+    v.hash(&mut h);
+    h.finish()
 }

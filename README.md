@@ -4,7 +4,7 @@
 
 A Rust port of the version and specifier rules of the Python package
 [packaging](https://pypi.org/project/packaging/) 26.4 (tag `26.4`, commit `19a13d0`):
-`packaging.version` and `packaging.specifiers`. It is proved by replaying 152,717 calls
+`packaging.version` and `packaging.specifiers`. It is proved by replaying 160,474 calls
 recorded from the Python original, and every one matches. The crate has no dependencies.
 
 It is a worked example of [PGchangeling](https://changeling.pgremlin.com), the replay check
@@ -68,9 +68,10 @@ number of more than 4,300 digits, which Python refuses to convert to an `int`).
 | `v.epoch`, `v.release`, `v.pre`, `v.post`, `v.dev`, `v.local` | the methods of the same names |
 | `v.is_prerelease`, `v.is_postrelease`, `v.is_devrelease` | the methods of the same names |
 | `v.major`, `v.minor`, `v.micro` | the methods of the same names |
-| `v1 < v2`, `v1 == v2`, `sorted(...)` | `Ord` and `Eq` on `Version` |
+| `v1 < v2`, `v1 <= v2`, `v1 >= v2`, `v1 == v2`, `sorted(...)`, `hash(v)` | `Ord`, `Eq` and `Hash` on `Version` |
 | `Specifier(s, prereleases)` | `Specifier::new(s, prereleases)` |
 | `spec.operator`, `spec.version`, `spec.prereleases`, `str(spec)` | `operator()`, `version()`, `prereleases()`, `to_string()` |
+| `spec == other` (another `Specifier`, or a string parsed as one) | `spec.equals(&other)` |
 | `spec.contains(item, prereleases)` | `contains(item, prereleases)` |
 | `list(spec.filter(items, prereleases))` | `filter(&items, prereleases)` |
 | `SpecifierSet(s, prereleases)`, `SpecifierSet([...])` | `SpecifierSet::new(s, prereleases)`, `SpecifierSet::from_specifiers(&[...], prereleases)` |
@@ -106,13 +107,13 @@ Specifier.__repr__, Specifier.__hash__, SpecifierSet.__repr__, SpecifierSet.__st
 SpecifierSet.__hash__, SpecifierSet.__and__, SpecifierSet.__eq__, SpecifierSet.__iter__,
 SpecifierSet.is_unsatisfiable, SpecifierSet.to_range, SpecifierSet.is_subset,
 SpecifierSet.is_superset, SpecifierSet.is_disjoint. No name is called on a tape because
-every call goes through the nine functions of `fuzz/pep440.py` (below).
+every call goes through the thirteen functions of `fuzz/pep440.py` (below).
 
 ## Proof
 
 A tape is a file of calls recorded from the original Python library while it ran: each
 line holds one call with its arguments and either its result or the name of the exception
-it raised. packaging works with objects, so the calls go through `fuzz/pep440.py`, nine
+it raised. packaging works with objects, so the calls go through `fuzz/pep440.py`, thirteen
 small functions that build the objects from JSON, call packaging and return its answers
 as JSON (for example `specifier_set_contains(specs, item, prereleases, installed,
 set_prereleases)`). Replaying a tape sends every call to the port and compares the
@@ -127,7 +128,7 @@ and one command checks it:
 
 It runs `cargo test`, which runs the unit tests and the README's examples and replays every
 tape in process, and checks each tape's SHA-256 and call count against
-`shadow/verification.json`. `./verify.sh --full` also records all five tapes again from
+`shadow/verification.json`. `./verify.sh --full` also records all six tapes again from
 packaging 26.4 in a fresh environment, requires each to be identical byte for byte to the
 one in `shadow/`, prints the coverage below and runs the fault check.
 
@@ -148,7 +149,7 @@ returns 2, Python's answer before `str()`.
 
 ### Tapes
 
-All five tapes were recorded from packaging 26.4 on Python 3.14.7. Replayed with
+All six tapes were recorded from packaging 26.4 on Python 3.14.7. Replayed with
 `cargo test`, and again with `pgchangeling replay`:
 
 | Tape | Calls | Where the calls came from | Match |
@@ -158,10 +159,11 @@ All five tapes were recorded from packaging 26.4 on Python 3.14.7. Replayed with
 | `shadow/edge.jsonl` | 31,767 | `fuzz/edge_cases.py`: every Python whitespace character and look-alikes, numbers of 4,300 and 4,301 digits in each part, non-string arguments, all 3,600 ordered pairs of 60 versions, 121 specifiers by 37 candidates with each `prereleases` value, sets whose `str()` drops duplicates, `===` against letters whose lowercase depends on the Unicode version; then 1,056 calls added after the mutation run below | 31,767 of 31,767 |
 | `shadow/holdout.jsonl` | 20,000 | the random generator, seed 7, recorded after the port matched the others and never used to change anything | 20,000 of 20,000 |
 | `shadow/kill.jsonl` | 48,444 | `fuzz/kill_cases.py`, aimed at the mutants the other tapes let through (9 December): `prereleases` and `installed` given as numbers, strings, lists and dicts; dict items; one invalid argument where two are required; `===` against lists, numbers and floats, with the spec written from Python's own `str()` of the item (every end of every range `str.isprintable()` is false for, quotes, backslashes, floats either side of the switch to exponent notation); sets whose `str()` drops specifiers equal after trailing zeros; 3,000 random sets of simple specifiers; every ordered pair of 43 specifiers at one version | 48,444 of 48,444 |
+| `shadow/ops.jsonl` | 7,757 | `fuzz/ops_cases.py`, the operations no other tape calls (10 December), through `specifier_eq`, `version_le`, `version_ge` and `version_hash`: `Specifier ==` every ordered pair of 34 specifiers, as text and as a `Specifier`, and 29 operands that are not specifiers; `<=` and `>=` on every ordered pair of 44 versions (epochs, pre, post and dev releases, local labels, other spellings of one version), each in both directions, and operands that are not a `Version`; `hash()` over every ordered pair of 35 versions, many equal under another spelling; each function with missing, extra and keyword arguments | 7,757 of 7,757 |
 
 The first 30,711 calls of the edge tape are the earlier edge tape, byte for byte. The
 original raised an exception on 87 suite calls, 2,054 random calls, 3,394 edge calls and
-4,297 holdout calls and 635 kill calls; those count only when the port raises the same exception type.
+4,297 holdout calls, 635 kill calls and 101 ops calls; those count only when the port raises the same exception type.
 
 ### Comparison rules
 
@@ -172,8 +174,13 @@ original raised an exception on 87 suite calls, 2,054 random calls, 3,394 edge c
   matches every call of every tape as well.
 - Exceptions match by type name (`InvalidVersion`, `InvalidSpecifier`, `ValueError`,
   `TypeError`), not by message.
-- A `Version` given to or returned by `contains` and `filter` is written
-  `{"Version": str(v)}`; other items are returned as given.
+- A `Version` given to or returned by `contains` and `filter`, or given as the other
+  operand of `specifier_eq`, `version_le` and `version_ge`, is written
+  `{"Version": str(v)}`, and a `Specifier` operand `{"Specifier": text}`; other items are
+  returned as given. Comparing a `Version` with anything else is Python's `TypeError`.
+- A hash's value differs between Python and Rust, so no tape holds one. `version_hash`
+  records whether hashing one version twice gives the same value, whether the two
+  versions are equal, and, when they are, whether their hashes agree.
 
 ### Coverage of the original
 
@@ -187,45 +194,56 @@ while `fuzz/pep440.py` imports packaging), and each came back byte for byte the 
 | random | 925 of 1,294 | 336 of 552 |
 | edge | 937 of 1,294 | 346 of 552 |
 | holdout | 926 of 1,294 | 337 of 552 |
-| all four | 938 of 1,294 | 347 of 552 |
+| kill | 895 of 1,294 | 314 of 552 |
+| ops | 475 of 1,294 | 76 of 552 |
+| all six | 961 of 1,294 | 364 of 552 |
 
-Branches run: 347 of 552 in the measured modules of the original, 347 of 394 in ported
-code. The second figure leaves out the 30 files and functions `shadow/verification.json`
+Branches run: 364 of 552 in the measured modules of the original, 364 of 394 in ported code.
+The second figure leaves out the 30 files and functions `shadow/verification.json`
 declares not ported (`coverage.not_ported`, each with its reason). The manifest lists each
-of the 47 branches of ported code that no tape takes (`coverage.ported.missed`) with a
-verdict and its reason: all unreachable through the adapter.
+of the 30 branches of ported code that no tape takes (`coverage.ported.missed`) with a
+verdict and its reason: all unreachable through the adapter. The ops tape added 17: `<=`
+and `>=` with a `Version` and with another type, `Version.__hash__` on a new and a hashed
+version, and `Specifier ==` with a string, another type and a `Specifier` whose canonical
+form is not yet cached. Before it, the figure in ported code was 347 of 394.
 
 What no tape ran is mostly code this port leaves out (pickling, `__replace__`,
-`Version.from_parts`, hashing, `SpecifierSet.__and__`, `is_unsatisfiable`, `to_range` and
+`Version.from_parts`, hashing of specifiers, `SpecifierSet.__and__`, `is_unsatisfiable`, `to_range` and
 the subset and disjoint checks), plus the branches that reuse ranges cached on an object
 from an earlier call: each recorded call builds new objects. The reports are
 `shadow/*.coverage.json`.
 
 ### Mutation testing
 
-`goblin changeling mutate` changed every file in `src/` one place at a time (538 mutants:
+`goblin changeling mutate` changed every file in `src/` one place at a time (576 mutants:
 relational, arithmetic, logical, boolean, integer and `!` changes), rebuilt the adapter
 and replayed the tapes. A mutant is killed when a call that matched now differs. With
 `--artifact`, a mutant whose release build is byte for byte the unchanged one is
 equivalent by build output and not replayed (the unchanged port built twice gave the same
 bytes).
 
-| Run (9 to 10 December, `-j 4`) | Killed | Survived | Unviable | Timed out | Equivalent by build output | Score |
+| Run (9 to 11 December) | Killed | Survived | Unviable | Timed out | Equivalent by build output | Score |
 |---|---|---|---|---|---|---|
 | suite, random, edge, holdout | 364 | 139 | 26 | 9 | not measured | 72.4% |
 | the same and `shadow/kill.jsonl` | 413 | 56 | 26 | 9 | 34 | 88.1% |
+| all six, with `shadow/ops.jsonl` and its four adapter functions (11 December) | 450 | 58 | 26 | 9 | 33 | 88.6% |
 
-The score is the tool's: killed over mutants that built, ran to the end and were not
-equivalent by build output. The 34 are the `#[cfg(test)]` modules, two `debug_assert!`
-conditions, `Value`'s and `Version`'s `==` (which the adapter never calls) and the Null arm
-of the adapter's `truthy()`; each was checked by hand.
+The first two runs had 538 mutants; the four adapter functions the ops tape calls added
+38. The score is the tool's: killed over mutants that built, ran to the end and were not
+equivalent by build output. The 33 of the last run are the `#[cfg(test)]` modules, two
+`debug_assert!` conditions, `Value`'s `==` (which the adapter never calls) and the Null
+arm of the adapter's `truthy()`; each was checked by hand. `Version`'s `==`, equivalent by
+build output until the adapter called it, and `Specifier::equals`, a survivor until then,
+are now killed by the ops tape alone.
 
 The kill tape was written after the first run, from the survivors: 49 of them are killed by
 it alone. No call it holds showed a difference on the unchanged port, so no port bug was
 found. Each of the 56 left was read, and a blind review (`pgchangeling review`, 10
 December: each mutant probed with generated calls, sent in other JSON spellings and run
-against the unit tests, before its written reason was read) judged them again. 52 are
-equivalent, with the reason in `shadow/verification.json`: order-keeping changes to
+against the unit tests, before its written reason was read) judged them again. The last
+run leaves 58: the 56 less `Specifier::equals`, and three new ones, the required-argument
+count of the new functions raised above their parameter count, which changes nothing. The
+blind review of 11 December agrees with all 58 claims. 54 are equivalent, with the reason in `shadow/verification.json`: order-keeping changes to
 sort-key constants, emptiness checks on intervals that hold no version either way, a
 required-argument count that only changes which `TypeError` is raised, float formatting
 branches no JSON number reaches, a dead field, unreachable arms and a `with_capacity` size.
@@ -239,8 +257,8 @@ Four that were first called equivalent are not:
   replayed call told it apart; the unit test `num::tests::order_and_successor` fails on it.
 
 The 9 timeouts are loops that stop advancing, on calls the unchanged port answers at once,
-and are counted as detected. Counted that way, (413 + 9) of (538 - 26 - 34 - 52) mutants
-that are not equivalent are detected by the replay, 422 of 426 (99.1%); all 426 are caught
+and are counted as detected. Counted that way, (450 + 9) of (576 - 26 - 33 - 54) mutants
+that are not equivalent are detected by the replay, 459 of 463 (99.1%); all 463 are caught
 by the replay or `cargo test`.
 
 ### Faults put in on purpose
@@ -248,18 +266,18 @@ by the replay or `cargo test`.
 Three one-line faults were put into the port, one at a time, and every tape replayed
 (`python3 fuzz/faults.py`). Calls that differ:
 
-| Fault | Suite (42,506) | Random (10,000) | Edge (31,767) | Holdout (20,000) |
-|---|---|---|---|---|
-| `>V` (V a final or pre-release) no longer leaves out V's post-releases | 104 | 5 | 60 | 8 |
-| in a local label, numbers sort before text instead of after it | 136 | 6 | 48 | 12 |
-| U+001C to U+001F stop counting as whitespace (Rust's `char::is_whitespace`) | 0 | 225 | 16 | 442 |
+| Fault | Suite (42,506) | Random (10,000) | Edge (31,767) | Holdout (20,000) | Kill (48,444) | Ops (7,757) |
+|---|---|---|---|---|---|---|
+| `>V` (V a final or pre-release) no longer leaves out V's post-releases | 104 | 5 | 60 | 8 | 1 | 0 |
+| in a local label, numbers sort before text instead of after it | 136 | 6 | 48 | 12 | 0 | 24 |
+| U+001C to U+001F stop counting as whitespace (Rust's `char::is_whitespace`) | 0 | 225 | 16 | 442 | 0 | 0 |
 
 Every fault is caught, but not by every tape: packaging's own tests never put those four
 control characters around a version, so the suite tape alone would have missed the third.
 
 ### Release testing
 
-`qa/spec.toml` describes the nine functions of `fuzz/pep440.py` for the pgchangeling qa
+`qa/spec.toml` describes the nine functions `fuzz/pep440.py` had on 4 December for the pgchangeling qa
 engine, which generates cases for each of 24 testing techniques, records them on packaging
 26.4 (Python 3.14.7) and replays them on the port; `qa/REPORT.md` has every result and
 `pgchangeling qa check` gates on it (`qa/run.sh` runs it all). It found two problems,
@@ -364,7 +382,7 @@ pgchangeling manifest write --port pep440-rs --coverage --mutation mutation.json
 ### Recording the tapes again
 
 `./verify.sh --full` makes a fresh environment with Python 3.14.7, packaging 26.4,
-pytest 9.2.0 and the PGchangeling recorder, clones packaging at tag 26.4, records all four
+pytest 9.2.0 and the PGchangeling recorder, clones packaging at tag 26.4, records all six
 tapes again with `--coverage` and requires each to be identical, byte for byte, to the one
 in `shadow/`. It then prints the coverage above and runs the fault check. The recorder
 comes from `pgchangeling` (`fuzz/record.py` falls back to `pgoblin.changeling`, the same
