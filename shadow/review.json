@@ -1,0 +1,564 @@
+{
+  "review": {
+    "tool": "pgchangeling review",
+    "blind": "the review saw each survivor's place and change, never its reason",
+    "source_sha256": "50e572c7cf0ab0b851e91d02c52c7b2194e47ea9ad3351ec7838a4467db399e6",
+    "files": [
+      "src/adapter.rs",
+      "src/bin/pgchangeling-adapter.rs",
+      "src/json.rs",
+      "src/lib.rs",
+      "src/num.rs",
+      "src/pyrepr.rs",
+      "src/pyws.rs",
+      "src/ranges.rs",
+      "src/specifiers.rs",
+      "src/version.rs"
+    ],
+    "tests": [
+      "cargo test --release --quiet --lib"
+    ],
+    "probes": {
+      "seed": 0,
+      "sent": {
+        "generated": 300,
+        "compact": 300,
+        "utf-8": 91,
+        "compact utf-8": 300,
+        "keys reversed": 300
+      },
+      "answered": {
+        "generated": 300,
+        "compact": 300,
+        "utf-8": 91,
+        "compact utf-8": 300,
+        "keys reversed": 300
+      }
+    },
+    "counts": {
+      "equivalent": 52,
+      "out of reach": 3,
+      "killed by tests": 1
+    },
+    "stands": {
+      "agrees": 52,
+      "refuted": 4
+    },
+    "claims": {
+      "equivalent": 56
+    },
+    "refuted": 4,
+    "equivalence_claims": 56,
+    "equivalence_refuted": 4,
+    "refutation_rate": 0.0714,
+    "reviewed_score": 0.9904,
+    "reviewed_score_rule": "killed / (killed + survived - equivalent by review); out of reach and killed by tests or probe stay as not killed",
+    "all_reviewed": true
+  },
+  "survivors": [
+    {
+      "where": "src/adapter.rs:53",
+      "change": "'true' -> 'false'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the answer to a request naming no function of fuzz/pep440.py; the recorder records only those functions, so no tape can hold such a request",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/adapter.rs:131",
+      "change": "removed '!'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: swaps which branch writes a number item's text: ints then go through repr_num, which returns an int's text unchanged (and -0 as 0, as the other branch does), and floats are kept as written, which is Python's repr because the tapes are written by Python's json (float.__repr__); every recorded float shows repr_float giving back the same text",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/adapter.rs:227",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: bind() only consults `required` for a parameter index below it; with every parameter already required, a count above the number of parameters changes nothing",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/adapter.rs:257",
+      "change": "'2' -> '3'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: bind() only consults `required` for a parameter index below it; with every parameter already required, a count above the number of parameters changes nothing",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/adapter.rs:267",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: bind() only consults `required` for a parameter index below it; with every parameter already required, a count above the number of parameters changes nothing",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/adapter.rs:267",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: a missing first argument of sort becomes None, and the port raises TypeError for None there (iterating None, or a specifier that is not a string), the same exception type Python raises for the missing argument; only the type is compared",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/adapter.rs:278",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: a missing first argument of specifier becomes None, and the port raises TypeError for None there (iterating None, or a specifier that is not a string), the same exception type Python raises for the missing argument; only the type is compared",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/adapter.rs:311",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: a missing first argument of specifier_set becomes None, and the port raises TypeError for None there (iterating None, or a specifier that is not a string), the same exception type Python raises for the missing argument; only the type is compared",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/json.rs:108",
+      "change": "'1' -> '2'",
+      "verdict": "out of reach",
+      "evidence": "compact request {\"fn\":\"pep440:specifier_set_contains\",\"args\":[\"===x\",[\"a\\uab26b\"]],\"kwargs\":{}} answered {\"unsupported\": true}, unchanged port {\"result\": false}",
+      "claim": "equivalent",
+      "why": "equivalent: skips one more byte after a comma in an array; the replay writes each request with Python's json.dumps default separators, so that byte is always a space and the parse is the same (the compact tape lines cargo test reads do fail with it)",
+      "stands": "refuted"
+    },
+    {
+      "where": "src/json.rs:132",
+      "change": "'1' -> '2'",
+      "verdict": "out of reach",
+      "evidence": "compact request {\"fn\":\"pep440:specifier_set_contains\",\"args\":[\"===x\",[\"a\\uab26b\"]],\"kwargs\":{}} answered {\"unsupported\": true}, unchanged port {\"result\": false}",
+      "claim": "equivalent",
+      "why": "equivalent: skips one more byte after a colon in an object; the replay writes each request with Python's json.dumps default separators, so that byte is always a space and the parse is the same (the compact tape lines cargo test reads do fail with it)",
+      "stands": "refuted"
+    },
+    {
+      "where": "src/json.rs:137",
+      "change": "'1' -> '2'",
+      "verdict": "out of reach",
+      "evidence": "compact request {\"fn\":\"pep440:specifier_set_contains\",\"args\":[\"===x\",[\"a\\uab26b\"]],\"kwargs\":{}} answered {\"error\": \"TypeError\"}, unchanged port {\"result\": false}",
+      "claim": "equivalent",
+      "why": "equivalent: skips one more byte after a comma in an object; the replay writes each request with Python's json.dumps default separators, so that byte is always a space and the parse is the same (the compact tape lines cargo test reads do fail with it)",
+      "stands": "refuted"
+    },
+    {
+      "where": "src/json.rs:224",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: writes a space as \\u0020 instead of a literal space: the same JSON string to any reader",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/num.rs:56",
+      "change": "'0' -> '1'",
+      "verdict": "killed by tests",
+      "evidence": "cargo test --release --quiet --lib fails: num::tests::order_and_successor | test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s | error: test failed, to rerun pass `--lib`",
+      "claim": "equivalent",
+      "why": "equivalent: the carried 1 lands one place late (01 for 10, 0100 for 1000): a number that sorts strictly between n and n + 1, which no parsed number equals; successors are only range ends, never written out, and no version lies between those two ends either",
+      "stands": "refuted"
+    },
+    {
+      "where": "src/pyrepr.rs:204",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: partition_point gives i == 1 only for code points below 0x7f, which are ASCII and are decided before printable() is called; i is never 0 because the first range starts at 0",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/pyrepr.rs:216",
+      "change": "'2' -> '3'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: String::with_capacity only reserves memory; the text written is the same",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/pyrepr.rs:216",
+      "change": "'2' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: String::with_capacity only reserves memory; the text written is the same",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/pyrepr.rs:233",
+      "change": "'<=' -> '<'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: only a character that is not printable is escaped, and U+00FF is printable, so n == 0xff never reaches this test",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/pyrepr.rs:253",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: an infinite float: Python's json writes inf as Infinity, which is not JSON the port reads, so repr_float never gets an infinity (and the sign of 0.0 is not tested here)",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/pyrepr.rs:280",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the exponent branch runs only when decpt <= -4 or decpt > 16, so e = decpt - 1 is never 0 and e < 0, e <= 0 and e < 1 agree",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/pyrepr.rs:280",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the exponent branch runs only when decpt <= -4 or decpt > 16, so e = decpt - 1 is never 0 and e < 0, e <= 0 and e < 1 agree",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/ranges.rs:29",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the boundary after every post-release has post number infinity, which already sorts above every real post number; post rank 2 instead of 1 keeps every comparison with a version (rank 0 or 1) and with other boundaries (all changed alike) the same",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/ranges.rs:31",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the dev rank of the boundary after every post-release is compared only after a post number of infinity ties, which only another such boundary has, and it is changed alike",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/ranges.rs:31",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the dev rank of the boundary after every post-release is compared only after a post number of infinity ties, which only another such boundary has, and it is changed alike",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/ranges.rs:94",
+      "change": "'false' -> 'true'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: an unbounded end's inclusive flag is never read: cmp_lower, cmp_upper, range_is_empty and filter_key all decide an end with no point before looking at the flag",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/ranges.rs:205",
+      "change": "removed '!'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: with no lower end, the upper end comes from <, <=, != or a != wildcard, so it is an exclusive version or a boundary; the change only keeps an interval below 0.dev0, which holds no version, so contains and filter answer the same",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/ranges.rs:205",
+      "change": "'<=' -> '<'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: keeps the interval below an exclusive 0.dev0 (from !=0.dev0); no version lies below 0.dev0, so the kept interval matches nothing",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/ranges.rs:210",
+      "change": "removed '!'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: an inclusive upper version comes only from ==V+local, whose key has a local label and never equals a successor (which has none); for an exclusive upper the change keeps an interval between a boundary and the next version, which holds no version",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/ranges.rs:212",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: an upper boundary's key ends after every local label and a successor is a real version, so the two keys are never equal",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/ranges.rs:216",
+      "change": "'&&' -> '||'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the change keeps an interval whose two ends are the same point with one end exclusive; it holds no version, so contains and filter answer the same",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/ranges.rs:218",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: keys are equal only for two versions or two boundaries, decided by same() just above; a version's key never equals a boundary's",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/ranges.rs:297",
+      "change": "'true' -> 'false'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the upper end of <= is a boundary after every local label: filter_key ignores the flag for a boundary; range_is_empty reads it only when the lower end is the same boundary, which only != makes, exclusive, so the range is empty either way; and a cmp_upper tie with =='s equal boundary only changes which list advances first, giving the same intervals",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/ranges.rs:313",
+      "change": "'false' -> 'true'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the lower boundary of > is a point between versions: filter_key ignores the flag for a boundary, and the only other reads (same() with an equal boundary, cmp_lower ties) need another boundary after every post-release as a lower end, which only > makes, alike",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/ranges.rs:324",
+      "change": "'<=' -> '<'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: <0.dev0 then gives the interval below 0.dev0 instead of none; no version lies below 0.dev0, so it matches nothing",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/specifiers.rs:154",
+      "change": "'false' -> 'true'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: as_option() of a False or falsy setting is read only by Specifier::prereleases() when a setting was given, and every caller then uses the given value: the adapter echoes the argument, and resolve_prereleases keeps any setting that is not None",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/specifiers.rs:300",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: Scanner::version returns None before the minimum is checked when there is no release number, so a release always has at least one part and minimums 0 and 1 agree",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/specifiers.rs:318",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: Scanner::version returns None before the minimum is checked when there is no release number, so a release always has at least one part and minimums 0 and 1 agree",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/specifiers.rs:327",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: Scanner::version returns None before the minimum is checked when there is no release number, so a release always has at least one part and minimums 0 and 1 agree",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/specifiers.rs:433",
+      "change": "'==' -> '!='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: Specifier::equals is library API with no caller in src/ (the adapter removes duplicates through SpecifierSet::canonical, which compares canonical() directly)",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/specifiers.rs:744",
+      "change": "'true' -> 'false'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: a set whose every specifier the fast path answered true is then decided by the intersected ranges instead, which give the same answer (packaging's _fast_match is a shortcut for the same rule); 104,273 recorded calls plus 3,000 random sets of simple specifiers on the kill tape agree",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/specifiers.rs:762",
+      "change": "'||' -> '&&'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: reached with a parsed version only when the set has === or no specifiers: with ===, the change swaps a Version item for itself; with no specifiers (the text cannot then hold ===), the string goes to the pre-release filter, which parses it to the same version",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/version.rs:103",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: Scanner::version returns None before the minimum is checked when there is no release number, so a release always has at least one part and minimums 0 and 1 agree",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/version.rs:199",
+      "change": "'true' -> 'false'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: Parts::wildcard is written here and read nowhere in src/; the range code tests the specifier text for a trailing .* instead",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/version.rs:279",
+      "change": "'||' -> '&&'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: turns off packaging's digits-and-dots fast path (except for the empty string, which both paths reject); the full grammar gives the same version or error for such text",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/version.rs:449",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: an all-zero release then trims to no parts: its text loses the leading 0 (0a1 -> a1), the same for every spelling of it, and different from every other version's text, so the comparison of specifiers that removes duplicates gives the same answer",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/version.rs:449",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: an all-zero release then trims to no parts: its text loses the leading 0 (0a1 -> a1), the same for every spelling of it, and different from every other version's text, so the comparison of specifiers that removes duplicates gives the same answer",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/version.rs:458",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the key keeps one 0 for an all-zero release ([0] instead of []): both sort below every release with a non-zero part and equal to each other, so every order is the same",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/version.rs:463",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: -2 still sorts below every other pre-release rank (0, 1, 2, 3), as -1 did",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/version.rs:464",
+      "change": "'3' -> '4'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: 4 still sorts above every pre-release rank (-1, 0, 1, 2), as 3 did",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/version.rs:590",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the key keeps one 0 for an all-zero release ([0] instead of []): both sort below every release with a non-zero part and equal to each other, so every order is the same",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/version.rs:594",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: -2 still sorts below every other pre-release rank (0, 1, 2, 3), as -1 did",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/version.rs:595",
+      "change": "'3' -> '4'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: 4 still sorts above every pre-release rank (-1, 0, 1, 2), as 3 did",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/version.rs:681",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: ties a plain version with the point just past a version without a local label (Tail::Ext); that point is never built: a lower end is exclusive at a version only for !=V+local and an upper end inclusive at a version only for ==V+local, both with a local label",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/version.rs:682",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the rank of Tail::Ext, the point just past a version without a local label, which no specifier builds (see the 0 -> 1 change on line 681)",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/version.rs:682",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the rank of Tail::Ext, the point just past a version without a local label, which no specifier builds (see the 0 -> 1 change on line 681)",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/version.rs:683",
+      "change": "'2' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: a local label (rank 1) still sorts above a plain version (0) and below the boundary after every local label (3); the only rank it would tie, Tail::Ext, is never built",
+      "stands": "agrees"
+    },
+    {
+      "where": "src/version.rs:684",
+      "change": "'3' -> '4'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent: the boundary after every local label still sorts above every other tail",
+      "stands": "agrees"
+    }
+  ]
+}

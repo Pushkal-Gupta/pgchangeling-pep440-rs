@@ -1,0 +1,592 @@
+{
+  "api": {
+    "tool": "pgchangeling api",
+    "original": {
+      "python": "/private/tmp/claude-501/s/565772230616/scratchpad/port-audit/venv314/bin/python",
+      "modules": [
+        "packaging.version",
+        "packaging.specifiers"
+      ]
+    },
+    "source_sha256": "b3086e62a0e0eab6be3ec99602ae3c61af7aec66eae8014b1885233ad1b92a44",
+    "files": [
+      "src/lib.rs",
+      "src/num.rs",
+      "src/pyrepr.rs",
+      "src/pyws.rs",
+      "src/ranges.rs",
+      "src/specifiers.rs",
+      "src/version.rs"
+    ],
+    "counts": {
+      "class": {
+        "names": 6,
+        "ported": 3,
+        "through_adapter_only": 0,
+        "called_by_name": 0
+      },
+      "constant": {
+        "names": 1,
+        "ported": 0,
+        "through_adapter_only": 0,
+        "called_by_name": 0
+      },
+      "function": {
+        "names": 2,
+        "ported": 1,
+        "through_adapter_only": 0,
+        "called_by_name": 0
+      },
+      "method": {
+        "names": 37,
+        "ported": 17,
+        "through_adapter_only": 0,
+        "called_by_name": 0
+      },
+      "property": {
+        "names": 19,
+        "ported": 18,
+        "through_adapter_only": 0,
+        "called_by_name": 0
+      }
+    },
+    "line": "API coverage: 39 of 64 public callables of the original ported, 0 called by name on a tape; not ported: InvalidVersion, Version.from_parts, Version.__repr__, normalize_pre, BaseSpecifier, BaseSpecifier.__str__, BaseSpecifier.__hash__, BaseSpecifier.__eq__, BaseSpecifier.prereleases, BaseSpecifier.contains, BaseSpecifier.filter, InvalidSpecifier, Specifier.__repr__, Specifier.__hash__, SpecifierSet.__repr__, SpecifierSet.__str__, SpecifierSet.__hash__, SpecifierSet.__and__, SpecifierSet.__eq__, SpecifierSet.__iter__, SpecifierSet.is_unsatisfiable, SpecifierSet.to_range, SpecifierSet.is_subset, SpecifierSet.is_superset, SpecifierSet.is_disjoint",
+    "adapter_logic_flags": []
+  },
+  "names": [
+    {
+      "module": "packaging.version",
+      "name": "VERSION_PATTERN",
+      "kind": "constant",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "InvalidVersion",
+      "kind": "class",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version",
+      "kind": "class",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.from_parts",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.__hash__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version implements hash",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.__lt__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version implements partialord",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.__le__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version implements partialord",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.__eq__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version implements partialeq",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.__ge__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version implements partialord",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.__gt__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version implements partialord",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.__ne__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version implements partialeq",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.__repr__",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.__str__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version implements display",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.epoch",
+      "kind": "property",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version.epoch",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.release",
+      "kind": "property",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version.release",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.pre",
+      "kind": "property",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version.pre",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.post",
+      "kind": "property",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version.post",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.dev",
+      "kind": "property",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version.dev",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.local",
+      "kind": "property",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version.local",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.public",
+      "kind": "property",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version.public",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.base_version",
+      "kind": "property",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version.base_version",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.is_prerelease",
+      "kind": "property",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version.is_prerelease",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.is_postrelease",
+      "kind": "property",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version.is_postrelease",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.is_devrelease",
+      "kind": "property",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version.is_devrelease",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.major",
+      "kind": "property",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version.major",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.minor",
+      "kind": "property",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version.minor",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "Version.micro",
+      "kind": "property",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: Version.micro",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "normalize_pre",
+      "kind": "function",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.version",
+      "name": "parse",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "src/version.rs: parse",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "BaseSpecifier",
+      "kind": "class",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "BaseSpecifier.__str__",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "BaseSpecifier.__hash__",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "BaseSpecifier.__eq__",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "BaseSpecifier.prereleases",
+      "kind": "property",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "BaseSpecifier.contains",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "BaseSpecifier.filter",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "InvalidSpecifier",
+      "kind": "class",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "Specifier",
+      "kind": "class",
+      "status": "ported",
+      "via": "port",
+      "port": "src/specifiers.rs: Specifier",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "Specifier.prereleases",
+      "kind": "property",
+      "status": "ported",
+      "via": "port",
+      "port": "src/specifiers.rs: Specifier.prereleases",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "Specifier.operator",
+      "kind": "property",
+      "status": "ported",
+      "via": "port",
+      "port": "src/specifiers.rs: Specifier.operator",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "Specifier.version",
+      "kind": "property",
+      "status": "ported",
+      "via": "port",
+      "port": "src/specifiers.rs: Specifier.version",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "Specifier.__repr__",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "Specifier.__str__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/specifiers.rs: Specifier implements display",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "Specifier.__hash__",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "Specifier.__eq__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/specifiers.rs: Specifier.equals",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "Specifier.__contains__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/specifiers.rs: Specifier.contains",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "Specifier.contains",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/specifiers.rs: Specifier.contains",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "Specifier.filter",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/specifiers.rs: Specifier.filter",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "SpecifierSet",
+      "kind": "class",
+      "status": "ported",
+      "via": "port",
+      "port": "src/specifiers.rs: SpecifierSet",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "SpecifierSet.prereleases",
+      "kind": "property",
+      "status": "ported",
+      "via": "port",
+      "port": "src/specifiers.rs: SpecifierSet.prereleases",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "SpecifierSet.__repr__",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "SpecifierSet.__str__",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "SpecifierSet.__hash__",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "SpecifierSet.__and__",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "SpecifierSet.__eq__",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "SpecifierSet.__len__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/specifiers.rs: SpecifierSet.len",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "SpecifierSet.__iter__",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "SpecifierSet.is_unsatisfiable",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "SpecifierSet.to_range",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "SpecifierSet.is_subset",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "SpecifierSet.is_superset",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "SpecifierSet.is_disjoint",
+      "kind": "method",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "SpecifierSet.__contains__",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/specifiers.rs: SpecifierSet.contains",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "SpecifierSet.contains",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/specifiers.rs: SpecifierSet.contains",
+      "tape_calls": 0
+    },
+    {
+      "module": "packaging.specifiers",
+      "name": "SpecifierSet.filter",
+      "kind": "method",
+      "status": "ported",
+      "via": "port",
+      "port": "src/specifiers.rs: SpecifierSet.filter",
+      "tape_calls": 0
+    }
+  ],
+  "adapter_logic": []
+}

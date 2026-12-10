@@ -42,6 +42,8 @@ fn every_tape_matches() {
         .expect("shadow/")
         .filter_map(|e| e.ok().map(|e| e.path()))
         .filter(|p| p.extension().is_some_and(|x| x == "jsonl"))
+        // shadow/ledger.jsonl is the release gate's verdict log, not a tape.
+        .filter(|p| p.file_name().is_some_and(|n| n != "ledger.jsonl"))
         .collect();
     tapes.sort();
     assert!(!tapes.is_empty(), "no tapes in shadow/");
