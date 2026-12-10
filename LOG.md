@@ -166,3 +166,17 @@ The 56 are judged equivalent, each with its reason in `shadow/verification.json`
 mutant that makes `repr()` write a space as `\x20` can only be told apart by a `===` spec
 that spells it that way, since a spec cannot hold a space; those calls were added at the end of the plan.
 `qa/spec.toml`'s `[[survivor]]` entries were not updated.
+
+## The release gate (2026-12-10)
+
+`pgchangeling review` judged each of the 56 survivors blind: probes, other JSON spellings
+and the unit tests (`cargo test --release --lib`), before reading its reason. 52 came out
+equivalent and 4 refuted the equivalence written for them. `src/json.rs` 108, 132 and 137
+skip one more byte after a comma or colon: a compact request gets `unsupported` or a
+`TypeError`, so they are out of the replay's reach, and `cargo test --test tapes` fails on
+each (run by hand on a copy). `src/num.rs:56` puts a carried 1 one place late; the unit
+test `num::tests::order_and_successor` fails on it. Their reasons now say so, and the
+reviewed score is (413 + 9) / (538 - 26 - 34 - 52) = 422 / 426. The README check found
+22 stale or missing claims (a stale `unsupported` limitation, a stale survivor count, the
+names not ported and the API line); the README was corrected. No source changed; the
+version is 0.1.2 because the README is part of the crate.

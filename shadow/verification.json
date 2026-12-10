@@ -252,17 +252,17 @@
       {
         "where": "src/json.rs:108",
         "change": "'1' -> '2'",
-        "why": "equivalent: skips one more byte after a comma in an array; the replay writes each request with Python's json.dumps default separators, so that byte is always a space and the parse is the same (the compact tape lines cargo test reads do fail with it)"
+        "why": "out of reach: skips one more byte after a comma in an array. A request written without that space (compact JSON) makes the mutant answer {\"unsupported\": true} or a TypeError where the unchanged port answers (blind review, 10 December), but the replay writes each request with Python's json.dumps default separators, so that byte is always a space and no replayed call sees the difference. cargo test --test tapes, which parses the compact tape lines, fails on it (measured 10 December)."
       },
       {
         "where": "src/json.rs:132",
         "change": "'1' -> '2'",
-        "why": "equivalent: skips one more byte after a colon in an object; the replay writes each request with Python's json.dumps default separators, so that byte is always a space and the parse is the same (the compact tape lines cargo test reads do fail with it)"
+        "why": "out of reach: skips one more byte after a colon in an object. A request written without that space (compact JSON) makes the mutant answer {\"unsupported\": true} or a TypeError where the unchanged port answers (blind review, 10 December), but the replay writes each request with Python's json.dumps default separators, so that byte is always a space and no replayed call sees the difference. cargo test --test tapes, which parses the compact tape lines, fails on it (measured 10 December)."
       },
       {
         "where": "src/json.rs:137",
         "change": "'1' -> '2'",
-        "why": "equivalent: skips one more byte after a comma in an object; the replay writes each request with Python's json.dumps default separators, so that byte is always a space and the parse is the same (the compact tape lines cargo test reads do fail with it)"
+        "why": "out of reach: skips one more byte after a comma in an object. A request written without that space (compact JSON) makes the mutant answer {\"unsupported\": true} or a TypeError where the unchanged port answers (blind review, 10 December), but the replay writes each request with Python's json.dumps default separators, so that byte is always a space and no replayed call sees the difference. cargo test --test tapes, which parses the compact tape lines, fails on it (measured 10 December)."
       },
       {
         "where": "src/json.rs:224",
@@ -272,7 +272,7 @@
       {
         "where": "src/num.rs:56",
         "change": "'0' -> '1'",
-        "why": "equivalent: the carried 1 lands one place late (01 for 10, 0100 for 1000): a number that sorts strictly between n and n + 1, which no parsed number equals; successors are only range ends, never written out, and no version lies between those two ends either"
+        "why": "killed by the unit tests: num::tests::order_and_successor fails on it (999 + 1 must be 1000; the carried 1 lands one place late, 0100). The blind review of 10 December found no replayed call or generated probe that tells it apart: successors are only range ends, never written out, and no version lies between those two ends"
       },
       {
         "where": "src/pyrepr.rs:204",
@@ -490,7 +490,7 @@
         "why": "equivalent: the boundary after every local label still sorts above every other tail"
       }
     ],
-    "reviewed_score": 1.0,
-    "reviewed_score_rule": "(killed + timeouts judged detected) / (mutants - unviable - equivalent by build output - survivors judged equivalent) = (413 + 9) / (538 - 26 - 34 - 56); all 9 timeouts judged detected: each mutant loops forever (json.rs 76, 152, 176: the reader stops advancing over whitespace, a number or a string; ranges.rs 235, 238: intersect stops advancing; version.rs 144, 252: the scanner stops advancing in a run of digits or a local label; version.rs 459, 591: the trailing-zero trim stops advancing) on calls the unchanged port answers at once; every survivor was reviewed by hand on 10 December and its reason is in its why"
+    "reviewed_score": 0.9906,
+    "reviewed_score_rule": "(killed + timeouts judged detected) / (mutants - unviable - equivalent by build output - survivors judged equivalent) = (413 + 9) / (538 - 26 - 34 - 52) = 422 / 426; the other 4 survivors count as not detected: 3 out of the replay's reach (src/json.rs 108, 132 and 137, each failed by cargo test --test tapes) and 1 failed only by the unit tests (src/num.rs:56), all four relabelled after the blind review of 10 December refuted their equivalence claims; all 9 timeouts judged detected: each mutant loops forever (json.rs 76, 152, 176: the reader stops advancing over whitespace, a number or a string; ranges.rs 235, 238: intersect stops advancing; version.rs 144, 252: the scanner stops advancing in a run of digits or a local label; version.rs 459, 591: the trailing-zero trim stops advancing) on calls the unchanged port answers at once; every survivor was reviewed by hand on 10 December, and by the blind review (pgchangeling review) the same day, and its reason is in its why"
   }
 }

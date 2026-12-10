@@ -82,6 +82,32 @@ An item for `contains` and `filter` is a `&str`, a `String`, a `Version`, or an 
 `Item::Other` stands for any other Python value by its `str()`, which only `===` can match.
 Numbers of any size are kept exactly (`Num`), as Python's `int` keeps them.
 
+Not ported: `Version.from_parts`, `normalize_pre`, `repr()` of the three types
+(`Version.__repr__`, `Specifier.__repr__`, `SpecifierSet.__repr__`), hashing of specifiers
+(`Specifier.__hash__`, `SpecifierSet.__hash__`), `SpecifierSet.__eq__`,
+`SpecifierSet.__and__`, `SpecifierSet.is_unsatisfiable`, `SpecifierSet.to_range`,
+`SpecifierSet.is_subset`, `SpecifierSet.is_superset` and `SpecifierSet.is_disjoint`, and the
+abstract base class `BaseSpecifier` with its methods (`BaseSpecifier.__str__`,
+`BaseSpecifier.__hash__`, `BaseSpecifier.__eq__`, `BaseSpecifier.prereleases`,
+`BaseSpecifier.contains`, `BaseSpecifier.filter`). The two concrete specifier classes have
+each of those methods themselves.
+
+Four names the API report counts as not ported are in the port under other names: the
+exceptions `InvalidVersion` and `InvalidSpecifier` are `Error::InvalidVersion` and
+`Error::InvalidSpecifier`, `SpecifierSet.__str__` is `to_string_checked()`, which returns
+an error where Python's `str()` raises, and `SpecifierSet.__iter__` is `specifiers()`, which
+gives the specifiers in the order written (Python iterates over a set).
+
+API coverage: 39 of 64 public callables of the original ported, 0 called by name on a
+tape; not ported: InvalidVersion, Version.from_parts, Version.__repr__, normalize_pre,
+BaseSpecifier, BaseSpecifier.__str__, BaseSpecifier.__hash__, BaseSpecifier.__eq__,
+BaseSpecifier.prereleases, BaseSpecifier.contains, BaseSpecifier.filter, InvalidSpecifier,
+Specifier.__repr__, Specifier.__hash__, SpecifierSet.__repr__, SpecifierSet.__str__,
+SpecifierSet.__hash__, SpecifierSet.__and__, SpecifierSet.__eq__, SpecifierSet.__iter__,
+SpecifierSet.is_unsatisfiable, SpecifierSet.to_range, SpecifierSet.is_subset,
+SpecifierSet.is_superset, SpecifierSet.is_disjoint. No name is called on a tape because
+every call goes through the nine functions of `fuzz/pep440.py` (below).
+
 ## Proof
 
 A tape is a file of calls recorded from the original Python library while it ran: each
@@ -190,15 +216,26 @@ of the adapter's `truthy()`; each was checked by hand.
 
 The kill tape was written after the first run, from the survivors: 49 of them are killed by
 it alone. No call it holds showed a difference on the unchanged port, so no port bug was
-found. Each of the 56 left was read and judged equivalent, with the reason in
-`shadow/verification.json`: order-keeping changes to sort-key constants, emptiness checks
-on intervals that hold no version either way, a required-argument count that only changes
-which `TypeError` is raised, the JSON reader skipping the space PGchangeling always writes
-after a comma or colon, float formatting branches no JSON number reaches, a carried digit
-that sorts the same, a dead field, unreachable arms and a `with_capacity` size. The 9
-timeouts are loops that stop advancing, on calls the unchanged port answers at once, and
-are counted as detected. Counted that way, every mutant that is not equivalent is detected:
-(413 + 9) of (538 - 26 - 34 - 56).
+found. Each of the 56 left was read, and a blind review (`pgchangeling review`, 10
+December: each mutant probed with generated calls, sent in other JSON spellings and run
+against the unit tests, before its written reason was read) judged them again. 52 are
+equivalent, with the reason in `shadow/verification.json`: order-keeping changes to
+sort-key constants, emptiness checks on intervals that hold no version either way, a
+required-argument count that only changes which `TypeError` is raised, float formatting
+branches no JSON number reaches, a dead field, unreachable arms and a `with_capacity` size.
+Four that were first called equivalent are not:
+
+- `src/json.rs` lines 108, 132 and 137 make the JSON reader skip one more byte after a
+  comma or colon. PGchangeling always writes a space there, so no replayed call sees them,
+  but a request without the space gets `unsupported` or a `TypeError`, and
+  `cargo test --test tapes`, which reads the compact tape lines, fails on each.
+- `src/num.rs:56` puts the carried 1 one place late (0100 for 999 + 1). No probe or
+  replayed call told it apart; the unit test `num::tests::order_and_successor` fails on it.
+
+The 9 timeouts are loops that stop advancing, on calls the unchanged port answers at once,
+and are counted as detected. Counted that way, (413 + 9) of (538 - 26 - 34 - 52) mutants
+that are not equivalent are detected by the replay, 422 of 426 (99.1%); all 426 are caught
+by the replay or `cargo test`.
 
 ### Faults put in on purpose
 
@@ -276,10 +313,9 @@ Verdict: pass (2026-12-04).
   object and always scans them. On sorted, disjoint ranges every one of those searches
   gives the same answer, and every recorded call builds new objects, so the tapes do not
   exercise a long-lived object.
-- The adapter answers `unsupported` for a float, list or dict where packaging expects an
-  item. No recorded call needs it.
-- 12 mutants survive that a call could kill, as listed above, and the replay cannot
-  reach 36 more.
+- 4 mutants survive that the blind review tells apart from the port, as listed above:
+  3 that only a request without JSON's usual spaces reaches, and 1 that only the unit tests
+  catch.
 - The tapes were recorded and replayed on one arm64 machine under macOS, with Python
   3.14.7 and Rust 1.99.0.
 
