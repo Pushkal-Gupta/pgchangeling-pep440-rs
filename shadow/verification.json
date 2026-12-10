@@ -141,7 +141,543 @@
       "the branches that reuse ranges cached on a Specifier or SpecifierSet from an earlier call: each recorded call builds new objects",
       "filter_by_ranges with a region: only VersionRange passes one",
       "the comparison operators' fallback for operands that are not Version objects"
-    ]
+    ],
+    "not_ported": [
+      {
+        "name": "packaging/version.py:Version.__setstate__",
+        "why": "pickling is not ported",
+        "branches": [
+          0,
+          12
+        ]
+      },
+      {
+        "name": "packaging/specifiers.py:Specifier.__setstate__",
+        "why": "pickling is not ported",
+        "branches": [
+          0,
+          14
+        ]
+      },
+      {
+        "name": "packaging/specifiers.py:SpecifierSet.__setstate__",
+        "why": "pickling is not ported",
+        "branches": [
+          0,
+          18
+        ]
+      },
+      {
+        "name": "packaging/specifiers.py:Specifier.__replace__",
+        "why": "copy.replace of a Specifier is not ported",
+        "branches": [
+          0,
+          2
+        ]
+      },
+      {
+        "name": "packaging/specifiers.py:SpecifierSet.__replace__",
+        "why": "copy.replace of a SpecifierSet is not ported",
+        "branches": [
+          0,
+          2
+        ]
+      },
+      {
+        "name": "packaging/specifiers.py:SpecifierSet.__and__",
+        "why": "SpecifierSet.__and__ is not ported",
+        "branches": [
+          0,
+          8
+        ]
+      },
+      {
+        "name": "packaging/specifiers.py:SpecifierSet.__eq__",
+        "why": "SpecifierSet.__eq__ is not ported",
+        "branches": [
+          0,
+          4
+        ]
+      },
+      {
+        "name": "packaging/specifiers.py:SpecifierSet.is_unsatisfiable",
+        "why": "SpecifierSet.is_unsatisfiable is not ported",
+        "branches": [
+          0,
+          8
+        ]
+      },
+      {
+        "name": "packaging/specifiers.py:SpecifierSet._check_arbitrary_unsatisfiable",
+        "why": "a helper only is_unsatisfiable calls",
+        "branches": [
+          0,
+          10
+        ]
+      },
+      {
+        "name": "packaging/specifiers.py:SpecifierSet._check_relation_operand",
+        "why": "a helper only is_subset, is_superset and is_disjoint call, which are not ported",
+        "branches": [
+          0,
+          4
+        ]
+      },
+      {
+        "name": "packaging/_ranges.py:ranges_are_prerelease_only",
+        "why": "a helper only is_unsatisfiable calls",
+        "branches": [
+          0,
+          6
+        ]
+      },
+      {
+        "name": "packaging/_ranges.py:_lowest_release_at_or_above",
+        "why": "a helper only ranges_are_prerelease_only calls",
+        "branches": [
+          0,
+          8
+        ]
+      },
+      {
+        "name": "packaging/_ranges.py:_nearest_release_above_prerelease",
+        "why": "a helper only _lowest_release_at_or_above calls",
+        "branches": [
+          0,
+          2
+        ]
+      },
+      {
+        "name": "packaging/_ranges.py:ranges_are_disjoint",
+        "why": "used only by packaging.ranges (VersionRange), which the port does not have",
+        "branches": [
+          0,
+          6
+        ]
+      },
+      {
+        "name": "packaging/_ranges.py:trim_release",
+        "why": "used only by packaging.ranges (VersionRange), which the port does not have",
+        "branches": [
+          0,
+          2
+        ]
+      },
+      {
+        "name": "packaging/_ranges.py:LowerBound.__eq__",
+        "why": "no ported function compares two lower bounds this way: intersect_ranges, the one place on the ported path that compares bounds, uses max() of lower bounds (__gt__) and < of upper bounds (__lt__)",
+        "branches": [
+          0,
+          2
+        ]
+      },
+      {
+        "name": "packaging/_ranges.py:LowerBound.__lt__",
+        "why": "no ported function compares two lower bounds this way: intersect_ranges uses max() of lower bounds, which calls __gt__",
+        "branches": [
+          0,
+          12
+        ]
+      },
+      {
+        "name": "packaging/_ranges.py:LowerBound.__le__",
+        "why": "no ported function compares two lower bounds this way: intersect_ranges uses max() of lower bounds, which calls __gt__",
+        "branches": [
+          0,
+          12
+        ]
+      },
+      {
+        "name": "packaging/_ranges.py:UpperBound.__eq__",
+        "why": "no ported function compares two upper bounds this way: intersect_ranges uses < of upper bounds (__lt__)",
+        "branches": [
+          0,
+          2
+        ]
+      },
+      {
+        "name": "packaging/_ranges.py:UpperBound.__gt__",
+        "why": "no ported function compares two upper bounds this way: intersect_ranges uses < of upper bounds (__lt__)",
+        "branches": [
+          0,
+          12
+        ]
+      },
+      {
+        "name": "packaging/version.py:Version.__repr__",
+        "why": "repr() of a Version is not ported",
+        "branches": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "packaging/specifiers.py:Specifier.__repr__",
+        "why": "repr() of a Specifier is not ported",
+        "branches": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "packaging/specifiers.py:SpecifierSet.__repr__",
+        "why": "repr() of a SpecifierSet is not ported",
+        "branches": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "packaging/specifiers.py:SpecifierSet.__hash__",
+        "why": "hashing a SpecifierSet is not ported",
+        "branches": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "packaging/specifiers.py:SpecifierSet.to_range",
+        "why": "SpecifierSet.to_range is not ported",
+        "branches": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "packaging/specifiers.py:SpecifierSet.is_subset",
+        "why": "SpecifierSet.is_subset is not ported",
+        "branches": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "packaging/specifiers.py:SpecifierSet.is_superset",
+        "why": "SpecifierSet.is_superset is not ported",
+        "branches": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "packaging/specifiers.py:SpecifierSet.is_disjoint",
+        "why": "SpecifierSet.is_disjoint is not ported",
+        "branches": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "packaging/specifiers.py:BaseSpecifier",
+        "why": "the abstract base class; the port has the two concrete classes, each with its own methods",
+        "branches": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "packaging/version.py:_BaseVersion",
+        "why": "the abstract base class; the port has Version only, and Version reaches these methods through super() only for an operand that is a _BaseVersion but not a Version, a class packaging does not define",
+        "branches": [
+          0,
+          12
+        ]
+      }
+    ],
+    "ported": {
+      "branches": [
+        347,
+        394
+      ],
+      "of_whole": [
+        347,
+        552
+      ],
+      "missed": [
+        {
+          "where": "packaging/_ranges.py:369->391",
+          "function": "IntervalIndex.contains",
+          "verdict": "unreachable",
+          "why": "IntervalIndex.contains with its edge table already built: the table is built by an earlier contains on the same index, and filter_by_ranges searches the table itself once it exists; each recorded call builds new objects and asks them once (fuzz/pep440.py), so nothing is cached from an earlier call"
+        },
+        {
+          "where": "packaging/_ranges.py:228->229",
+          "function": "LowerBound.__gt__",
+          "verdict": "unreachable",
+          "why": "LowerBound.__gt__ with an operand that is not a LowerBound: its one caller, max() in intersect_ranges, compares two lower bounds"
+        },
+        {
+          "where": "packaging/_ranges.py:289->290",
+          "function": "UpperBound.__lt__",
+          "verdict": "unreachable",
+          "why": "UpperBound.__lt__ with an operand that is not an UpperBound: its one caller, intersect_ranges, compares two upper bounds"
+        },
+        {
+          "where": "packaging/_ranges.py:599->600",
+          "function": "filter_by_ranges",
+          "verdict": "unreachable",
+          "why": "a pre-release admitted by an opt-in region: Specifier.filter and SpecifierSet.filter call filter_by_ranges without a region; only packaging.ranges (VersionRange), which is not ported, passes one"
+        },
+        {
+          "where": "packaging/specifiers.py:661->662",
+          "function": "Specifier.__eq__",
+          "verdict": "unreachable",
+          "why": "Specifier == str: on the ported path Specifier.__eq__ is called only by dict.fromkeys in SpecifierSet(), between two Specifier objects. Reachable on the original, but not through any function the adapter answers: Specifier('==1.2.3') == '==1.2.3' takes it"
+        },
+        {
+          "where": "packaging/specifiers.py:666->667",
+          "function": "Specifier.__eq__",
+          "verdict": "unreachable",
+          "why": "Specifier == an object that is not a Specifier: dict.fromkeys in SpecifierSet() compares two Specifier objects. Reachable on the original, but not through any function the adapter answers: Specifier('==1.2.3') == 1 takes it"
+        },
+        {
+          "where": "packaging/specifiers.py:669->670",
+          "function": "Specifier.__eq__",
+          "verdict": "unreachable",
+          "why": "Specifier.__eq__ with its own canonical form not yet cached: dict.fromkeys hashes both specifiers, which fills the cache, before it compares them"
+        },
+        {
+          "where": "packaging/specifiers.py:671->672",
+          "function": "Specifier.__eq__",
+          "verdict": "unreachable",
+          "why": "Specifier.__eq__ with the other's canonical form not yet cached: dict.fromkeys hashes both specifiers, which fills the cache, before it compares them"
+        },
+        {
+          "where": "packaging/specifiers.py:638->640",
+          "function": "Specifier.__hash__",
+          "verdict": "unreachable",
+          "why": "Specifier.__hash__ with the canonical form already cached: the cache is filled only by __hash__ and __eq__, and SpecifierSet() hashes each new Specifier once (dict.fromkeys) before any comparison; each recorded call builds new objects and asks them once (fuzz/pep440.py), so nothing is cached from an earlier call"
+        },
+        {
+          "where": "packaging/specifiers.py:618->619",
+          "function": "Specifier._canonical_spec",
+          "verdict": "unreachable",
+          "why": "the cached branch of the _canonical_spec property: on the ported path it is read only by __hash__ and __eq__, and both read it only when the cache is empty"
+        },
+        {
+          "where": "packaging/specifiers.py:476->484",
+          "function": "Specifier._to_intervals",
+          "verdict": "unreachable",
+          "why": "Specifier._to_intervals with ranges already on the Specifier: each recorded call builds new objects and asks them once (fuzz/pep440.py), so nothing is cached from an earlier call"
+        },
+        {
+          "where": "packaging/specifiers.py:489->490",
+          "function": "Specifier._to_ranges",
+          "verdict": "unreachable",
+          "why": "Specifier._to_ranges with an index already on the Specifier: each recorded call builds new objects and asks them once (fuzz/pep440.py), so nothing is cached from an earlier call"
+        },
+        {
+          "where": "packaging/specifiers.py:1162->1163",
+          "function": "SpecifierSet._get_ranges",
+          "verdict": "unreachable",
+          "why": "SpecifierSet._get_ranges with ranges already on the set: each recorded call builds new objects and asks them once (fuzz/pep440.py), so nothing is cached from an earlier call"
+        },
+        {
+          "where": "packaging/specifiers.py:1408->1424",
+          "function": "SpecifierSet.contains",
+          "verdict": "unreachable",
+          "why": "SpecifierSet.contains with bounds already on the set: each recorded call builds new objects and asks them once (fuzz/pep440.py), so nothing is cached from an earlier call"
+        },
+        {
+          "where": "packaging/specifiers.py:1522->1524",
+          "function": "SpecifierSet.filter",
+          "verdict": "unreachable",
+          "why": "SpecifierSet.filter with ranges already on the set: each recorded call builds new objects and asks them once (fuzz/pep440.py), so nothing is cached from an earlier call"
+        },
+        {
+          "where": "packaging/version.py:706->709",
+          "function": "Version.__eq__",
+          "verdict": "unreachable",
+          "why": "Version.__eq__ through super(): packaging defines no subclass of _BaseVersion other than Version, so an operand that is a _BaseVersion but not a Version needs a class written for the purpose, which JSON cannot carry"
+        },
+        {
+          "where": "packaging/version.py:712->713",
+          "function": "Version.__ge__",
+          "verdict": "unreachable",
+          "why": "Version.__ge__: no function on the replay path uses >= on Version objects (compare uses > and <, sort uses <, the specifier code compares keys). Reachable on the original, but not through any function the adapter answers: Version('1.0') >= Version('1.0') takes it"
+        },
+        {
+          "where": "packaging/version.py:712->733",
+          "function": "Version.__ge__",
+          "verdict": "unreachable",
+          "why": "Version.__ge__ with an operand that is not a Version: no function on the replay path uses >= on Version objects. Reachable on the original, but not through any function the adapter answers: Version('1.0') >= 1 takes it"
+        },
+        {
+          "where": "packaging/version.py:713->714",
+          "function": "Version.__ge__",
+          "verdict": "unreachable",
+          "why": "Version.__ge__: no function on the replay path uses >= on Version objects. Reachable on the original, but not through any function the adapter answers: Version('1.0') >= Version('1.0') takes it"
+        },
+        {
+          "where": "packaging/version.py:713->722",
+          "function": "Version.__ge__",
+          "verdict": "unreachable",
+          "why": "Version.__ge__ with its own key already cached: no function on the replay path uses >=. Reachable on the original, but not through any function the adapter answers: a second v >= w on the same v takes it"
+        },
+        {
+          "where": "packaging/version.py:722->723",
+          "function": "Version.__ge__",
+          "verdict": "unreachable",
+          "why": "Version.__ge__: no function on the replay path uses >= on Version objects. Reachable on the original, but not through any function the adapter answers: Version('1.0') >= Version('1.0') takes it"
+        },
+        {
+          "where": "packaging/version.py:722->731",
+          "function": "Version.__ge__",
+          "verdict": "unreachable",
+          "why": "Version.__ge__ with the other's key already cached: no function on the replay path uses >=. Reachable on the original, but not through any function the adapter answers: a second v >= w on the same w takes it"
+        },
+        {
+          "where": "packaging/version.py:733->734",
+          "function": "Version.__ge__",
+          "verdict": "unreachable",
+          "why": "Version.__ge__ returning NotImplemented: no function on the replay path uses >=. Reachable on the original, but not through any function the adapter answers: Version('1.0') >= 1 takes it"
+        },
+        {
+          "where": "packaging/version.py:733->736",
+          "function": "Version.__ge__",
+          "verdict": "unreachable",
+          "why": "Version.__ge__ through super(): packaging defines no subclass of _BaseVersion other than Version, so an operand that is a _BaseVersion but not a Version needs a class written for the purpose, which JSON cannot carry"
+        },
+        {
+          "where": "packaging/version.py:760->763",
+          "function": "Version.__gt__",
+          "verdict": "unreachable",
+          "why": "Version.__gt__ through super(): packaging defines no subclass of _BaseVersion other than Version, so an operand that is a _BaseVersion but not a Version needs a class written for the purpose, which JSON cannot carry"
+        },
+        {
+          "where": "packaging/version.py:613->614",
+          "function": "Version.__hash__",
+          "verdict": "unreachable",
+          "why": "Version.__hash__ with the hash cached: no function on the replay path hashes a Version (packaging does so only for a set or dict key, or a bound's own __hash__, none of which contains, filter, compare or sort use). Reachable on the original, but not through any function the adapter answers: hashing the same Version twice takes it"
+        },
+        {
+          "where": "packaging/version.py:613->616",
+          "function": "Version.__hash__",
+          "verdict": "unreachable",
+          "why": "Version.__hash__: no function on the replay path hashes a Version. Reachable on the original, but not through any function the adapter answers: hash(Version('1.0')) takes it"
+        },
+        {
+          "where": "packaging/version.py:616->617",
+          "function": "Version.__hash__",
+          "verdict": "unreachable",
+          "why": "Version.__hash__ computing the key: no function on the replay path hashes a Version. Reachable on the original, but not through any function the adapter answers: hash(Version('1.0')) on a fresh Version takes it"
+        },
+        {
+          "where": "packaging/version.py:616->625",
+          "function": "Version.__hash__",
+          "verdict": "unreachable",
+          "why": "Version.__hash__ with the key already cached: no function on the replay path hashes a Version. Reachable on the original, but not through any function the adapter answers: hash(v) after a comparison of v takes it"
+        },
+        {
+          "where": "packaging/version.py:658->679",
+          "function": "Version.__le__",
+          "verdict": "unreachable",
+          "why": "Version.__le__ with an operand that is not a Version: on the ported path <= compares Version with Version only (range_is_empty and the < specifier compare with MIN_VERSION). Reachable on the original, but not through any function the adapter answers: Version('1.0') <= 1 takes it"
+        },
+        {
+          "where": "packaging/version.py:679->680",
+          "function": "Version.__le__",
+          "verdict": "unreachable",
+          "why": "Version.__le__ returning NotImplemented: on the ported path <= compares Version with Version only. Reachable on the original, but not through any function the adapter answers: Version('1.0') <= 1 takes it"
+        },
+        {
+          "where": "packaging/version.py:679->682",
+          "function": "Version.__le__",
+          "verdict": "unreachable",
+          "why": "Version.__le__ through super(): packaging defines no subclass of _BaseVersion other than Version, so an operand that is a _BaseVersion but not a Version needs a class written for the purpose, which JSON cannot carry"
+        },
+        {
+          "where": "packaging/version.py:652->655",
+          "function": "Version.__lt__",
+          "verdict": "unreachable",
+          "why": "Version.__lt__ through super(): packaging defines no subclass of _BaseVersion other than Version, so an operand that is a _BaseVersion but not a Version needs a class written for the purpose, which JSON cannot carry"
+        },
+        {
+          "where": "packaging/version.py:787->790",
+          "function": "Version.__ne__",
+          "verdict": "unreachable",
+          "why": "Version.__ne__ through super(): packaging defines no subclass of _BaseVersion other than Version, so an operand that is a _BaseVersion but not a Version needs a class written for the purpose, which JSON cannot carry"
+        },
+        {
+          "where": "packaging/version.py:575->583",
+          "function": "Version.__replace__",
+          "verdict": "unreachable",
+          "why": "Version.__replace__ returning self when no part changes: every caller on the ported path changes a part (dev+1, post+1, dev=0 on a version without dev, pre number+1, release without its last part); only a direct call, which the port does not offer, can change nothing"
+        },
+        {
+          "where": "packaging/version.py:328->329",
+          "function": "_validate_dev",
+          "verdict": "unreachable",
+          "why": "_validate_dev(None): on the ported path these validators see only values packaging derives from a parsed Version: Version.from_parts in _next_prefix_dev0 and _base_dev0 (~= specifiers), and __replace__ from the range builders (dev+1, post+1, dev=0, local=None, a ~= version's release without its last part); Version.from_parts and __replace__ called directly, which the port does not offer, are the only way to pass"
+        },
+        {
+          "where": "packaging/version.py:330->332",
+          "function": "_validate_dev",
+          "verdict": "unreachable",
+          "why": "_validate_dev with an invalid value: on the ported path these validators see only values packaging derives from a parsed Version: Version.from_parts in _next_prefix_dev0 and _base_dev0 (~= specifiers), and __replace__ from the range builders (dev+1, post+1, dev=0, local=None, a ~= version's release without its last part); Version.from_parts and __replace__ called directly, which the port does not offer, are the only way to pass"
+        },
+        {
+          "where": "packaging/version.py:281->283",
+          "function": "_validate_epoch",
+          "verdict": "unreachable",
+          "why": "_validate_epoch with an invalid value: on the ported path these validators see only values packaging derives from a parsed Version: Version.from_parts in _next_prefix_dev0 and _base_dev0 (~= specifiers), and __replace__ from the range builders (dev+1, post+1, dev=0, local=None, a ~= version's release without its last part); Version.from_parts and __replace__ called directly, which the port does not offer, are the only way to pass"
+        },
+        {
+          "where": "packaging/version.py:337->339",
+          "function": "_validate_local",
+          "verdict": "unreachable",
+          "why": "_validate_local with a local part: on the ported path these validators see only values packaging derives from a parsed Version: Version.from_parts in _next_prefix_dev0 and _base_dev0 (~= specifiers), and __replace__ from the range builders (dev+1, post+1, dev=0, local=None, a ~= version's release without its last part); Version.from_parts and __replace__ called directly, which the port does not offer, are the only way to pass"
+        },
+        {
+          "where": "packaging/version.py:339->340",
+          "function": "_validate_local",
+          "verdict": "unreachable",
+          "why": "_validate_local with a valid local part: on the ported path these validators see only values packaging derives from a parsed Version: Version.from_parts in _next_prefix_dev0 and _base_dev0 (~= specifiers), and __replace__ from the range builders (dev+1, post+1, dev=0, local=None, a ~= version's release without its last part); Version.from_parts and __replace__ called directly, which the port does not offer, are the only way to pass"
+        },
+        {
+          "where": "packaging/version.py:339->341",
+          "function": "_validate_local",
+          "verdict": "unreachable",
+          "why": "_validate_local with an invalid local part: on the ported path these validators see only values packaging derives from a parsed Version: Version.from_parts in _next_prefix_dev0 and _base_dev0 (~= specifiers), and __replace__ from the range builders (dev+1, post+1, dev=0, local=None, a ~= version's release without its last part); Version.from_parts and __replace__ called directly, which the port does not offer, are the only way to pass"
+        },
+        {
+          "where": "packaging/version.py:321->323",
+          "function": "_validate_post",
+          "verdict": "unreachable",
+          "why": "_validate_post with an invalid value: on the ported path these validators see only values packaging derives from a parsed Version: Version.from_parts in _next_prefix_dev0 and _base_dev0 (~= specifiers), and __replace__ from the range builders (dev+1, post+1, dev=0, local=None, a ~= version's release without its last part); Version.from_parts and __replace__ called directly, which the port does not offer, are the only way to pass"
+        },
+        {
+          "where": "packaging/version.py:301->302",
+          "function": "_validate_pre",
+          "verdict": "unreachable",
+          "why": "_validate_pre(None): on the ported path these validators see only values packaging derives from a parsed Version: Version.from_parts in _next_prefix_dev0 and _base_dev0 (~= specifiers), and __replace__ from the range builders (dev+1, post+1, dev=0, local=None, a ~= version's release without its last part); Version.from_parts and __replace__ called directly, which the port does not offer, are the only way to pass"
+        },
+        {
+          "where": "packaging/version.py:303->314",
+          "function": "_validate_pre",
+          "verdict": "unreachable",
+          "why": "_validate_pre with a value that is not a pair: on the ported path these validators see only values packaging derives from a parsed Version: Version.from_parts in _next_prefix_dev0 and _base_dev0 (~= specifiers), and __replace__ from the range builders (dev+1, post+1, dev=0, local=None, a ~= version's release without its last part); Version.from_parts and __replace__ called directly, which the port does not offer, are the only way to pass"
+        },
+        {
+          "where": "packaging/version.py:306->314",
+          "function": "_validate_pre",
+          "verdict": "unreachable",
+          "why": "_validate_pre with a bad letter or number: on the ported path these validators see only values packaging derives from a parsed Version: Version.from_parts in _next_prefix_dev0 and _base_dev0 (~= specifiers), and __replace__ from the range builders (dev+1, post+1, dev=0, local=None, a ~= version's release without its last part); Version.from_parts and __replace__ called directly, which the port does not offer, are the only way to pass"
+        },
+        {
+          "where": "packaging/version.py:290->296",
+          "function": "_validate_release",
+          "verdict": "unreachable",
+          "why": "_validate_release with an empty or non-tuple release: on the ported path these validators see only values packaging derives from a parsed Version: Version.from_parts in _next_prefix_dev0 and _base_dev0 (~= specifiers), and __replace__ from the range builders (dev+1, post+1, dev=0, local=None, a ~= version's release without its last part); Version.from_parts and __replace__ called directly, which the port does not offer, are the only way to pass"
+        },
+        {
+          "where": "packaging/version.py:292->293",
+          "function": "_validate_release",
+          "verdict": "unreachable",
+          "why": "_validate_release with a negative or non-integer part: on the ported path these validators see only values packaging derives from a parsed Version: Version.from_parts in _next_prefix_dev0 and _base_dev0 (~= specifiers), and __replace__ from the range builders (dev+1, post+1, dev=0, local=None, a ~= version's release without its last part); Version.from_parts and __replace__ called directly, which the port does not offer, are the only way to pass"
+        }
+      ]
+    }
   },
   "faults": [
     {

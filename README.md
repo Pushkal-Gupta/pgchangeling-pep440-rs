@@ -189,6 +189,12 @@ while `fuzz/pep440.py` imports packaging), and each came back byte for byte the 
 | holdout | 926 of 1,294 | 337 of 552 |
 | all four | 938 of 1,294 | 347 of 552 |
 
+Branches run: 347 of 552 in the measured modules of the original, 347 of 394 in ported
+code. The second figure leaves out the 30 files and functions `shadow/verification.json`
+declares not ported (`coverage.not_ported`, each with its reason). The manifest lists each
+of the 47 branches of ported code that no tape takes (`coverage.ported.missed`) with a
+verdict and its reason: all unreachable through the adapter.
+
 What no tape ran is mostly code this port leaves out (pickling, `__replace__`,
 `Version.from_parts`, hashing, `SpecifierSet.__and__`, `is_unsatisfiable`, `to_range` and
 the subset and disjoint checks), plus the branches that reuse ranges cached on an object
